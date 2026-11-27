@@ -94,10 +94,10 @@ jobs:
         working-directory: mdbook
         run: cp book/epub/*.epub book/html/
 
-      - name: Deploy book
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: mdbook/book/html
-          force_orphan: true
+      #- name: Deploy book
+      #  if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      #  uses: peaceiris/actions-gh-pages@v4
+      #  with:
+      #    github_token: ${{ secrets.GITHUB_TOKEN }}
+      #    publish_dir: mdbook/book/html
+      #    force_orphan: true
