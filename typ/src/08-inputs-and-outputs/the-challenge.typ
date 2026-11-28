@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= The challenge
+#h1([The challenge],
+  offset: whole
+)
 
 Now it's your turn to put polling into practice. Your task is to
 implement a simple program that uses button polling to display

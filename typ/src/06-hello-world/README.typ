@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Hello World
+#h1([Hello World])
 <hello-world>
 
 In the last section, you wrote a sort of "Hello World" program. But for

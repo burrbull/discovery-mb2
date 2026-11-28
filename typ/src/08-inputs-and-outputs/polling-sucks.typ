@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Polling sucks, actually
+#h1([Polling sucks, actually],
+  offset: whole
+)
 
 Oh yeah, turn signals usually blink, right? How could we extend our
 program to blink the turn signal LED when a button is pressed. We know
@@ -46,7 +48,7 @@ anything while the blink delay is running. The program could very well
 do other things while waiting for the delay to finish --- namely,
 checking for button presses.
 
-== Superloops
+= Superloops
 
 The term _superloop_ in embedded systems is used to refer to a main
 control loop that does a bunch of things in sequence. It's the natural
@@ -120,7 +122,7 @@ are quick and relatively non-blocking, and in these cases, we will have
 the rely on alternative techniques for handling the different events
 being executed at the same time.
 
-== Concurrency
+= Concurrency
 
 Doing multiple things at once is called _concurrent_ programming.
 Concurrency shows up in many places in programming, but especially in

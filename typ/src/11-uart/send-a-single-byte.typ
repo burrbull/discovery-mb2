@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Send a single byte
+#h1([Send a single byte],
+  offset: whole
+)
 
 Our first task will be to send a single byte from the microcontroller to
 the computer over the serial connection.
@@ -51,7 +53,7 @@ UARTE may decide to buffer output until it has received a certain number
 of bytes to send. Calling `flush()` forces it to write the bytes it
 currently has right now instead of waiting for more.
 
-== Testing it
+= Testing it
 Before flashing this you should make sure to start your minicom/PuTTY as
 the data we receive via our serial communication is not backed up or
 anything: we have to view it live. Once your serial monitor is up you

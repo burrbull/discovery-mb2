@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-== Interrupts
+= Interrupts
 
 So far, we've touched a bunch of hardware on the MB2. We've read out
 buttons, waited for timers, done serial communication, and talked to
@@ -27,7 +27,7 @@ it was doing before it was interrupted. We'll cover the Nested and
 Vectored parts of the interrupt controller later: let's first focus on
 how the core switches tasks.
 
-=== Handling Interrupts
+== Handling Interrupts
 
 The model of computation used by our NRF52833 is the one used by almost
 every modern CPU. Inside the CPU are "scratch-pad" storage locations
@@ -63,7 +63,7 @@ An ISR function "returns" using a special return-from-interrupt machine
 instruction that causes the CPU to restore the CPU registers and jump
 back to where it was before the ISR was called.
 
-== Poke The MB2
+= Poke The MB2
 
 Let's define an ISR and configure an interrupt to "poke" the MB2 when
 Button A is pressed (`examples/poke.rs`). The board will respond by

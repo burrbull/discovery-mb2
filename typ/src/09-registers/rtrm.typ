@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= RTRM: Reading The Reference Manual
+#h1([RTRM: Reading The Reference Manual],
+  offset: whole
+)
 
 We have previously seen the GPIO pins on the nRF52833. On this chip (and
 on many others) the GPIO pins are grouped into _ports_. There are

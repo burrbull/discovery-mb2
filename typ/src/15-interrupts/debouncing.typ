@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-== Debouncing
+= Debouncing
 
 As I mentioned in the last section, hardware can be a little… special.
 This is definitely the case for the buttons on the MB2, and really for

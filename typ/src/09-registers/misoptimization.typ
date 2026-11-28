@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= (mis)Optimization
+#h1([(mis)Optimization],
+  offset: whole
+)
 
 Reads/writes to registers are quite special. I may even dare to say that
 they are embodiment of side effects. In the previous example we wrote

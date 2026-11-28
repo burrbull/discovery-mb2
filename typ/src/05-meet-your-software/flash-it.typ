@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Flash it
+#h1([Flash it],
+  offset: whole
+)
 <meet-software-flash>
 
 Flashing is the process of moving our program into the microcontroller's

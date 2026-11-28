@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Build it
+#h1([Build it],
+  offset: whole
+)
 
 The first step is to build our "binary" crate. Because the
 microcontroller has a different architecture than your computer we'll

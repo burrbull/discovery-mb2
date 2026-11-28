@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= `0xBAAAAAAD` address
+#h1([`0xBAAAAAAD` address],
+  offset: whole
+)
 
 Not all the peripheral memory can be accessed. Look at this program
 (`examples/bad.rs`).

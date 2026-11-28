@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Snake game: final assembly
+#h1([Snake game: final assembly],
+  offset: whole
+)
 
 The code in our `src/main.rs` file brings all the previously-discussed
 machinery together to make our final game.

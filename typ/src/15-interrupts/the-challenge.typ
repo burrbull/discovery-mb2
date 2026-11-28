@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= The Challenge
+#h1([The Challenge],
+  offset: whole
+)
 
 Let's make the MB2 into a siren! But not just any siren --- an
 interrupt-driven siren. That way we can turn the siren on and the rest

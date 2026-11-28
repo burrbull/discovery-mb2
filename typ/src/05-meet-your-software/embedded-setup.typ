@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Embedded Setup
+#h1([Embedded Setup],
+  offset: whole
+)
 <meet-software-embedded-setup>
 
 Let's take a look at our first program to compile. Check the

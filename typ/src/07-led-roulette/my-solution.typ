@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= My solution
+#h1([My solution],
+  offset: whole
+)
 
 What solution did you come up with?
 

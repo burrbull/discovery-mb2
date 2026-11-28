@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= The challenge
+#h1([The challenge],
+  offset: whole
+)
 
 You are now well armed to face our challenge! Again, your application
 should look like this:

@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Timers
+#h1([Timers],
+  offset: whole
+)
 
 One of the big advantages of a "bare-metal" embedded system is that you
 control everything that happens on your machine. This allows you to have
