@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Spooky action at a distance],
+#h1((en: [Spooky action at a distance]),
   offset: whole
 )
 

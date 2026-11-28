@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Windows tooling],
+#h1((en: [Windows tooling]),
   offset: whole
 )
 <windows-tooling>

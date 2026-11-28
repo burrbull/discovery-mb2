@@ -1,13 +1,15 @@
 #import "../../config.typ": *
 
-#h1([Verify the installation],
+#h1((en: [Verify the installation]),
   offset: whole
 )
 <verify-installation>
 
 Let's verify that all the tools were installed correctly.
 
-= Verifying cargo-embed
+= #tr((
+  en: [Verifying cargo-embed],
+))
 <verifying-cargo-embed>
 
 First, connect the micro:bit to your Computer using a USB cable.

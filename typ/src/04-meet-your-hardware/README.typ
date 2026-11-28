@@ -1,10 +1,12 @@
 #import "../../config.typ": *
 
-#h1([Meet your hardware])
+#h1((en: [Meet your hardware]))
 
 Let's get familiar with the hardware we'll be working with.
 
-= micro:bit
+= #tr((
+  en: [micro:bit],
+))
 
 #let (src, alt) = ("../assets/microbit-v2.jpg", "micro:bit")
 #if tgt == "html" {

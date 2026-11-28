@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Timers],
+#h1((en: [Timers]),
   offset: whole
 )
 

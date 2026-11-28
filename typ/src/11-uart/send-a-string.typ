@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Send a string],
+#h1((en: [Send a string]),
   offset: whole
 )
 

@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Using a driver],
+#h1((en: [Using a driver]),
   offset: whole
 )
 

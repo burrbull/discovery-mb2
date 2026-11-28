@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([`0xBAAAAAAD` address],
+#h1((en: [`0xBAAAAAAD` address]),
   offset: whole
 )
 

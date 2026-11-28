@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Build it],
+#h1((en: [Build it]),
   offset: whole
 )
 

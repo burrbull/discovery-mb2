@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Reverse a string],
+#h1((en: [Reverse a string]),
   offset: whole
 )
 

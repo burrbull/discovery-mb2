@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Flash it],
+#h1((en: [Flash it]),
   offset: whole
 )
 <meet-software-flash>

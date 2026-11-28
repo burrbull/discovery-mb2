@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Linux USB←→serial tooling],
+#h1((en: [Linux USB←→serial tooling]),
   offset: whole
 )
 <nix-tooling>
@@ -8,7 +8,9 @@
 The MB2's USB emulated serial device shows up in Linux when you connect
 the MB2 to a Linux USB port.
 
-= Connecting the MB2 board
+= #tr((
+  en: [Connecting the MB2 board],
+))
 
 If you connect the MB2 board to your computer you should see a new TTY
 device appear in `/dev`.
@@ -45,7 +47,9 @@ blink for a moment, whenever you enter this command. The bit rate and
 other serial parameters may not be set up right for the MB2 serial port,
 but the MB2 can tell that it is being sent serial.
 
-= minicom
+= #tr((
+  en: [minicom],
+))
 
 We'll use the program `minicom` to interact with the serial device using
 the keyboard. We will use the default settings of modern `minicom`:
@@ -77,7 +81,9 @@ Note that the text UI will _not_ echo back what you type. If you
 pay attention to the yellow LED on top of the MB2 though, you will
 notice that it blinks whenever you type something.
 
-= `minicom` commands
+= #tr((
+  en: [`minicom` commands],
+))
 
 `minicom` exposes commands via keyboard shortcuts. On Linux, the
 shortcuts start with `Ctrl+A`. (On Mac, the shortcuts start with the

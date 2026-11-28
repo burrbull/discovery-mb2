@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Hardware/knowledge requirements])
+#h1((en: [Hardware/knowledge requirements]))
 
 The primary knowledge requirement to read this book is to know
 _some_ Rust. It's hard for me to quantify _some_. Being

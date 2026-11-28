@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Echo server],
+#h1((en: [Echo server]),
   offset: whole
 )
 

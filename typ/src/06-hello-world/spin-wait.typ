@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Spin wait],
+#h1((en: [Spin wait]),
   offset: whole
 )
 

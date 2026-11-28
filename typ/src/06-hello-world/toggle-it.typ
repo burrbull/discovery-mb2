@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Toggle it],
+#h1((en: [Toggle it]),
   offset: whole
 )
 

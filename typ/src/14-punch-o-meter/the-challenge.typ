@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([The challenge],
+#h1((en: [The challenge]),
   offset: whole
 )
 

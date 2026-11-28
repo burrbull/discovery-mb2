@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Type safe manipulation],
+#h1((en: [Type safe manipulation]),
   offset: whole
 )
 

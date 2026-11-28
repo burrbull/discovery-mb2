@@ -1,6 +1,6 @@
 #import "../config.typ": *
 
-#h1([What's left for you to explore],
+#h1((en: [What's left for you to explore]),
   offset: whole
 )
 
@@ -19,12 +19,16 @@ contribute this to the book, or open a Pull Request adding the
 information!
 ]
 
-= More of the MB2
+= #tr((
+  en: [More of the MB2],
+))
 
 We touched most of the hardware on the MB2 in the course of this book.
 That said, there's still a few MB2 topics left to explore.
 
-= Direct Memory Access (DMA).
+= #tr((
+  en: [Direct Memory Access (DMA).],
+))
 
 Some peripherals have DMA, a kind of _asynchronous_ `memcpy` that
 allows the peripheral to move data into or out of memory without the CPU
@@ -48,7 +52,9 @@ There are some abstraction for working with PWM in the `embedded-hal`
 #link("https://docs.rs/embedded-hal/latest/embedded_hal/pwm/index.html")[`pwm` module]
 and you will find implementations of these traits in `nrf52833-hal`.
 
-= Digital inputs and outputs
+= #tr((
+  en: [Digital inputs and outputs],
+))
 
 We have used the microcontroller pins as digital outputs, to drive LEDs.
 When building our snake game, we also caught a glimpse of how these pins
@@ -63,7 +69,9 @@ and \[`nrf52833-hal`\] does have an implementation for them.
 (_spoilers_ reading the binary state of switches / buttons is not
 as straightforward as it sounds \;-) )
 
-= Analog-to-Digital Converters (ADC)
+= #tr((
+  en: [Analog-to-Digital Converters (ADC)],
+))
 
 There are a lot of digital sensors out there. You can use a protocol
 like I2C and SPI to read them. But analog sensors also exist! These
@@ -80,7 +88,9 @@ for `embedded-hal` 1.0: see
 The `nrf52833-hal` crate provides a nice interface to the specific ADC
 built into the nRF52833.
 
-= Digital-to-Analog Converters (DAC)
+= #tr((
+  en: [Digital-to-Analog Converters (DAC)],
+))
 
 As you might expect a DAC is exactly the opposite of ADC. You can write
 some digital number into a register to produce a specific voltage on
@@ -92,7 +102,9 @@ Neither the nRF52833 nor the MB2 board has a dedicated DAC. One
 typically gets a kind of DAC effect by outputting PWM and using a bit of
 electronics on the output (RC filter) to "smooth" out the PWM waveform.
 
-= Real Time Clock
+= #tr((
+  en: [Real Time Clock],
+))
 
 A Real-Time Clock peripheral keeps track of time under its own power,
 usually in "human format": seconds, minutes, hours, days, months and
@@ -109,7 +121,9 @@ be able to run for a long time (possibly years) with a battery plugged
 into the battery port on the MB2 (for example, the battery pack provided
 with the micro::bit Go kit).
 
-= Other communication protocols
+= #tr((
+  en: [Other communication protocols],
+))
 
 - SPI: The "Serial Peripheral Interface" is a high-speed communications
   interface similar in some ways to I2C. SPI is abstracted within the
@@ -148,7 +162,9 @@ also join the
 and get into contact with most of the people who built the stuff from
 above.
 
-= General Embedded-Relevant Topics
+= #tr((
+  en: [General Embedded-Relevant Topics],
+))
 
 These topics cover items that are not specific to our device, or the
 hardware on it. Instead, they discuss useful techniques that could be
@@ -159,7 +175,9 @@ Most of the hardware we will discuss here is not available on the MB2
 hardware to the MB2 edge-card connector, either driving it directly or
 using something like SPI or I2C to control it.
 
-== Multitasking
+== #tr((
+  en: [Multitasking],
+))
 
 Most of our programs executed a single task. How could we achieve
 multitasking in a system with no OS, and thus no threads? There are two
@@ -183,7 +201,9 @@ multitasking is that in cooperative multitasking _yields_ execution
 control at _known_ suspension points instead of being forcefully
 preempted at any point of its execution.
 
-== Gyroscopes
+== #tr((
+  en: [Gyroscopes],
+))
 
 As part of our Punch-o-meter exercise, we used the Accelerometer to
 measure changes in acceleration in three dimensions. But there are other
@@ -196,7 +216,9 @@ sensor like a gyroscope can also be combined with data from
 accelerometer using a technique called Sensor Fusion (see below for more
 information).
 
-== Servo and Stepper Motors
+== #tr((
+  en: [Servo and Stepper Motors],
+))
 
 While some motors are used primarily just to spin in one direction or
 the other, for example driving a remote control car forwards or
@@ -208,7 +230,9 @@ allow for more precise control of how many turns are being made by the
 motor, or can even position the motor in one specific place, for example
 if we wanted to move the arms of a clock to a particular direction.
 
-== Sensor fusion
+== #tr((
+  en: [Sensor fusion],
+))
 
 The micro:bit contains two motion sensors: an accelerometer and a
 magnetometer. On their own these measure (proper) acceleration and (the

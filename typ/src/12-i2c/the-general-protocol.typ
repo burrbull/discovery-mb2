@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([General protocol],
+#h1((en: [General protocol]),
   offset: whole
 )
 
@@ -8,7 +8,9 @@ The I2C protocol is more elaborate than the serial communication
 protocol because it supports structured communication between several
 devices. Let's see how it works:
 
-= Controller → Target
+= #tr((
+  en: [Controller → Target],
+))
 
 If the Controller wants to send data to the Target:
 
@@ -25,7 +27,9 @@ If the Controller wants to send data to the Target:
 bits long. Nothing else would have changed.
 ]
 
-= Controller ← Target
+= #tr((
+  en: [Controller ← Target],
+))
 
 If the controller wants to read data from the target:
 
@@ -42,7 +46,9 @@ If the controller wants to read data from the target:
 bits long. Nothing else would have changed.
 ]
 
-= "Device Registers"
+= #tr((
+  en: ["Device Registers"],
+))
 
 Many I2C targets are organized internally as having "device registers",
 each with an 8-bit address and 8-bit contents. Typically, device

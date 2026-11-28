@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([macOS],
+#h1((en: [macOS]),
   offset: whole
 )
 <install-macos>

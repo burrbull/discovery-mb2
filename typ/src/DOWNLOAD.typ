@@ -1,6 +1,6 @@
 #import "../config.typ": *
 
-#h1([📥 download ePUB version of the book],
+#h1((en: [📥 download ePUB version of the book]),
   offset: whole
 )
 

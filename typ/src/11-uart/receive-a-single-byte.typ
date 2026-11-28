@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Receive a single byte],
+#h1((en: [Receive a single byte]),
   offset: whole
 )
 

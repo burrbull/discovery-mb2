@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= RS-232
+= #tr((
+  en: [RS-232],
+))
 
 This is for sure an optional section, but you might find it useful to
 know this stuff when talking with folks about serial in the future.
