@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= NVIC and Interrupt Priority
+= #tr((
+  en: [NVIC and Interrupt Priority],
+))
 <nvic-and-interrupt-priority>
 
 We've seen that interrupts make our processor immediately jump to
@@ -9,7 +11,9 @@ allow this to happen? In this section we'll cover some technical details
 that won't be necessary for the rest of the book, so feel free to skip
 ahead if you're not interested.
 
-== The Interrupt Controller
+== #tr((
+  en: [The Interrupt Controller],
+))
 
 Interrupts allow the processor to respond to peripheral events such as a
 GPIO input pin changing state, a timer completing its cycle, or a UART
@@ -32,7 +36,9 @@ interrupt. The job of the NVIC is to prioritize these interrupts,
 remember which ones still need to be processed, and then cause the
 processor to run the relevant interrupt handler code.
 
-== Interrupt Priorities
+== #tr((
+  en: [Interrupt Priorities],
+))
 
 The NVIC has a settable "priority" for each interrupt. Depending on its
 configuration, the NVIC can ensure the current interrupt is fully
@@ -73,7 +79,9 @@ flexibility to provide convenient resource sharing and task management.
 You can read more information about the NVIC in
 #link(url_arm_nvic)[Arm's documentation].
 
-== The vector table
+== #tr((
+  en: [The vector table],
+))
 
 When describing the NVIC, I said it could "cause the processor to run
 the relevant interrupt handler code". But how does that actually work?

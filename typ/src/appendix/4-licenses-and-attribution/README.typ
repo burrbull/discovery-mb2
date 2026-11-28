@@ -1,8 +1,10 @@
 #import "../../../config.typ": *
 
-#h1([Licenses and Attribution])
+#h1((en: [Licenses and Attribution]))
 
-= Licenses
+= #tr((
+  en: [Licenses],
+))
 
 #let ln_cc_by = link("LICENSE-CC-BY")
 The documentation is licensed under
@@ -18,7 +20,9 @@ And the source code is licensed under either of
 
 at your option.
 
-= Wikimedia Commons Images
+= #tr((
+  en: [Wikimedia Commons Images],
+))
 
 The following images from Wikimedia Commons are included in this book:
 

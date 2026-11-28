@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Magnitude],
+#h1((en: [Magnitude]),
   offset: whole
 )
 

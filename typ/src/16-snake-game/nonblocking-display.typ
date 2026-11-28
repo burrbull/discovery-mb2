@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Using the non-blocking display],
+#h1((en: [Using the non-blocking display]),
   offset: whole
 )
 
@@ -34,7 +34,9 @@ The code to interact with the non-blocking interface (`src/display.rs`)
 is pretty simple and will follow a similar structure to the code we used
 to interact with the buttons. This time we'll start at the top level.
 
-= Display module
+= #tr((
+  en: [Display module],
+))
 
 #insert-code(read("src/display.rs"))
 
@@ -43,7 +45,9 @@ representing the LED display, passing it the board's `TIMER1` and
 `DisplayPins` peripherals. Then we store the display in a Mutex.
 Finally, we unmask the `TIMER1` interrupt.
 
-= Display API
+= #tr((
+  en: [Display API],
+))
 
 We then define a couple of convenience functions which allow us to
 easily set (or unset) the image to be displayed (`src/display/show.rs`).
@@ -63,7 +67,9 @@ brightness.
 
 `clear_display` does exactly as the name suggests.
 
-= Display interrupt handling
+= #tr((
+  en: [Display interrupt handling],
+))
 
 Finally, we use the `interrupt` macro to define a handler for the
 `TIMER1` interrupt. This interrupt fires many times a second, and this

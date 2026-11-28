@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Snake game])
+#h1((en: [Snake game]))
 <snake-game>
 
 #let wiki_snake_game = "https://en.wikipedia.org/wiki/Snake_(video_game_genre)"
@@ -10,7 +10,9 @@ and its two buttons as controls. In doing so, we will build on some of
 the concepts covered in the earlier chapters of this book, and also
 learn about some new peripherals and concepts.
 
-= Modularity
+= #tr((
+  en: [Modularity],
+))
 
 #let url_modules = "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
 The source code here is more modular than it probably should be. This

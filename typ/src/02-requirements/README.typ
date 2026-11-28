@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Hardware/knowledge requirements])
+#h1((en: [Hardware/knowledge requirements]))
 
 #let url_edition_guide = "https://rust-lang-nursery.github.io/edition-guide/"
 The primary knowledge requirement to read this book is to know

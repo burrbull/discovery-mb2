@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Polling],
+#h1((en: [Polling]),
   offset: whole
 )
 

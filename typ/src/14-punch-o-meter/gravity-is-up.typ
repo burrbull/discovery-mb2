@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Gravity is up?],
+#h1((en: [Gravity is up?]),
   offset: whole
 )
 

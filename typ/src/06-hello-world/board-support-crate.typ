@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Board support crate],
+#h1((en: [Board support crate]),
   offset: whole
 )
 <board-support-crate>

@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([NOP],
+#h1((en: [NOP]),
   offset: whole
 )
 

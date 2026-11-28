@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Registers])
+#h1((en: [Registers]))
 <registers>
 
 This chapter is a technical deep-dive. You can safely
@@ -37,7 +37,9 @@ Thus, the GPIO pins are organized in two groups "P0" and "P1", with a
 set of registers for reading, writing and configuring each group. The
 address above is the address of the output register for the P0 pins.)
 
-= An aside: LEDs, digital outputs and voltage levels
+= #tr((
+  en: [An aside: LEDs, digital outputs and voltage levels],
+))
 
 Drive? Pin? Low? High?
 

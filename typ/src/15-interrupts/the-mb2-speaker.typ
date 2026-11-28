@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([The MB2 Speaker],
+#h1((en: [The MB2 Speaker]),
   offset: whole
 )
 

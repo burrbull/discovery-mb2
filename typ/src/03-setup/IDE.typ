@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Getting the most out of your IDE],
+#h1((en: [Getting the most out of your IDE]),
   offset: whole
 )
 
@@ -13,7 +13,7 @@ type annotation, your preferred shortcuts and much more. This section
 explains how to get the most out of your IDE using the code obtained
 from this book's repo.
 
-#h1([IDE configuration],
+#h1((en: [IDE configuration]),
   offset: whole
 )
 
@@ -22,7 +22,9 @@ book. If your IDE is not listed below, please improve this book by
 adding a section, so that the next reader can get the best experience
 out of it.
 
-= How to build with IntelliJ
+= #tr((
+  en: [How to build with IntelliJ],
+))
 
 When editing the IntelliJ build configuration, here are a few
 non-default values:

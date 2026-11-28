@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Portability],
+#h1((en: [Portability]),
   offset: whole
 )
 

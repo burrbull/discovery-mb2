@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Sharing Data With Globals
+= #tr((
+  en: [Sharing Data With Globals],
+))
 
 #quote(block: true)[
 #let url_interrupts = "https://onevariable.com/blog/interrupts-is-threads"
@@ -16,7 +18,9 @@ program to interact with peripherals and other main program state.
 Before worrying about this bare-metal embedded problem, it is likely
 worth thinking about threads in "std" Rust.
 
-== "std" Rust: Sharing Data With A Thread
+== #tr((
+  en: ["std" Rust: Sharing Data With A Thread],
+))
 
 In "std" Rust, we also have to think about sharing data when we do
 things like spawn a thread.
@@ -183,7 +187,9 @@ the second thread tries to access the data that is now invalid. If Rust
 allowed two pieces of code to try to mutate the same data at the same,
 we could have a data race, or the data could end up corrupted.
 
-== Embedded Rust: Sharing Data With An ISR
+== #tr((
+  en: [Embedded Rust: Sharing Data With An ISR],
+))
 
 In embedded Rust we care about the same things when it comes to sharing
 data with interrupt handlers! Similar to threads, interrupts can occur
@@ -212,7 +218,9 @@ Without the ability to pass things by value, and without a heap to store
 data, that leaves us with one place to put our shared data that our ISR
 can access: `static` globals.
 
-== Embedded Rust ISR Data Sharing: The "Standard Method"
+== #tr((
+  en: [Embedded Rust ISR Data Sharing: The "Standard Method"],
+))
 
 Global variables are very much second-class citizens in Rust, with many
 limitations compared to local variables. You can declare a global state
@@ -270,7 +278,9 @@ You still cannot safely return from your ISR, but now you are in a
 position to do something about that: share the `GPIOTE` with the ISR so
 that the ISR can clear the interrupt.
 
-== Sharing Peripherals (etc) With Globals
+== #tr((
+  en: [Sharing Peripherals (etc) With Globals],
+))
 
 There's one more problem yet to solve: Rust globals must be initialized
 statically --- before the program starts. For the counter that was easy

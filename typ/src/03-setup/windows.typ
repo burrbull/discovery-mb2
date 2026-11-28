@@ -1,11 +1,13 @@
 #import "../../config.typ": *
 
-#h1([Windows],
+#h1((en: [Windows]),
   offset: whole
 )
 <install-windows>
 
-= `arm-none-eabi-gdb`
+= #tr((
+  en: [`arm-none-eabi-gdb`],
+))
 
 #let url_arm_toolchain = "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads"
 Arm provides `.exe` installers for Windows. Grab one from
@@ -20,7 +22,9 @@ $ arm-none-eabi-gcc -v
 gcc version 5.4.1 20160919 (release) (..)
 ```
 
-= PuTTY
+= #tr((
+  en: [PuTTY],
+))
 
 #let url_putty = "http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html"
 Download the latest `putty.exe` from #link(url_putty)[this site]

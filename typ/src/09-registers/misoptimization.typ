@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([(mis)Optimization],
+#h1((en: [(mis)Optimization]),
   offset: whole
 )
 

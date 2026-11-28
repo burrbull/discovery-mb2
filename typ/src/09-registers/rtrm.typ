@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([RTRM: Reading The Reference Manual],
+#h1((en: [RTRM: Reading The Reference Manual]),
   offset: whole
 )
 

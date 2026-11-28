@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Nordic nRF52833 (the "nRF52", micro:bit v2)],
+#h1((en: [Nordic nRF52833 (the "nRF52", micro:bit v2)]),
   offset: whole
 )
 
@@ -52,7 +52,9 @@ The #link(url_nrf52_ps)[product specification]
 does of course contain a lot more useful information about the chip: for
 example, that the chip is an Arm® Cortex™-M4 32-bit processor.
 
-= Arm? Cortex-M4?
+= #tr((
+  en: [Arm? Cortex-M4?],
+))
 
 If our chip is manufactured by Nordic, then who is Arm? And if our chip
 is the nRF52833, what is the Cortex-M4?

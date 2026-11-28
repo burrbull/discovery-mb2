@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Embedded Setup],
+#h1((en: [Embedded Setup]),
   offset: whole
 )
 <meet-software-embedded-setup>

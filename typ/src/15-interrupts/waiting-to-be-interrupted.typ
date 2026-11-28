@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Waiting for an interrupt],
+#h1((en: [Waiting for an interrupt]),
   offset: whole
 )
 

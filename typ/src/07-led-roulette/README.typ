@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([LED roulette])
+#h1((en: [LED roulette]))
 <led-roulette>
 
 Alright, let's build a "real" application. The goal is to get to this

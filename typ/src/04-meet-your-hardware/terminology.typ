@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Rust Embedded terminology],
+#h1((en: [Rust Embedded terminology]),
   offset: whole
 )
 
@@ -8,13 +8,17 @@ Before we dive into programming the micro:bit let's have a quick look at
 the libraries and terminology that will be important for all the future
 chapters.
 
-= Abstraction layers
+= #tr((
+  en: [Abstraction layers],
+))
 
 For any fully supported microcontroller/board with a microcontroller,
 you will usually hear the following terms being used for their levels of
 abstraction:
 
-== Peripheral Access Crate (PAC)
+== #tr((
+  en: [Peripheral Access Crate (PAC)],
+))
 
 #let ln_nrf52_pac = link("https://crates.io/crates/nrf52833-pac")[nRF52]
 The job of the PAC is to provide a safe (ish) direct interface to the
@@ -25,7 +29,9 @@ fulfill your needs or when you are developing higher-level code for
 them. Unsurprisingly, the PAC we are (mostly implicitly) going to use is
 for the #ln_nrf52_pac.
 
-== Hardware Abstraction Layer (HAL)
+== #tr((
+  en: [Hardware Abstraction Layer (HAL)],
+))
 
 #let ln_nrf52_hal = link("https://crates.io/crates/nrf52833-hal")[nRF52-hal]
 The job of the HAL is to build up on top of the chip's PAC and provide
@@ -35,7 +41,9 @@ whole peripherals away into single structs that can, for example, be
 used to send data around via the peripheral. We are going to use the
 #ln_nrf52_hal.
 
-== Board Support Crate (BSP)
+== #tr((
+  en: [Board Support Crate (BSP)],
+))
 
 \(In non-Rust situations this is usually called the Board Support
 Package, hence the acronym.)
@@ -51,7 +59,9 @@ search for them on `crates.io`. Luckily for us though, the micro:bit
 does have a #link(url_bsp)[BSP], so we
 are going to use that on top of our HAL as well.
 
-= Unifying the layers
+= #tr((
+  en: [Unifying the layers],
+))
 
 #let ln_hal = link("https://crates.io/crates/embedded-hal")[`embedded-hal`]
 Next we are going to have a look at a very central piece of software in
@@ -73,7 +83,9 @@ Drivers that are written in such a way are called
 _platform-agnostic_. Luckily for us, the drivers we will be getting
 from `crates.io` are almost all platform agnostic.
 
-= Further reading
+= #tr((
+  en: [Further reading],
+))
 
 #let ln_thezoq2 = link("https://github.com/TheZoq2/")[TheZoq2]
 #let yt_oxidize = "https://www.youtube.com/watch?v=vLYit_HHPaY"
