@@ -5,5 +5,7 @@
 )
 
 #let url_epub = "/discovery-mb2/Rust%20Embedded%20MB2%20Discovery%20Book.epub"
-You can download the EPUB version of this book here:
-#link(url_epub)[Download]
+#tr((
+en: [
+  You can download the EPUB version of this book here: #link(url_epub)[Download]
+]))

@@ -6,7 +6,10 @@
 <install-macos>
 
 #let ln_brew = link("http://brew.sh/")[Homebrew]
-All the tools can be installed using #ln_brew:
+#tr((
+en: [
+  All the tools can be installed using #ln_brew:
+]))
 
 ```console
 $ # GDB debugger - The version in brew is built for all architectures including all of the ARM embedded cores
@@ -19,4 +22,7 @@ $ # lsusb lists USB ports
 $ brew install lsusb
 ```
 
-That's all! Go to the #link(<verify-installation>)[next section].
+#tr((
+en: [
+  That's all! Go to the #link(<verify-installation>)[next section].
+]))

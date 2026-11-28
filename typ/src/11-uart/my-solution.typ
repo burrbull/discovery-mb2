@@ -4,6 +4,9 @@
   offset: whole
 )
 
-You will find my solution in `src/main.rs`:
+#tr((
+en: [
+  You will find my solution in `src/main.rs`:
+]))
 
 #insert-code(read("src/main.rs"))

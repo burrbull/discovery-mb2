@@ -4,54 +4,75 @@
   offset: whole
 )
 
-The first step is to build our "binary" crate. Because the
-microcontroller has a different architecture than your computer we'll
-have to cross compile. Cross compiling in Rust land is as simple as
-passing an extra `--target` flag to `rustc`or Cargo. The complicated
-part is figuring out the argument of that flag: the _name_ of the
-target.
+#tr((
+en: [
+  The first step is to build our "binary" crate. Because the
+  microcontroller has a different architecture than your computer we'll
+  have to cross compile. Cross compiling in Rust land is as simple as
+  passing an extra `--target` flag to `rustc`or Cargo. The complicated
+  part is figuring out the argument of that flag: the _name_ of the
+  target.
+]))
 
-As we already know the microcontroller on the micro:bit v2 has a
-Cortex-M4F processor in it. `rustc` knows how to cross-compile to the
-Cortex-M architecture and provides several different targets that cover
-the different processors families within that architecture:
-- `thumbv6m-none-eabi`, for the Cortex-M0 and Cortex-M1 processors
-- `thumbv7m-none-eabi`, for the Cortex-M3 processor
-- `thumbv7em-none-eabi`, for the Cortex-M4 and Cortex-M7 processors
-- `thumbv7em-none-eabihf`, for the Cortex-M4#[*F*] and
-  Cortex-M7#[*F*] processors
-- `thumbv8m.main-none-eabi`, for the Cortex-M33 and Cortex-M35P
-  processors
-- `thumbv8m.main-none-eabihf`, for the Cortex-M33#[*F*] and
-  Cortex-M35P#[*F*] processors
+#tr((
+en: [
+  As we already know the microcontroller on the micro:bit v2 has a
+  Cortex-M4F processor in it. `rustc` knows how to cross-compile to the
+  Cortex-M architecture and provides several different targets that cover
+  the different processors families within that architecture:
+  - `thumbv6m-none-eabi`, for the Cortex-M0 and Cortex-M1 processors
+  - `thumbv7m-none-eabi`, for the Cortex-M3 processor
+  - `thumbv7em-none-eabi`, for the Cortex-M4 and Cortex-M7 processors
+  - `thumbv7em-none-eabihf`, for the Cortex-M4#[*F*] and
+    Cortex-M7#[*F*] processors
+  - `thumbv8m.main-none-eabi`, for the Cortex-M33 and Cortex-M35P
+    processors
+  - `thumbv8m.main-none-eabihf`, for the Cortex-M33#[*F*] and
+    Cortex-M35P#[*F*] processors
+]))
 
-"Thumb" here refers to a version of the Arm instruction set that has
-smaller instructions for reduced code size (it's a pun, see). The
-`hf`/`F` parts have hardware floating point acceleration. This will make
-numeric computations involving fractional ("floating decimal point")
-computations much faster.
+#tr((
+en: [
+  "Thumb" here refers to a version of the Arm instruction set that has
+  smaller instructions for reduced code size (it's a pun, see). The
+  `hf`/`F` parts have hardware floating point acceleration. This will make
+  numeric computations involving fractional ("floating decimal point")
+  computations much faster.
+]))
 
-For the micro:bit v2, we'll want the `thumbv7em-none-eabihf` target.
+#tr((
+en: [
+  For the micro:bit v2, we'll want the `thumbv7em-none-eabihf` target.
+]))
 
-Before cross-compiling you have to download a pre-compiled version of
-the standard library (a reduced version of it, actually) for your
-target. That's done using `rustup`:
+#tr((
+en: [
+  Before cross-compiling you have to download a pre-compiled version of
+  the standard library (a reduced version of it, actually) for your
+  target. That's done using `rustup`:
+]))
 
 ```console
 $ rustup target add thumbv7em-none-eabihf
 ```
 
-You only need to do the above step once; `rustup` will then update this
-target (re-installing a new standard library `rust-std` component that
-contains the `core` library we use) whenever you update your toolchain.
-Therefore you can skip this step if you have already added the necessary
-target while
-#link(<verifying-cargo-embed>)[verifying your setup].
+#tr((
+en: [
+  You only need to do the above step once; `rustup` will then update this
+  target (re-installing a new standard library `rust-std` component that
+  contains the `core` library we use) whenever you update your toolchain.
+  Therefore you can skip this step if you have already added the necessary
+  target while
+  #link(<verifying-cargo-embed>)[verifying your setup].
+]))
 
-With the `rust-std` component in place you can now cross compile the
-program using Cargo. Make sure you are in the
-`mdbook/src/05-meet-your-software` directory in the Git repo, then
-build. This initial code is an example, so we compile it as such.
+#tr((
+en: [
+  With the `rust-std` component in place you can now cross compile the
+  program using Cargo. Make sure you are in the
+  `mdbook/src/05-meet-your-software` directory in the Git repo, then
+  build. This initial code is an example, so we compile it as such.
+]))
 
 ```console
 $ cargo build --example init
@@ -63,23 +84,32 @@ $ cargo build --example init
 ```
 
 #quote(block: true)[
-*NOTE* Be sure to compile this crate _without_
-optimizations. The provided `Cargo.toml` file and build command above
-will ensure optimizations are off as long as you _don't_ pass
-`cargo` the `--release` flag.
+#tr((
+en: [
+  *NOTE* Be sure to compile this crate _without_
+  optimizations. The provided `Cargo.toml` file and build command above
+  will ensure optimizations are off as long as you _don't_ pass
+  `cargo` the `--release` flag.
+]))
 ]
 
-OK, now we have produced an executable. This executable won't blink any
-LEDs: it's just a simplified version that we will build upon later in
-the chapter. As a sanity check, let's verify that the produced
-executable is actually an Arm binary. (The command below is equivalent
-to
+#tr((
+en: [
+  OK, now we have produced an executable. This executable won't blink any
+  LEDs: it's just a simplified version that we will build upon later in
+  the chapter. As a sanity check, let's verify that the produced
+  executable is actually an Arm binary. (The command below is equivalent
+  to
+]))
 
 ```
 readelf -h ../../../target/thumbv7em-none-eabihf/debug/examples/init
 ```
 
-on systems that have `readelf`\.)
+#tr((
+en: [
+  on systems that have `readelf`.)
+]))
 
 ```console
 $ cargo readobj --example init -- --file-headers
@@ -106,7 +136,13 @@ ELF Header:
   Section header string table index: 19
 ```
 
-If your numbers don't exactly match these, don't worry: a lot of this is
-quite dependent on the current build environment.
+#tr((
+en: [
+  If your numbers don't exactly match these, don't worry: a lot of this is
+  quite dependent on the current build environment.
+]))
 
-Next, we'll flash the program into our microcontroller.
+#tr((
+en: [
+  Next, we'll flash the program into our microcontroller.
+]))

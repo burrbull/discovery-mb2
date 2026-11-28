@@ -4,6 +4,9 @@
   offset: whole
 )
 
-My solution is in `src/main.rs`.
+#tr((
+en: [
+  My solution is in `src/main.rs`.
+]))
 
 #insert-code(read("src/main.rs"))

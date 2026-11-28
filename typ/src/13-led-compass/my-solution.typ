@@ -4,6 +4,9 @@
   offset: whole
 )
 
-Here's my solution (in `src/main.rs`):
+#tr((
+en: [
+  Here's my solution (in `src/main.rs`):
+]))
 
 #insert-code(read("src/main.rs"))
