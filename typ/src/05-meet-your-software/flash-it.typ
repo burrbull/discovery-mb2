@@ -5,27 +5,27 @@
 )
 <meet-software-flash>
 
-#tr((
+#tr(
 en: [
   Flashing is the process of moving our program into the microcontroller's
   persistent memory. Once flashed, the microcontroller will execute the
   flashed program every time it is powered on.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Our program will be the _only_ program in the microcontroller
   memory. By this I mean that there's nothing else running on the
   microcontroller: no OS, no "daemon", nothing. Our program has full
   control over the device.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Flashing the binary itself is quite simple, thanks to `cargo embed`.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Before executing that command though, let's look into what it actually
   does. If you look at the side of your micro:bit with the USB connector
@@ -40,21 +40,21 @@ en: [
     for our MCU.
   + Provide an interface for programming and debugging our NRF52833 (this
     is the relevant purpose for now).
-]))
+])
 
-#tr((
+#tr(
 en: [
   This chip acts as sort of bridge between our computer (to which it is
   connected via USB) and the MCU (to which it is connected via traces and
   communicates with using the SWD protocol). This bridge enables us to
   flash new binaries on to the MCU, inspect a program's state via a
   debugger and do other useful things.
-]))
+])
 
-#tr((
+#tr(
 en: [
   So lets flash it!
-]))
+])
 
 ```console
 $ cargo embed --example init
@@ -64,7 +64,7 @@ $ cargo embed --example init
     Finished flashing in 0.608s
 ```
 
-#tr((
+#tr(
 en: [
   You will notice that `cargo-embed` does not exit after outputting the
   last line. This is intended: you should not close `cargo-embed`, since
@@ -74,4 +74,4 @@ en: [
   actually executes the build and then flashes the resulting binary on to
   the chip. This means you can leave out the `cargo build` step in the
   future if you want to flash your code right away.
-]))
+])

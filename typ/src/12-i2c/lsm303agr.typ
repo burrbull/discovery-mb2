@@ -4,23 +4,23 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   Both of the motion sensors on the micro:bit, the magnetometer and the
   accelerometer, are packaged in a single component: the LSM303AGR
   integrated circuit. These two sensors can be accessed via an I2C bus.
   Each sensor behaves like an I2C target and has a _different_
   address.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Each sensor has its own memory where it stores the results of sensing
   its environment. Our interaction with these sensors will mainly involve
   reading their memory.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The memory of these sensors is modeled as byte addressable registers.
   These sensors can be configured too; that's done by writing to their
@@ -28,33 +28,33 @@ en: [
   peripherals _inside_ the microcontroller. The difference is that
   their registers are not mapped into the microcontrollers' memory.
   Instead, their registers have to be accessed via the I2C bus.
-]))
+])
 
 #let url_lsm303 = "https://www.st.com/resource/en/datasheet/lsm303agr.pdf"
-#tr((
+#tr(
 en: [
   The main source of information about the LSM303AGR is its
   #link(url_lsm303)[Data Sheet].
   Read through it to see how one can read the sensors' registers.
   That part is in:
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   Section 6.1.1 I2C Operation - Page 38 - LSM303AGR Data Sheet
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   The other part of the documentation relevant to this book is the
   description of the registers. That part is in:
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   Section 8 Register description - Page 46 - LSM303AGR Data Sheet
-]))
+])
 ]

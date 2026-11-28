@@ -3,34 +3,34 @@
 #h1((en: [How to use GDB]))
 <how-to-use-gdb>
 
-#tr((
+#tr(
 en: [
   Below are some useful GDB commands that can help us debug our programs.
   This assumes you have
   #link(<meet-software-flash>)[flashed a program] onto
   your microcontroller and attached GDB to a `cargo-embed` session.
-]))
+])
 
-= #tr((
+= #tr(
   en: [General Debugging],
-))
+)
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE*: Many of the commands you see below can be executed using
   a short form. For example, `continue` can simply be used as `c`, or
   `break $location` can be used as `b $location`. Once you have experience
   with the commands below, try to see how short you can get the commands
   to go before GDB doesn't recognize them!
-]))
+])
 ]
 
-== #tr((
+== #tr(
   en: [Dealing with Breakpoints],
-))
+)
 
-#tr((
+#tr(
 en: [
   - `break $location`: Set a breakpoint at a place in your code. The value
     of `$location` can include:
@@ -51,13 +51,13 @@ en: [
     - `enable $n`: Enable breakpoint `$n`
   - `disable`: Disable all set breakpoints
     - `disable $n`: Disable breakpoint `$n`
-]))
+])
 
-== #tr((
+== #tr(
   en: [Controlling Execution],
-))
+)
 
-#tr((
+#tr(
 en: [
   - `continue`: Begin or continue execution of your program
   - `next`: Execute the next line of your program
@@ -70,13 +70,13 @@ en: [
   - `jump $location`: Resume execution at specified location:
     - `jump 123`: Resume execution at line 123
     - `jump 0x080012f2`: Resume execution at address 0x080012f2
-]))
+])
 
-== #tr((
+== #tr(
   en: [Printing Information],
-))
+)
 
-#tr((
+#tr(
 en: [
   - `print /$f $data` - Print the value contained by the variable `$data`.
     Optionally format the output with `$f`, which can include:
@@ -93,13 +93,13 @@ en: [
   - `disassemble $location`
     - `disassemble /r main`: Disassemble the function `main`, using `/r`
       to show the bytes that make up each instruction
-]))
+])
 
-== #tr((
+== #tr(
   en: [Looking at the Symbol Table],
-))
+)
 
-#tr((
+#tr(
 en: [
   - `info functions $regex`: Print the names and data types of functions
     matched by `$regex`, omit `$regex` to print all functions
@@ -112,13 +112,13 @@ en: [
     matched by `$regex`, omit `$regex` to print all global variables
   - `ptype $data`: Print more detailed information about `$data`
     - `ptype cp`: Print detailed type information about the variable `cp`
-]))
+])
 
-== #tr((
+== #tr(
   en: [Poking around the Program Stack],
-))
+)
 
-#tr((
+#tr(
 en: [
   - `backtrace $n`: Print trace of `$n` frames, or omit `$n` to print all
     frames
@@ -134,13 +134,13 @@ en: [
     frame, omit `$r` for all registers
     - `info registers $sp`: Print the value of the stack pointer register
       `$sp` in the current frame
-]))
+])
 
-== #tr((
+== #tr(
   en: [Controlling `cargo-embed` Remotely],
-))
+)
 
-#tr((
+#tr(
 en: [
   - `monitor reset`: Reset the CPU, starting execution over again
-]))
+])

@@ -4,56 +4,56 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   One of the registers of `P0`, the `IN` register, is documented as a
   read-only register.
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   6.8.2.4 IN - Pages 145 and 146
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   Note that in the 'Access' column of the table, only the 'R' is given for
   this register. We are not supposed to write to this register or Bad
   Stuff May Happen.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Registers have different read/write permissions. Some of them are write
   only, others can be read and written to and there must be others that
   are read only.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Directly working with hexadecimal addresses is also error-prone. You
   already saw that trying to access an invalid memory address caused an
   exception which disrupted the execution of our program.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Wouldn't it be nice if we had an API to manipulate registers in a "safe"
   manner? Ideally, the API should encode these three points I've
   mentioned: No messing around with the actual addresses, should respect
   read/write permissions and should prevent modification of the reserved
   parts of a register.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Well, we do! `registers::init()` actually returns a value that provides
   a type safe API to manipulate the registers of the `P0` and `P1` ports.
-]))
+])
 
-#tr((
+#tr(
 en: [
   As you may remember: a group of registers associated to a peripheral is
   called register block, and it's located in a contiguous region of
@@ -65,25 +65,25 @@ en: [
   values like `u32`, instead they take yet another newtype that can be
   constructed using the builder pattern and that prevent the modification
   of the reserved parts of the register.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The best way to get familiar with this API is to port our running
   example to it (`examples/type-safe.rs`).
-]))
+])
 
 #insert-code(read("examples/type-safe.rs"))
 
-#tr((
+#tr(
 en: [
   First thing you notice: There are no magic addresses involved. Instead
   we use a more human friendly way, `p0.out`, to refer to the `OUT`
   register in the `P0` port register block.
-]))
+])
 
 #let ln_modify = link("https://docs.rs/svd2rust/latest/svd2rust/#modify")[`modify`]
-#tr((
+#tr(
 en: [
   The register block has a #ln_modify
   method that takes a closure. Before this closure is called, the `OUT`
@@ -93,40 +93,40 @@ en: [
   once the closure returns. In our case, the current value of the register
   is also passed in the `w` parameter, allowing us to just manipulate `w`
   when we want to keep the rest of the register bits as is.
-]))
+])
 
 #let ln_read = link("https://docs.rs/svd2rust/latest/svd2rust/#read")[`read`]
 #let ln_write = link("https://docs.rs/svd2rust/latest/svd2rust/#write")[`write`]
-#tr((
+#tr(
 en: [
   The `modify` method is defined for registers that allow both write and
   read access. If you'd like to just read a register's value, but not
   update it, you can use the #ln_read method.
   Or, if you simply want to write a register value without reading,
   there's the #ln_write method.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Read-only registers only expose `read`, and write-only registers only
   expose `write`. This prevents users from accessing a register in a way
   that's not allowed, and therefore you don't need to wrap the calls in an
   `unsafe` block. And you don't need to figure out the exact register
   address and bit positions yourself!
-]))
+])
 
-#tr((
+#tr(
 en: [
   Let's run this program! There's some interesting stuff we can do
   _while_ debugging the program.
-]))
+])
 
-#tr((
+#tr(
 en: [
   `p0` is a reference to the `P0` port's register block. `print p0` will
   return the base address of the register block, and `print *p0` will
   print its value.
-]))
+])
 
 ```
 $ cargo run
@@ -394,7 +394,7 @@ $1 = nrf52833_pac::p0::RegisterBlock {
 ```
 
 #let url_lto = "https://en.wikipedia.org/wiki/Interprocedural_optimization"
-#tr((
+#tr(
 en: [
   All these newtypes and closures sound like they'd generate large,
   bloated programs.
@@ -402,22 +402,22 @@ en: [
   enabled, though, you'll see exactly the same instructions that the
   "unsafe" version that used `write_volatile` and hexadecimal addresses
   had!
-]))
+])
 
-#tr((
+#tr(
 en: [
   Use `cargo objdump` to grab the assembler code to
   `release.type-safe.dump`:
-]))
+])
 
 ```console
 cargo objdump -q --release --example type-safe -- --disassemble --no-show-raw-insn  > release.type-safe.dump
 ```
 
-#tr((
+#tr(
 en: [
   Then search for `main` in `release.type-safe.dump`
-]))
+])
 
 ```
 00000158 <main>:
@@ -446,14 +446,14 @@ en: [
      190:       b   0x190 <registers::__cortex_m_rt_main::h0e9b57c6799332fd+0x30> @ imm = #-0x4
 ```
 
-#tr((
+#tr(
 en: [
   You can validate that this yields the exact same binary as the one with
   the calls to `ptr::read_volatile` and `ptr::write_volatile`.
-]))
+])
 
 #let ln_svd2rust = link("https://crates.io/crates/svd2rust")[svd2rust]
-#tr((
+#tr(
 en: [
   The best part of all this is that nobody had to write a single line of
   code to implement the GPIO API. All the code was automatically generated
@@ -463,4 +463,4 @@ en: [
   The file contains the layout of register blocks, the base addresses,
   the read/write permissions of each register, the layout of the registers,
   whether a register has reserved bits and lots of other useful information.
-]))
+])

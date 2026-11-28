@@ -4,54 +4,54 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   What solution did you come up with?
-]))
+])
 
-#tr((
+#tr(
 en: [
   Here's mine. It's probably one of the simplest (but of course not most
   beautiful) ways to generate the required matrix:
-]))
+])
 
 #insert-code(read("src/main.rs"))
 
-#tr((
+#tr(
 en: [
   One more thing! Check that your solution also works when compiled in
   "release" mode:
-]))
+])
 
 ```console
 $ cargo embed --release
 ```
 
-#tr((
+#tr(
 en: [
   If you want to debug your "release" mode binary you'll have to use a
   different GDB command:
-]))
+])
 
 ```console
 $ gdb ../../../target/thumbv7em-none-eabihf/release/led-roulette
 ```
 
-#tr((
+#tr(
 en: [
   The Rust compiler modifies the machine instructions generated in a
   release build (sometimes by a lot) in order to try to make the code
   faster or smaller. Unfortunately, GDB has a hard time figuring out what
   is going on after this. As a result, debugging release builds with GDB
   can be difficult.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Binary size is something we should always keep an eye on! How big is
   your solution? You can check that using the `size` command on the
   release binary:
-]))
+])
 
 ```console
 $ cargo size --release -- -A
@@ -79,13 +79,13 @@ section              size        addr
 Total              283715
 ```
 
-#tr((
+#tr(
 en: [
   Your numbers may differ somewhat depending on how your code is built:
   this is OK.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Know how to read this output? The `text` section contains the program
   instructions. The `rodata` section contains read-only data stored with
@@ -97,4 +97,4 @@ en: [
   statistics most of the binary is actually made up of debugging related
   sections. However, those are not flashed to the microcontroller at any
   time --- after all they aren't relevant for the execution.
-]))
+])

@@ -3,15 +3,15 @@
 #h1((en: [Hello World]))
 <hello-world>
 
-#tr((
+#tr(
 en: [
   In the last section, you wrote a sort of "Hello World" program. But for
   embedded programmers, the "real Hello World" is to blink an LED --- any
   LED --- on and off once per second. A program that does this is commonly
   known as a "blinky".
-]))
+])
 
-#tr((
+#tr(
 en: [
   Why blinky? Because this shows that you have enough control of the board
   you're working with to perform this simple task. You can get a program
@@ -19,17 +19,17 @@ en: [
   appropriate pin on the MCU, you can delay for a fixed amount of time.
   Once you have this much control, other tasks become much more
   straightforward.
-]))
+])
 
-#tr((
+#tr(
 en: [
   In previous chapters, you found out several ways to load a program onto
   your MB2. Now it's just a question of which pin you turn on and off, and
   how you delay between these actions.
-]))
+])
 
 #let url_schematic = "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF"
-#tr((
+#tr(
 en: [
   Let's start by finding out how to work with the needed pins.
   There's a path you can follow for this if you know how to read electronic
@@ -41,9 +41,9 @@ en: [
   that turns it on or off. The LED "display" on the MB2 is hooked up in a
   more complicated way to allow turning on and off combinations of LEDs at
   once: a feature that we will be using shortly.)
-]))
+])
 
-#tr((
+#tr(
 en: [
   We will work with the LED in the upper-left corner of the MB2 display.
   Tracing the `ROW1` and `COL1` wires this LED is connected to, we can see
@@ -53,18 +53,18 @@ en: [
   pins (solder balls, really) on the bottom of the chip --- useless to us.
   `AIN4` just means that this pin can act as an "Analog Input", which is
   also currently useless to us. (It will come into play later.)
-]))
+])
 
-#tr((
+#tr(
 en: [
   This leaves `P0.21` and `P0.28`. These labels correspond to bits in the
   memory of the nRF52833 that can be turned on and off to get the LED to
   light up. Because electronics reasons, if pin `P0.21` is turned on (thus
   outputting 3.3V) and pin `P0.28` is turned off (thus accepting voltage)
   the LED will light up.
-]))
+])
 
-#tr((
+#tr(
 en: [
   But what do we do in software to cause this to occur? We will work at
   the level of the `nrf52833-hal` crate. The Hardware Abstraction Layer
@@ -72,31 +72,31 @@ en: [
   microcontroller easier to work with. As can be seen from the name, we
   have one for the microcontroller on the MB2. It happens to contain
   everything needed to turn our target LED on.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Take a look at `examples/light-up.rs` in this chapter's directory, and
   then try running it. You could use something fancy like before, but we
   have it set up so that
-]))
+])
 
 ```
 cargo run --example light-up
 ```
 
-#tr((
+#tr(
 en: [
   will load and run your program. That one LED should now be brightly lit!
-]))
+])
 
 #insert-code(read("examples/light-up.rs"))
 
-#tr((
+#tr(
 en: [
   Note that we access the Peripheral Access Crate (PAC) for this chip
   through our HAL crate. There's a complicated dance needed to get access
   to our pins. Finally, since we can just initialize the pins to the right
   levels, we don't need to set them. Wiggling the pins is a topic for the
   next section.
-]))
+])

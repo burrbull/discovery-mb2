@@ -4,7 +4,7 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   We will next display the snake and food on the LEDs of the MB2 screen.
   So far, we have used the blocking interface, which provides for LEDs to
@@ -14,9 +14,9 @@ en: [
   to tell which direction the snake was heading. Let's figure out how to
   allow the LED brightness to vary: we can make the snake's body a bit
   dimmer, which will help sort out the clutter.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The `microbit` library makes available two different interfaces to the
   LED matrix. There is the blocking interface we've already seen in
@@ -25,9 +25,9 @@ en: [
   LED is either "on" or "off", but the `microbit::display::nonblocking`
   module simulates ten levels of brightness for each LED by rapidly
   switching the LED on and off.
-]))
+])
 
-#tr((
+#tr(
 en: [
   (There is no great reason the two display modes of the `microbit`
   library crate have to be separate and use separate code. A more complete
@@ -37,42 +37,42 @@ en: [
   perfected, or even close. Always think about what you might do
   differently. For now, though, we'll work with what we have, which is
   adequate for our immediate purpose.)
-]))
+])
 
-#tr((
+#tr(
 en: [
   The code to interact with the non-blocking interface (`src/display.rs`)
   is pretty simple and will follow a similar structure to the code we used
   to interact with the buttons. This time we'll start at the top level.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Display module],
-))
+)
 
 #insert-code(read("src/display.rs"))
 
-#tr((
+#tr(
 en: [
   First, we initialize a `microbit::display::nonblocking::Display` struct
   representing the LED display, passing it the board's `TIMER1` and
   `DisplayPins` peripherals. Then we store the display in a Mutex.
   Finally, we unmask the `TIMER1` interrupt.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Display API],
-))
+)
 
-#tr((
+#tr(
 en: [
   We then define a couple of convenience functions which allow us to
   easily set (or unset) the image to be displayed (`src/display/show.rs`).
-]))
+])
 
 #insert-code(read("src/display/show.rs"))
 
-#tr((
+#tr(
 en: [
   `display_image` takes an image and tells the display to show it. Like
   the `Display::show` method that it calls, this function takes a struct
@@ -84,18 +84,18 @@ en: [
   is either illuminated or not (like when we used the blocking interface),
   whereas in a `GreyscaleImage` each "pixel" can have a different
   brightness.
-]))
+])
 
-#tr((
+#tr(
 en: [
   `clear_display` does exactly as the name suggests.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Display interrupt handling],
-))
+)
 
-#tr((
+#tr(
 en: [
   Finally, we use the `interrupt` macro to define a handler for the
   `TIMER1` interrupt. This interrupt fires many times a second, and this
@@ -103,13 +103,13 @@ en: [
   off to give the illusion of varying brightness levels. All our handler
   code does is call the `Display::handle_display_event` method, which
   handles this (`src/display/interrupt.rs`).
-]))
+])
 
 #insert-code(read("src/display/interrupt.rs"))
 
-#tr((
+#tr(
 en: [
   Now we can understand how our `main` function will do display: we will
   call `init_display` and use the new functions we have defined to
   interact with it.
-]))
+])

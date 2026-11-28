@@ -4,25 +4,25 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   Not all the peripheral memory can be accessed. Look at this program
   (`examples/bad.rs`).
-]))
+])
 
 #insert-code(read("examples/bad.rs"))
 
-#tr((
+#tr(
 en: [
   This address is close to the `OUT` address we used before but this
   address is _invalid_, in the sense that there's no register at this
   address.
-]))
+])
 
-#tr((
+#tr(
 en: [
    Now, let's try it.
-]))
+])
 
 ```console
 $ cargo run
@@ -48,29 +48,29 @@ Breakpoint 3, cortex_m_rt::HardFault_ (ef=0x2001ffb8) at src/lib.rs:1046
 (gdb) 
 ```
 
-#tr((
+#tr(
 en: [
   We tried to do an invalid operation, reading memory that doesn't exist,
   so the processor raised an _exception_: a _hardware_
   exception.
-]))
+])
 
-#tr((
+#tr(
 en: [
   In most cases, exceptions are raised when the processor attempts to
   perform an invalid operation. Exceptions break the normal flow of a
   program and force the processor to execute an _exception handler_,
   which is just a function/subroutine.
-]))
+])
 
-#tr((
+#tr(
 en: [
   There are different kind of exceptions. Each kind of exception is raised
   by different conditions and each one is handled by a different exception
   handler.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The `registers` crate depends on the `cortex-m-rt` crate which defines a
   default _hard fault_ handler, named `HardFault_`, that handles the
@@ -78,7 +78,7 @@ en: [
   `HardFault`\; that's why the debugger halted your program while it was
   executing the exception handler. We can get more information about the
   exception from the debugger. Let's see:
-]))
+])
 
 ```
 (gdb) list
@@ -95,11 +95,11 @@ en: [
 1050    #[no_mangle]
 ```
 
-#tr((
+#tr(
 en: [
   `ef` is a snapshot of the program state right before the exception
   occurred. Let's inspect it:
-]))
+])
 
 ```
 (gdb) print/x *ef
@@ -115,13 +115,13 @@ $1 = cortex_m_rt::ExceptionFrame {
 }
 ```
 
-#tr((
+#tr(
 en: [
   There are several fields here but the most important one is `pc`, the
   Program Counter register. The address in this register points to the
   instruction that generated the exception. Let's disassemble the program
   around the bad instruction.
-]))
+])
 
 ```
 (gdb) disassemble /m ef.pc
@@ -163,23 +163,23 @@ Dump of assembler code for function core::ptr::read_volatile<u32>:
 End of assembler dump.
 ```
 
-#tr((
+#tr(
 en: [
   The exception was caused by the `ldr r0, [r0, #0]` instruction, a read
   instruction. The instruction tried to read the memory at the address
   indicated by the `r0` _CPU register_. By the way, a CPU (processor)
   register not a memory mapped register; it doesn't have an associated
   address like, say, `OUT`.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Wouldn't it be nice if we could check what the value of the `r0`
   register was right at the instant when the exception was raised? Well,
   we already did! The `r0` field in the `ef` value we printed before is
   the value of `r0` register had when the exception was raised. Here it is
   again:
-]))
+])
 
 ```
 (gdb) print/x *ef
@@ -195,8 +195,8 @@ $1 = cortex_m_rt::ExceptionFrame {
 }
 ```
 
-#tr((
+#tr(
 en: [
   `r0` contains the value `0x5000_A784` which is the invalid address we
   called the `read_volatile` function with.
-]))
+])

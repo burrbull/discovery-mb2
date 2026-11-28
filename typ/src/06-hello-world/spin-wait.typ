@@ -4,46 +4,46 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   To blink the LED, we need to wait about a half-second between each
   change. How do we do that?
-]))
+])
 
-#tr((
+#tr(
 en: [
   Well, here's the dumb way. It's not good, but it's a start. Take a look
   at `examples/spin-wait.rs`.
-]))
+])
 
 #insert-code(read("examples/spin-wait.rs"))
 
-#tr((
+#tr(
 en: [
   Run this with `cargo run --release --example spin-wait` --- the
   `--release` is really important here --- and you should see the LED on
   your MB2 flash on and off _about_ once per second.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Things you might be wondering:
-]))
-- #tr((
+])
+- #tr(
   en: [
     *What are those `_` characters in that number?* Rust allows
     these in numbers and ignores them. It's really convenient to make big
     numbers more readable. Here we are using them as commas (or whatever
     the separator is for groups of three digits in your country).
-  ]))
-- #tr((
+  ])
+- #tr(
   en: [
     *If the nRF52833 is running at 64MHz, why is the wait loop
     iterating only 4M times? Shouldn't it be 32M?* The wait loop executes
     several instructions each time through: the `nop` (see next section),
     some bookkeeping, and a branch back to the start of the loop. The code
     generated is roughly this for the first `wait()` call
-  ]))
+  ])
 
   ```asm
   .LBB1_4:
@@ -53,10 +53,10 @@ en: [
       bne  .LBB1_4
   ```
 
-  #tr((
+  #tr(
   en: [
     and this for the second
-  ]))
+  ])
 
   ```asm
   .LBB1_6:
@@ -65,34 +65,34 @@ en: [
       bne   .LBB1_6
   ```
 
-  #tr((
+  #tr(
   en: [
     This is only three or four instructions, but the backward branch may
     cost an extra bit. Notice that these _are not the same_: the
     compiler chooses to emit different instructions for the first and
     second wait loops. See "it varies depending" below.
-  ]))
+  ])
 
-  #tr((
+  #tr(
   en: [
     Still, we're executing about 4 instructions per loop iteration. This
     means that on our 64MHz CPU a half-second spin should take 64M/2/4 =
     8M iterations to complete. So something is slowing us down by a factor
     of 2. What? I dunno. This whole thing is terrible.
-  ]))
-- #tr((
+  ])
+- #tr(
   en: [
     *Why is `--release` so all-important?* Try without it. Notice
     that the LED is still flashing on and off, but with a period of
     _many_ seconds. The wait loop is now unoptimized and is taking
     many instructions each time through.
-  ]))
-- #tr((
+  ])
+- #tr(
   en: [
     *What is that `nop()` call and why is it there?* We shall
     answer this in the next section.
-  ]))
-- #tr((
+  ])
+- #tr(
   en: [
     *Why do you refer to this as "the dumb way"?*
     - *It isn't precise*. Trying to tune that loop to reliably hit
@@ -104,16 +104,16 @@ en: [
       it should quietly sleep until it is needed again. This doesn't
       matter much if you have USB power. But if you hook up your MB2 using
       the battery pack you'll really feel this.
-  ]))
+  ])
 
-#tr((
+#tr(
 en: [
   In the next section, we'll discuss `nop()`. After that, we'll talk more
   about the other things about our blinky that need improving.
-]))
+])
 
-#tr((
+#tr(
 en: [
   For such a simple program, this is a pretty complicated program. That's
   why we start with blinky.
-]))
+])

@@ -1,24 +1,24 @@
 #import "../../config.typ": *
 
-= #tr((
+= #tr(
   en: [NVIC and Interrupt Priority],
-))
+)
 <nvic-and-interrupt-priority>
 
-#tr((
+#tr(
 en: [
   We've seen that interrupts make our processor immediately jump to
   another function in the code, but what's going on behind the scenes to
   allow this to happen? In this section we'll cover some technical details
   that won't be necessary for the rest of the book, so feel free to skip
   ahead if you're not interested.
-]))
+])
 
-== #tr((
+== #tr(
   en: [The Interrupt Controller],
-))
+)
 
-#tr((
+#tr(
 en: [
   Interrupts allow the processor to respond to peripheral events such as a
   GPIO input pin changing state, a timer completing its cycle, or a UART
@@ -26,18 +26,18 @@ en: [
   event and informs a dedicated interrupt-handling peripheral. On Arm
   processors, the interrupt-handling peripheral is called the NVIC --- the
   Nested Vector Interrupt Controller.
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* On other microcontroller architectures such as RISC-V the
   names and details discussed here will differ, but the underlying
   principles are generally very similar.
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   The NVIC can receive requests to trigger an interrupt from many
   peripherals. It's even common for a peripheral to have multiple possible
@@ -46,22 +46,22 @@ en: [
   interrupt. The job of the NVIC is to prioritize these interrupts,
   remember which ones still need to be processed, and then cause the
   processor to run the relevant interrupt handler code.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Interrupt Priorities],
-))
+)
 
-#tr((
+#tr(
 en: [
   The NVIC has a settable "priority" for each interrupt. Depending on its
   configuration, the NVIC can ensure the current interrupt is fully
   processed before a new one is executed, or it can "preempt" the
   processor in the middle of one interrupt in order to handle another
   that's higher priority.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Preemption allows processors to respond very quickly to critical events.
   For example, a robot controller might use low-priority interrupts to
@@ -70,9 +70,9 @@ en: [
   that it can immediately stop moving the motors. You wouldn't want the
   robot to wait until it had finished sending a data packet to get around
   to stopping!
-]))
+])
 
-#tr((
+#tr(
 en: [
   If an equal-priority or lower-priority interrupt occurs during an ISR,
   it will be "pended": the NVIC will remember the new interrupt and run
@@ -81,18 +81,18 @@ en: [
   interrupts have happened that need to be handled. If so, the NVIC checks
   the interrupt table and calls the highest-priority ISR vectored there.
   Otherwise, the CPU returns to the running program.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Note that if interrupts are disabled entirely, all incoming interrupts
   will be pended. Pending interrupts will be handled once interrupts are
   enabled again.w
-]))
+])
 
 #let ln_cortex_m_nvic = link("https://docs.rs/cortex-m/latest/cortex_m/peripheral/struct.NVIC.html")[`cortex-m`]
 #let ln_rtic = link("https://rtic.rs/")[RTIC]
-#tr((
+#tr(
 en: [
   In embedded Rust, we can program the NVIC using the #ln_cortex_m_nvic
   crate, which provides methods to enable and disable (called `unmask` and
@@ -100,27 +100,27 @@ en: [
   from software. Frameworks such as #ln_rtic can
   handle NVIC configuration for you, taking advantage of the NVIC's
   flexibility to provide convenient resource sharing and task management.
-]))
+])
 
 #let url_arm_nvic = "https://developer.arm.com/documentation/ddi0337/e/Nested-Vectored-Interrupt-Controller/About-the-NVIC"
-#tr((
+#tr(
 en: [
   You can read more information about the NVIC in
   #link(url_arm_nvic)[Arm's documentation].
-]))
+])
 
-== #tr((
+== #tr(
   en: [The vector table],
-))
+)
 
-#tr((
+#tr(
 en: [
   When describing the NVIC, I said it could "cause the processor to run
   the relevant interrupt handler code". But how does that actually work?
-]))
+])
 
 #let url_ddi0403 = "https://developer.arm.com/documentation/ddi0403/latest"
-#tr((
+#tr(
 en: [
   First, we need some way for the processor to know which code to run for
   each interrupt. On Cortex-M processors, this involves a part of memory
@@ -137,10 +137,10 @@ en: [
   contain the four-byte address of its interrupt handler. When the NVIC
   tells the processor to handle interrupt number 8, the CPU reads the
   address stored in those bytes and jumps execution to it.
-]))
+])
 
 #let ln_rt = link("https://docs.rs/cortex-m-rt")[`cortex-m-rt`]
-#tr((
+#tr(
 en: [
   How is this vector table generated in our code? We use the #ln_rt crate which handles
   this for us. It provides a default interrupt for every unused position
@@ -150,12 +150,12 @@ en: [
   be given a specific name related to the interrupt it handles. Then the
   `cortex-m-rt` crate uses its linker script to arrange for the address of
   that function to be placed in the right part of memory.
-]))
+])
 
 #let url_book = "https://docs.rust-embedded.org/book/"
-#tr((
+#tr(
 en: [
   For more details on how these interrupt handlers are managed in Rust,
   see the Exceptions and Interrupts chapters in the
   #link(url_book)[Embedded Rust Book].
-]))
+])

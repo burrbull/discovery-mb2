@@ -5,7 +5,7 @@
 )
 
 #let wiki_qfn = "https://en.wikipedia.org/wiki/Flat_no-leads_package"
-#tr((
+#tr(
 en: [
   Our MCU has 73 tiny metal *pins* sitting right underneath it
   (it's a so called #link(wiki_qfn)[aQFN73]
@@ -16,12 +16,12 @@ en: [
   through a circuit. By enabling or disabling electrical current to flow
   through a specific pin, an LED attached to that pin (via the traces) can
   be turned on and off.
-]))
+])
 
 #let ln_nordic = link("https://www.nordicsemi.com/")[Nordic Semiconductor]
 #let url_nrf52 = "https://www.nordicsemi.com/products/nrf52833"
 #let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
-#tr((
+#tr(
 en: [
   Each manufacturer uses a different part numbering scheme, but many will
   allow you to determine information about a component simply by looking
@@ -52,28 +52,28 @@ en: [
   - The `A0` is the build code, indicating the hardware version (`A`) as
     well as the product configuration (`0`)
   - The `2024AL` is a tracking code, hence it might differ on your chip
-]))
+])
 
-#tr((
+#tr(
 en: [
   The #link(url_nrf52_ps)[product specification]
   does of course contain a lot more useful information about the chip: for
   example, that the chip is an Arm® Cortex™-M4 32-bit processor.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Arm? Cortex-M4?],
-))
+)
 
-#tr((
+#tr(
 en: [
   If our chip is manufactured by Nordic, then who is Arm? And if our chip
   is the nRF52833, what is the Cortex-M4?
-]))
+])
 
 #let url_arm = "https://www.arm.com/"
 
-#tr((
+#tr(
 en: [
   You might be surprised to hear that while "Arm-based" chips are quite
   popular, the company behind the "Arm" trademark
@@ -84,18 +84,18 @@ en: [
   (perhaps with some of their own tweaks) in the form of physical hardware
   that can then be sold. Arm's strategy here is different from companies
   like Intel, which both designs _and_ manufactures their chips.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Arm licenses a bunch of different designs. Their "Cortex-M" family of
   designs are mainly used as the core in microcontrollers. For example,
   the Cortex-M4 (the core our chip is based on) is designed for low cost
   and low power usage. The Cortex-M7 is higher cost, but with more
   features and performance.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Luckily, you don't need to know too much about different types of
   processors or Cortex designs for the sake of this book. However, you are
@@ -103,4 +103,4 @@ en: [
   device. While you are working specifically with an nRF52833, you might
   find yourself reading documentation and using tools for Cortex-M-based
   chips, as the nRF52833 is based on a Cortex-M design.
-]))
+])

@@ -1,44 +1,44 @@
 #import "../../config.typ": *
 
-= #tr((
+= #tr(
   en: [Sharing Data With Globals],
-))
+)
 
 #quote(block: true)[
 #let url_interrupts = "https://onevariable.com/blog/interrupts-is-threads"
-#tr((
+#tr(
 en: [
   *NOTE* This content is partially taken (with permission) from the
   blog post
   _#link(url_interrupts)[Interrupts Is Threads]_
   by James Munns, which contains more discussion about this topic.
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   As I mentioned previously, when an interrupt occurs we aren't passed any
   arguments and cannot return any result. This makes it hard for our
   program to interact with peripherals and other main program state.
   Before worrying about this bare-metal embedded problem, it is likely
   worth thinking about threads in "std" Rust.
-]))
+])
 
-== #tr((
+== #tr(
   en: ["std" Rust: Sharing Data With A Thread],
-))
+)
 
-#tr((
+#tr(
 en: [
   In "std" Rust, we also have to think about sharing data when we do
   things like spawn a thread.
-]))
+])
 
-#tr((
+#tr(
 en: [
   When you want to _give_ something to a thread, you might pass it
   into a closure by ownership.
-]))
+])
 
 ```rust
 // Create a string in our current thread
@@ -52,12 +52,12 @@ std::thread::spawn(move || {
 });
 ```
 
-#tr((
+#tr(
 en: [
   If you want to _share_ something, and still have access to it in
   the original thread, you usually can't pass a reference to it. If you do
   this:
-]))
+])
 
 ```rust
 use std::{thread::{sleep, spawn}, time::Duration};
@@ -80,10 +80,10 @@ fn main() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   you'll get an error like this:
-]))
+])
 
 ```text
 error[E0597]: `data` does not live long enough
@@ -105,13 +105,13 @@ error[E0597]: `data` does not live long enough
    |   - `data` dropped here while still borrowed
 ```
 
-#tr((
+#tr(
 en: [
   You need to _make sure the data lives long enough_ for both the
   current thread and the new thread you are creating. You can do this by
   putting it in an `Arc` (Atomically Reference Counted heap allocation)
   like this:
-]))
+])
 
 ```rust
 use std::{sync::Arc, thread::{sleep, spawn}, time::Duration};
@@ -137,25 +137,25 @@ fn main() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   This is great! You can now access the data in both the main thread as
   long as you'd like. But what if you want to _mutate_ the data in
   both places?
-]))
+])
 
-#tr((
+#tr(
 en: [
   For this, you will usually need some kind of "inner mutability" --- a
   type that doesn't require an `&mut` to modify. On the desktop, you'd
   typically reach for a type like `Mutex`, `lock()`-ing it to gain mutable
   access to the data.
-]))
+])
 
-#tr((
+#tr(
 en: [
   That might look something like this:
-]))
+])
 
 ```rust
 use std::{sync::{Arc, Mutex}, thread::{sleep, spawn}, time::Duration};
@@ -197,25 +197,25 @@ fn main() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   If you run this code, you will see:
-]))
+])
 
 ```text
 hello
 hello | thread was here! |
 ```
 
-#tr((
+#tr(
 en: [
   Why does "std" Rust make us do this? Rust is helping us out by making us
   think about two things:
   + The data lives long enough (potentially "forever"!)
   + Only one piece of code can mutably access the data at a time
-]))
+])
 
-#tr((
+#tr(
 en: [
   If Rust allowed us to access data that might not live long enough, like
   data borrowed from one thread into another, things might go wrong. We
@@ -223,13 +223,13 @@ en: [
   the second thread tries to access the data that is now invalid. If Rust
   allowed two pieces of code to try to mutate the same data at the same,
   we could have a data race, or the data could end up corrupted.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Embedded Rust: Sharing Data With An ISR],
-))
+)
 
-#tr((
+#tr(
 en: [
   In embedded Rust we care about the same things when it comes to sharing
   data with interrupt handlers! Similar to threads, interrupts can occur
@@ -238,9 +238,9 @@ en: [
   enough, and we must be careful to ensure that our main code isn't in the
   middle of working with some data shared with an ISR when that ISR gets
   run and _also_ tries to work with the data!
-]))
+])
 
-#tr((
+#tr(
 en: [
   In fact, in embedded Rust, we model interrupts in a similar way that we
   model threads in Rust: the same rules apply, for the same reasons.
@@ -251,66 +251,66 @@ en: [
     access to any passed-in context.
   - Interrupts can be triggered multiple times, once for each time that
     the event occurs.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Since we can't pass context to interrupts as function arguments, we need
   to find another place to store that data. In "bare metal" embedded Rust
   we don't have access to heap allocations: thus `Arc` and similar are not
   possibilities for us.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Without the ability to pass things by value, and without a heap to store
   data, that leaves us with one place to put our shared data that our ISR
   can access: `static` globals.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Embedded Rust ISR Data Sharing: The "Standard Method"],
-))
+)
 
-#tr((
+#tr(
 en: [
   Global variables are very much second-class citizens in Rust, with many
   limitations compared to local variables. You can declare a global state
   variable like this:
-]))
+])
 
 ```rust
 static COUNTER: usize = 0;
 ```
 
-#tr((
+#tr(
 en: [
   Of course, this isn't super-useful: you want to be able to mutate the
   `COUNTER`. You can say
-]))
+])
 
 ```rust
 static mut COUNTER: usize = 0;
 ```
 
-#tr((
+#tr(
 en: [
   but now all accesses will be unsafe.
-]))
+])
 
 ```rust
 unsafe { COUNTER += 1 };
 ```
 
-#tr((
+#tr(
 en: [
   The unsafety here is for a reason: imagine that in the middle of
   updating `COUNTER` an interrupt handler runs and also tries to update
   `COUNTER`. The usual chaos will ensue. Clearly some kind of locking is
   in order.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The `critical-section` crate provides a sort of `Mutex` type, but with
   an unusual API and unusual operations. Examining the `Cargo.toml` for
@@ -323,9 +323,9 @@ en: [
   that the main program cannot be accessing the global (program control is
   in the interrupt handler) and that no other higher-priority interrupt
   handler can fire.
-]))
+])
 
-#tr((
+#tr(
 en: [
   `critical_section::Mutex` is a bit weird in that it gives mutual
   exclusion but does not itself give mutability. To make the data mutable,
@@ -335,28 +335,28 @@ en: [
   that receives a "critical section token" certifying that other program
   execution is prevented. This token can be passed to the `Mutex`'s
   `borrow()` method to allow access.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Putting it all together gives you the ability to share state between
   ISRs and the main program (`examples/count-once.rs`).
-]))
+])
 
 #insert-code(read("examples/count-once.rs"))
 
-#tr((
+#tr(
 en: [
   You still cannot safely return from your ISR, but now you are in a
   position to do something about that: share the `GPIOTE` with the ISR so
   that the ISR can clear the interrupt.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Sharing Peripherals (etc) With Globals],
-))
+)
 
-#tr((
+#tr(
 en: [
   There's one more problem yet to solve: Rust globals must be initialized
   statically --- before the program starts. For the counter that was easy
@@ -364,44 +364,44 @@ en: [
   peripheral, though, that won't work. The peripheral must be retrieved
   from the `Board` struct and set up once the program has started: there
   is no `const` initializer for this (nor can there reasonably be).
-]))
+])
 
-#tr((
+#tr(
 en: [
   Let's rewrite the button counter a bit. First, move the actual count to
   be an `AtomicUsize`. This is a more natural type for this global anyhow.
   Next, add a global `GPIOTE_PERIPHERAL` variable using the `LockMut` type
   from the `critical-section-lock-mut` crate. This crate is a convenient
   wrapper for the pattern of the last section.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Now that the main program can set up the GPIOTE peripheral and then make
   it available to the interrupt handler, you can quit panicking and let
   the counter bump up on every button press. Move the count display into
   the main loop, to show that the count is shared between the interrupt
   handler and the rest of the program.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Give this example (`examples/count.rs`) a run and note that the count is
   bumped up 1 on every push of the MB2 A button.
-]))
+])
 
 #insert-code(read("examples/count.rs"))
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* It is always a good idea to compile examples involving
   interrupt handling with `--release`. Long interrupt handlers can lead to
   a lot of confusion.
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   Really, though, that `rprintln!()` in the interrupt handler is bad
   practice: while the interrupt handler is running the printing code,
@@ -409,15 +409,15 @@ en: [
   loop, just after the `wfi()` "wait for interrupt". The count will then
   be reported every time an interrupt handler finishes
   (`examples/count-bounce.rs`).
-]))
+])
 
 #insert-code(read("examples/count-bounce.rs"))
 
-#tr((
+#tr(
 en: [
   In this example the count is bumped up 1 on every push of the MB2 A
   button. Maybe. Especially if your MB2 is old (!), you may see a single
   press bump the counter by several. _This is not a software bug_.
   Mostly. In the next section, I'll talk about what might be going on and
   how we should deal with it.
-]))
+])

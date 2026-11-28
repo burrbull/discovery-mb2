@@ -4,22 +4,22 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   The code in our `src/main.rs` file brings all the previously-discussed
   machinery together to make our final game.
-]))
+])
 
 #insert-code(read("src/main.rs"))
 
-#tr((
+#tr(
 en: [
   After initializing the board and its timer and RNG peripherals, we
   initialize a `Game` struct and a `Display` from the
   `microbit::display::blocking` module.
-]))
+])
 
-#tr((
+#tr(
 en: [
   In our "game loop" (which runs inside of the "main loop" we place in our
   `main` function), we repeatedly perform the following steps:
@@ -38,10 +38,10 @@ en: [
     current image three times, then show the player's score (represented
     as a number of illuminated LEDs corresponding to the score), and exit
     the game loop.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Our main loop just runs the game loop repeatedly, resetting the game's
   state after each iteration.
-]))
+])

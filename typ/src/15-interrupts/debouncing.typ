@@ -1,10 +1,10 @@
 #import "../../config.typ": *
 
-= #tr((
+= #tr(
   en: [Debouncing],
-))
+)
 
-#tr((
+#tr(
 en: [
   As I mentioned in the last section, hardware can be a little… special.
   This is definitely the case for the buttons on the MB2, and really for
@@ -16,18 +16,18 @@ en: [
   establishing a solid connection. Unfortunately, our microprocessor is
   _very_ fast by mechanical standards: each one of these bounces
   makes a new interrupt.
-]))
+])
 
-#tr((
+#tr(
 en: [
   To "debounce" the switch, you need to _not_ process button press
   interrupts for a short time after you receive one. 50-100ms is typically
   a good debounce interval. Debounce timing seems hard: you definitely
   don't want to spin in an interrupt handler, and yet it would be hard to
   deal with this in the main program.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The solution comes through another form of hardware concurrency: the
   `TIMER` peripheral we have used a bunch already. You can set the timer
@@ -38,21 +38,21 @@ en: [
   100ms debounce, just let the timer count off 100,000 ticks. Anytime the
   button interrupt handler sees that the timer is running, it can just do
   nothing.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The implementation of all this can be seen in the next example
   (`examples/count-debounce.rs`). When you run the example you should see
   one count per button press.
-]))
+])
 
 #insert-code(read("examples/count-debounce.rs"))
 
-#tr((
+#tr(
 en: [
   *NOTE* The buttons on the MB2 are a little fiddly: it's pretty
   easy to push one down enough to feel a "click" but not enough to
   actually make contact with the switch. I recommend using a fingernail to
   press the button when testing.
-]))
+])

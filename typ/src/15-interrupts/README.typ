@@ -1,35 +1,35 @@
 #import "../../config.typ": *
 
-= #tr((
+= #tr(
   en: [Interrupts],
-))
+)
 
-#tr((
+#tr(
 en: [
   So far, we've touched a bunch of hardware on the MB2. We've read out
   buttons, waited for timers, done serial communication, and talked to
   devices using I2C. Each of these things involved waiting for one or more
   peripherals to become ready. So far, our waiting was by "polling":
   repeatedly asking the peripheral if it's done yet, until it is.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Seeing as our microcontroller only has a single CPU core, it cannot do
   anything else while it waits. On top of that, a CPU core continuously
   polling a peripheral wastes power, and in a lot of applications, we
   can't have that. Can we do better?
-]))
+])
 
-#tr((
+#tr(
 en: [
   Luckily, we can! While our little microcontroller can't compute things
   in parallel, it can easily switch between different tasks during
   execution, responding to events from the outside world. This switching
   is done using a feature called "interrupts".
-]))
+])
 
-#tr((
+#tr(
 en: [
   Interrupts are aptly named: they allow peripherals to actually interrupt
   the core program execution at any point in time. On our MB2's nRF52833,
@@ -39,13 +39,13 @@ en: [
   it was doing before it was interrupted. We'll cover the Nested and
   Vectored parts of the interrupt controller later: let's first focus on
   how the core switches tasks.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Handling Interrupts],
-))
+)
 
-#tr((
+#tr(
 en: [
   The model of computation used by our NRF52833 is the one used by almost
   every modern CPU. Inside the CPU are "scratch-pad" storage locations
@@ -56,9 +56,9 @@ en: [
   registers, performs the computation using the register values, then
   stores the result back to memory. (This is known as a "load-store
   architecture".)
-]))
+])
 
-#tr((
+#tr(
 en: [
   Everything about the computation the CPU is currently running is stored
   in the CPU registers. If the core is going to switch tasks, it must
@@ -68,9 +68,9 @@ en: [
   old computation. Sure enough, that is exactly the first thing the core
   does in response to an interrupt request: it stops what it's doing
   immediately and stores the contents of the CPU registers on the stack.
-]))
+])
 
-#tr((
+#tr(
 en: [
   The next step is actually jumping to the code that should be run in
   response to an interrupt. An Interrupt Service Routine (ISR), often
@@ -81,45 +81,45 @@ en: [
   a specific interrupt is received. We describe the details of ISR
   vectoring in the
   #link(<nvic-and-interrupt-priority>)[NVIC and Interrupt Priority] section.
-]))
+])
 
-#tr((
+#tr(
 en: [
   An ISR function "returns" using a special return-from-interrupt machine
   instruction that causes the CPU to restore the CPU registers and jump
   back to where it was before the ISR was called.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Poke The MB2],
-))
+)
 
-#tr((
+#tr(
 en: [
   Let's define an ISR and configure an interrupt to "poke" the MB2 when
   Button A is pressed (`examples/poke.rs`). The board will respond by
   saying "ouch" and panicking.
-]))
+])
 
 #insert-code(read("examples/poke.rs"))
 
-#tr((
+#tr(
 en: [
   The ISR handler function is "special". The name `GPIOTE` is required
   here, indicating that this ISR should be stored at the entry for the
   `GPIOTE` interrupt in the interrupt table.
-]))
+])
 
 #let url_macros = "https://doc.rust-lang.org/book/ch20-05-macros.html"
-#tr((
+#tr(
 en: [
   The `#[interrupt]` decoration is used at compile time to mark a function
   to be treated specially as an ISR. (This is a "proc macro": you can read
   more about it in the #link(url_macros)[Rust book] if you wish.)
-]))
+])
 
 #let url_playground = "https://play.rust-lang.org/?version=stable&mode=debug&edition=2024"
-#tr((
+#tr(
 en: [
   Essentially, a "proc macro" translates source code into other source
   code. If you are curious as to what any particular macro use translates
@@ -127,9 +127,9 @@ en: [
   either the Tools in the
   #link(url_playground)[Rust Playground]
   or the "rust-analyzer: Expand macro" command in your IDE.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Marking a function with `#[interrupt]` implies several special things
   about the function:
@@ -142,18 +142,18 @@ en: [
     at the location in the interrupt table which corresponds to the
     function's name.
   - The compiler will prevent directly calling the ISR from normal code.
-]))
+])
 
-#tr((
+#tr(
 en: [
   There are two steps to configure the interrupt. First, the GPIOTE must
   be set up to generate an interrupt when the pin connected to Button A
   goes from high to low voltage. Second, the NVIC must be configured to
   allow the interrupt. Order matters a bit: doing things in the "wrong"
   order may generate an interrupt before you are ready to handle it.
-]))
+])
 
-#tr((
+#tr(
 en: [
   *Note* As with most microcontrollers, there is a lot of
   flexibility in when the GPIOTE can generate an interrupt. Interrupts can
@@ -164,9 +164,9 @@ en: [
   microcontrollers may work a little differently --- you should read Rust
   crate and microcontroller documentation to understand the details on a
   different board.
-]))
+])
 
-#tr((
+#tr(
 en: [
   When you push the A Button, you will see an "ouch" message and then a
   panic. Why does the interrupt handler call `panic!()`? Try commenting
@@ -180,21 +180,21 @@ en: [
   interrupt handler returns it will be called again. As we will see in a
   bit, the interrupt indication can be cleared from within the interrupt
   handler using the `reset_event()` peripheral method.
-]))
+])
 
-#tr((
+#tr(
 en: [
   You may define ISRs for many different interrupt sources: when I2C is
   ready, when a timer expires, and on and on. Inside an ISR you can do
   pretty much anything you want, but it's good practice to keep the
   interrupt handlers short and quick.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Normally, once an ISR is complete the main program continues running
   just as it would have if the interrupt had not happened. This is a bit
   of a problem, though: how does your application notice that the ISR has
   run and done things? Seeing as an ISR doesn't have any input parameters
   or result, how can ISR code interact with application code?
-]))
+])

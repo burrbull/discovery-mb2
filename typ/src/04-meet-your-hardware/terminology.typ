@@ -4,30 +4,30 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   Before we dive into programming the micro:bit let's have a quick look at
   the libraries and terminology that will be important for all the future
   chapters.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Abstraction layers],
-))
+)
 
-#tr((
+#tr(
 en: [
   For any fully supported microcontroller/board with a microcontroller,
   you will usually hear the following terms being used for their levels of
   abstraction:
-]))
+])
 
-== #tr((
+== #tr(
   en: [Peripheral Access Crate (PAC)],
-))
+)
 
 #let ln_nrf52_pac = link("https://crates.io/crates/nrf52833-pac")[nRF52]
-#tr((
+#tr(
 en: [
   The job of the PAC is to provide a safe (ish) direct interface to the
   peripherals of the chip, allowing you to configure every last bit
@@ -36,14 +36,14 @@ en: [
   fulfill your needs or when you are developing higher-level code for
   them. Unsurprisingly, the PAC we are (mostly implicitly) going to use is
   for the #ln_nrf52_pac.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Hardware Abstraction Layer (HAL)],
-))
+)
 
 #let ln_nrf52_hal = link("https://crates.io/crates/nrf52833-hal")[nRF52-hal]
-#tr((
+#tr(
 en: [
   The job of the HAL is to build up on top of the chip's PAC and provide
   an abstraction that is actually usable for someone who does not know
@@ -51,20 +51,20 @@ en: [
   whole peripherals away into single structs that can, for example, be
   used to send data around via the peripheral. We are going to use the
   #ln_nrf52_hal.
-]))
+])
 
-== #tr((
+== #tr(
   en: [Board Support Crate (BSP)],
-))
+)
 
-#tr((
+#tr(
 en: [
   (In non-Rust situations this is usually called the Board Support
   Package, hence the acronym.)
-]))
+])
 
 #let url_bsp = "https://crates.io/crates/microbit-v2"
-#tr((
+#tr(
 en: [
   The job of the BSP is to abstract a whole board (such as the micro:bit)
   away at once. That means it has to provide abstractions to use both the
@@ -75,14 +75,14 @@ en: [
   search for them on `crates.io`. Luckily for us though, the micro:bit
   does have a #link(url_bsp)[BSP], so we
   are going to use that on top of our HAL as well.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Unifying the layers],
-))
+)
 
 #let ln_hal = link("https://crates.io/crates/embedded-hal")[`embedded-hal`]
-#tr((
+#tr(
 en: [
   Next we are going to have a look at a very central piece of software in
   the Rust Embedded world: #ln_hal.
@@ -93,9 +93,9 @@ en: [
   example one would always expect to have functions that are capable of
   turning the power on a pin either on or off: to switch an LED on and off
   on the board or whatever.
-]))
+])
 
-#tr((
+#tr(
 en: [
   `embedded-hal` allows us to write a driver for some piece of hardware,
   for example a temperature sensor, that can be used on any chip for which
@@ -105,18 +105,18 @@ en: [
   Drivers that are written in such a way are called
   _platform-agnostic_. Luckily for us, the drivers we will be getting
   from `crates.io` are almost all platform agnostic.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Further reading],
-))
+)
 
 #let ln_thezoq2 = link("https://github.com/TheZoq2/")[TheZoq2]
 #let yt_oxidize = "https://www.youtube.com/watch?v=vLYit_HHPaY"
-#tr((
+#tr(
 en: [
   If you want to learn more about these levels of abstraction, Franz
   Skarman (a.k.a. #ln_thezoq2) held a
   talk about this topic during Oxidize 2020:
   #link(yt_oxidize)[An Overview of the Embedded Rust Ecosystem].
-]))
+])

@@ -4,24 +4,24 @@
 
 #let ln_rust = link("https://www.rust-lang.org/")[Rust]
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   Discover the world of microcontrollers through #ln_rust!
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   This book is an introductory course on microcontroller-based embedded
   systems that uses Rust as the teaching language rather than the usual
   C/C++.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Scope],
-))
+)
 
-#tr((
+#tr(
 en: [
   The following topics will be covered (eventually, I hope):
   - How to write, build, flash and debug an "embedded" (Rust) program.
@@ -33,13 +33,13 @@ en: [
     interrupts, schedulers, etc.
   - Control systems concepts: sensors, calibration, digital filters,
     actuators, open loop control, closed loop control, etc.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Approach],
-))
+)
 
-#tr((
+#tr(
 en: [
   - Beginner friendly. No previous experience with microcontrollers or
     embedded systems is required.
@@ -48,13 +48,13 @@ en: [
   - Tool centered. We'll make plenty use of tooling to ease development.
     "Real" debugging, with GDB, and logging will be introduced early on.
     Using LEDs as a debugging mechanism has no place here.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Non-goals],
-))
+)
 
-#tr((
+#tr(
 en: [
   What's out of scope for this book:
   - Teaching Rust. There's plenty of material on that topic already. We'll
@@ -68,33 +68,33 @@ en: [
 
   Also I don't intend to port this material to other development boards;
   this book will make exclusive use of the micro:bit development board.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Reporting problems],
-))
+)
 
 #let url_repository = "https://github.com/rust-embedded/discovery-mb2"
 #let url_issues = "https://github.com/rust-embedded/discovery-mb2/issues"
-#tr((
+#tr(
 en: [
   The source of this book is in #link(url_repository)[this repository].
   If you encounter any typo or problem with the code report it on the
   #link(url_issues)[issue tracker].
-]))
+])
 
-= #tr((
+= #tr(
   en: [Other embedded Rust resources],
-))
+)
 
 #let url_wg = "https://github.com/rust-embedded/wg"
 #let url_books = "https://docs.rust-embedded.org"
 #let url_faq = "https://docs.rust-embedded.org/faq.html"
-#tr((
+#tr(
 en: [
   This Discovery book is just one of several embedded Rust resources
   provided by the #link(url_wg)[Embedded Working Group].
   The full selection can be found at
   #link(url_books)[The Embedded Rust Bookshelf].
   This includes the list of #link(url_faq)[Frequently Asked Questions].
-]))
+])

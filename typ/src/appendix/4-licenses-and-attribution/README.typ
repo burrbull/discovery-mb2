@@ -2,41 +2,41 @@
 
 #h1((en: [Licenses and Attribution]))
 
-= #tr((
+= #tr(
   en: [Licenses],
-))
+)
 
 #let ln_cc_by = link("LICENSE-CC-BY")
-#tr((
+#tr(
 en: [
   The documentation is licensed under
   - Creative Commons Attribution 4.0 License (#ln_cc_by or
     https:/\/creativecommons.org/licenses/by/4.0/legalcode)
-]))
+])
 
 #let ln_apache = link("LICENSE-APACHE")
 #let ln_mit = link("LICENSE-MIT")
-#tr((
+#tr(
 en: [
   And the source code is licensed under either of
   - Apache License, Version 2.0 (#ln_apache or
     http:/\/www.apache.org/licenses/LICENSE-2.0)
   - MIT License (#ln_mit or https:/\/opensource.org/licenses/MIT)
   at your option.
-]))
+])
 
-= #tr((
+= #tr(
   en: [Wikimedia Commons Images],
-))
+)
 
-#tr((
+#tr(
 en: [
   The following images from Wikimedia Commons are included in this book:
-]))
+])
 
-#let _source_ = tr((
+#let _source_ = tr(
   en: [Source],
-))
+)
 #figure(
   kind: table,
   table(

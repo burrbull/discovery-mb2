@@ -4,7 +4,7 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   The first step is to build our "binary" crate. Because the
   microcontroller has a different architecture than your computer we'll
@@ -12,9 +12,9 @@ en: [
   passing an extra `--target` flag to `rustc`or Cargo. The complicated
   part is figuring out the argument of that flag: the _name_ of the
   target.
-]))
+])
 
-#tr((
+#tr(
 en: [
   As we already know the microcontroller on the micro:bit v2 has a
   Cortex-M4F processor in it. `rustc` knows how to cross-compile to the
@@ -29,34 +29,34 @@ en: [
     processors
   - `thumbv8m.main-none-eabihf`, for the Cortex-M33#[*F*] and
     Cortex-M35P#[*F*] processors
-]))
+])
 
-#tr((
+#tr(
 en: [
   "Thumb" here refers to a version of the Arm instruction set that has
   smaller instructions for reduced code size (it's a pun, see). The
   `hf`/`F` parts have hardware floating point acceleration. This will make
   numeric computations involving fractional ("floating decimal point")
   computations much faster.
-]))
+])
 
-#tr((
+#tr(
 en: [
   For the micro:bit v2, we'll want the `thumbv7em-none-eabihf` target.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Before cross-compiling you have to download a pre-compiled version of
   the standard library (a reduced version of it, actually) for your
   target. That's done using `rustup`:
-]))
+])
 
 ```console
 $ rustup target add thumbv7em-none-eabihf
 ```
 
-#tr((
+#tr(
 en: [
   You only need to do the above step once; `rustup` will then update this
   target (re-installing a new standard library `rust-std` component that
@@ -64,15 +64,15 @@ en: [
   Therefore you can skip this step if you have already added the necessary
   target while
   #link(<verifying-cargo-embed>)[verifying your setup].
-]))
+])
 
-#tr((
+#tr(
 en: [
   With the `rust-std` component in place you can now cross compile the
   program using Cargo. Make sure you are in the
   `mdbook/src/05-meet-your-software` directory in the Git repo, then
   build. This initial code is an example, so we compile it as such.
-]))
+])
 
 ```console
 $ cargo build --example init
@@ -84,32 +84,32 @@ $ cargo build --example init
 ```
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* Be sure to compile this crate _without_
   optimizations. The provided `Cargo.toml` file and build command above
   will ensure optimizations are off as long as you _don't_ pass
   `cargo` the `--release` flag.
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   OK, now we have produced an executable. This executable won't blink any
   LEDs: it's just a simplified version that we will build upon later in
   the chapter. As a sanity check, let's verify that the produced
   executable is actually an Arm binary. (The command below is equivalent
   to
-]))
+])
 
 ```
 readelf -h ../../../target/thumbv7em-none-eabihf/debug/examples/init
 ```
 
-#tr((
+#tr(
 en: [
   on systems that have `readelf`.)
-]))
+])
 
 ```console
 $ cargo readobj --example init -- --file-headers
@@ -136,13 +136,13 @@ ELF Header:
   Section header string table index: 19
 ```
 
-#tr((
+#tr(
 en: [
   If your numbers don't exactly match these, don't worry: a lot of this is
   quite dependent on the current build environment.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Next, we'll flash the program into our microcontroller.
-]))
+])

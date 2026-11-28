@@ -4,7 +4,7 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   Now that we've learned how to read GPIO inputs, let's consider how we
   might use these reads practically. Suppose we want our program to turn
@@ -12,18 +12,18 @@ en: [
   pressed. We can do this by polling the state of both buttons in a loop,
   and responding accordingly when a button is read to be pressed. Here's
   how we might write this program:
-]))
+])
 
 #insert-code(read("examples/polling-led-toggle.rs"))
 
-#tr((
+#tr(
 en: [
   This method of repeatedly checking inputs in a loop is called polling.
   When we check the state of some input, we say we are _polling_ that
   input. In this case, we are polling both Button A and Button B.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Polling is simple but allows us to do interesting things based on the
   external world. For all of our device's inputs, we can "poll" them in a
@@ -31,9 +31,9 @@ en: [
   method is very conceptually simple and is a good starting point for many
   projects. We'll soon find out why polling might not be the best method
   for all (or even most) cases, but let's try it out first.
-]))
+])
 
-#tr((
+#tr(
 en: [
   *Note* "Polling" is often used on two levels of granularity. At
   one level, "polling" is used to refer to asking (once) what the state of
@@ -45,4 +45,4 @@ en: [
   as we'll soon see), so generally when embedded engineers talk about
   polling, they mean the former, i.e.~to ask (once) what the state of an
   input is.
-]))
+])

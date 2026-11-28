@@ -4,38 +4,38 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   All code in this book assumes that you use a simple terminal to build
   your code, run it, and interact with it. It also makes no assumption
   about your text editor.
-]))
+])
 
-#tr((
+#tr(
 en: [
   However, you may have your favourite IDEs, providing you auto-complete,
   type annotation, your preferred shortcuts and much more. This section
   explains how to get the most out of your IDE using the code obtained
   from this book's repo.
-]))
+])
 
 #h1((en: [IDE configuration]),
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   Below, we explain how to configure your IDE to get the most out of this
   book. If your IDE is not listed below, please improve this book by
   adding a section, so that the next reader can get the best experience
   out of it.
-]))
+])
 
-= #tr((
+= #tr(
   en: [How to build with IntelliJ],
-))
+)
 
-#tr((
+#tr(
 en: [
   When editing the IntelliJ build configuration, here are a few
   non-default values:
@@ -47,4 +47,4 @@ en: [
   - You should ensure that the working directory is `microbit/src/N-name`,
     with `N-name` being the directory of the chapter you are reading.
     You can not run from the `src` directory since it contains no cargo file.
-]))
+])

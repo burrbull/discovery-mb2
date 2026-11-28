@@ -4,30 +4,30 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   Let's turn the LED on and off repeatedly. That's how you make it blink,
   right?
-]))
+])
 
-#tr((
+#tr(
 en: [
   In `examples/fast-blink.rs` you'll find the next iteration of our
   blinky. I've decided to make it blink the next LED over, while leaving
   the original LED on. That is an easy change.
-]))
+])
 
 #insert-code(read("examples/fast-blink.rs"))
 
-#tr((
+#tr(
 en: [
   The `embedded-hal` crate is being used here to provide the Rust traits
   needed to set and unset the LED. This means that this part of the code
   is portable to any Rust HAL that implements the `embedded-hal` traits as
   ours does.
-]))
+])
 
-#tr((
+#tr(
 en: [
   But wait: neither LED is blinking! The second one is slightly dimmer
   than the first one, but they are both solidly on… or are they? Out of
@@ -38,10 +38,10 @@ en: [
   state. I don't know.) Anyhow, that second LED is actually turning on and
   off hundreds of thousands of times --- perhaps millions of times ---
   every second. Your eye just can't keep up.
-]))
+])
 
-#tr((
+#tr(
 en: [
   We'll need to wait a while between toggles. Turns out waiting is the
   hardest part.
-]))
+])

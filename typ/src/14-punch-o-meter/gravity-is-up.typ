@@ -4,17 +4,17 @@
   offset: whole
 )
 
-#tr((
+#tr(
 en: [
   What's the first thing we'll do?
-]))
+])
 
-#tr((
+#tr(
 en: [
   Perform a sanity check!
-]))
+])
 
-#tr((
+#tr(
 en: [
   You should already be able to write a program that continuously prints
   the accelerometer data on the RTT console from the
@@ -24,9 +24,9 @@ en: [
   back side facing up? (Remember that the accelerometer is mounted on the
   back of the board, so holding it upside-down like this makes the Z axis
   point up.)
-]))
+])
 
-#tr((
+#tr(
 en: [
   What you should see when holding the board like this is that both the X
   and Y values are rather close to 0, while the Z value is at around 1000.
@@ -35,16 +35,16 @@ en: [
   Because the acceleration of gravity is `1 g` (aha, `1 g` = -1000 from
   the accelerometer). But the gravity pulls objects downwards so the
   acceleration along the Z axis should be positive, not negative.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Did the program get the Z axis backwards? Nope, you can test rotating
   the board to align the gravity to the X or Y axis but the acceleration
   measured by the accelerometer is always pointing up.
-]))
+])
 
-#tr((
+#tr(
 en: [
   What happens here is that the accelerometer is measuring the
   _proper acceleration_ of the board, not the acceleration _you_
@@ -57,9 +57,9 @@ en: [
   board was in free fall, the accelerometer would report a proper
   acceleration of zero. Please, don't try that at home. Or do, if you're
   willing to risk your MB2 by dropping it.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Yes, physics is hard. Let's move on.
-]))
+])

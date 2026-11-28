@@ -2,25 +2,25 @@
 
 #h1((en: [Meet your software]))
 
-#tr((
+#tr(
 en: [
   In this chapter we will learn how to build, run and debug some
   _very_ simple programs. The goal here is not to get into the
   details of MB2 Rust programming (yet), but to just familiarize yourself
   with the mechanics of the process.
-]))
+])
 
-#tr((
+#tr(
 en: [
   First, a quick note about the conventions used in the rest of this book.
   We expect you to get a copy of the whole book with
-]))
+])
 
 ```
 git clone http://github.com/rust-embedded/discovery-mb2
 ```
 
-#tr((
+#tr(
 en: [
   The book's "source code" is in `discovery-mb2/mdbook/src`. You should go
   there in your copy and look around a bit. Each chapter directory has
@@ -30,9 +30,9 @@ en: [
   example, your `discovery-mb2` has a file called
   `mdbook/src/05-meet-your-software/examples/init.rs`. We will refer to
   that file as just `examples/init.rs` in this chapter.
-]))
+])
 
-#tr((
+#tr(
 en: [
   There are two basic kinds of Rust code: "binary" executable programs,
   and "library" code. The library code won't play a huge role in this
@@ -43,14 +43,14 @@ en: [
     `cargo embed --example foo` or `cargo run --example foo`.
   - A program in `src/bin/bar.rs` can be compiled and run by
     `cargo embed --bin bar` or `cargo run --bin bar`.
-]))
+])
 
-#tr((
+#tr(
 en: [
   This is confusing, but it's a standard convention of Cargo.
-]))
+])
 
-#tr((
+#tr(
 en: [
   Now let's move on and work with all this.
-]))
+])
