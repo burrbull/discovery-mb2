@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= I2C
+#h1([I2C])
 <i2c>
 
 We just saw the UART serial communication format. UART serial is widely

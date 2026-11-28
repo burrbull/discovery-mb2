@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Send a string
+#h1([Send a string],
+  offset: whole
+)
 
 The next task will be to send a whole string from the microcontroller to
 your computer.

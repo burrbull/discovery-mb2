@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Echo server
+#h1([Echo server],
+  offset: whole
+)
 
 Let's merge transmission and reception into a single program and write
 an echo server. An echo server sends back to the client the same text it

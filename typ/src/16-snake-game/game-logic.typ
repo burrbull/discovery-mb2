@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Game logic
+#h1([Game logic],
+  offset: whole
+)
 
 The first module we will build is the game logic. You are probably
 familiar with
@@ -16,11 +18,11 @@ into the edge of the grid, but given the small size of our grid we are
 going to implement a "wraparound" rule: if the snake goes off one edge
 of the grid, it will continue from the opposite edge.
 
-== The `game` module
+= The `game` module
 
 We will build up the game mechanics in the `game` module.
 
-=== Coordinates
+== Coordinates
 
 We start by defining a coordinate system for our game
 (`src/game/coords.rs`).
@@ -32,7 +34,7 @@ We use a `Coords` struct to refer to a position on the grid. Because
 implementation of the `Copy` trait for it, so we can pass around
 `Coords` structs without having to worry about ownership.
 
-=== Random Number Generation
+== Random Number Generation
 
 We define an associated function, `Coords::random`, which will give us a
 random position on the grid. We will use this later to determine where
@@ -59,7 +61,7 @@ All of this makes up `src/game/rng.rs`.
 
 #insert-code(read("src/game/rng.rs"))
 
-=== Movement
+== Movement
 
 We also need to define a few `enum`s that help us manage the game's
 state: direction of movement, direction to turn, the current game status
@@ -68,7 +70,7 @@ movement of the snake). `src/game/movement.rs` contains these.
 
 #insert-code(read("src/game/movement.rs"))
 
-=== A Snake (_A Snaaake_!)
+== A Snake (_A Snaaake_!)
 
 Next up we define a `Snake` struct, which keeps track of the coordinates
 occupied by the snake and its direction of travel. We use a queue
@@ -79,7 +81,7 @@ detection. The `Snake` has methods to allow it to move.
 
 #insert-code(read("src/game/snake.rs"))
 
-=== Game Module Top-Level
+== Game Module Top-Level
 
 The `Game` struct keeps track of the game state. It holds a `Snake`
 object, the current coordinates of the food, the speed of the game

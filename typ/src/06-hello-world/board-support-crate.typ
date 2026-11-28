@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Board support crate
+#h1([Board support crate],
+  offset: whole
+)
 <board-support-crate>
 
 Working directly with the PAC and HAL is pretty neat. Most Arm MCUs and

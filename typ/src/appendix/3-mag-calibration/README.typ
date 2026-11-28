@@ -1,6 +1,6 @@
 #import "../../../config.typ": *
 
-= Magnetometer Calibration
+#h1([Magnetometer Calibration])
 <mag-calibration>
 
 One very important thing to do before using a sensor and trying to

@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Meet your software
+#h1([Meet your software])
 
 In this chapter we will learn how to build, run and debug some
 _very_ simple programs. The goal here is not to get into the

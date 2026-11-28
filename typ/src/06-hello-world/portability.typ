@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Portability
+#h1([Portability],
+  offset: whole
+)
 
 \(This section is optional. Feel free to skip to the
 #link(<board-support-crate>)[next section], where we clean our code

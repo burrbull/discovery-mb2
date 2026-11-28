@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Inputs and Polling
+#h1([Inputs and Polling])
 
 In earlier chapters, we've explored GPIO pins primarily as
 outputs---driving LEDs on and off. However, GPIO pins can also be
@@ -9,7 +9,7 @@ physical world, like button presses or switch toggles. In this chapter,
 we'll learn how to read these input signals and do something useful with
 them.
 
-== Reading Button State
+= Reading Button State
 
 The micro:bit v2 has two physical buttons, Button A and Button B,
 connected to GPIO pins configured as inputs. Specifically, Button A is

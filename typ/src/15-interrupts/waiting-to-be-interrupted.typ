@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Waiting for an interrupt
+#h1([Waiting for an interrupt],
+  offset: whole
+)
 
 You may have wondered why we have been using `asm::wfi()` (wait for
 instruction) in our main loop instead of something like `asm::nop()`.

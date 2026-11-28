@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= NOP
+#h1([NOP],
+  offset: whole
+)
 
 You might wonder what that `nop()` call is doing in the `wait()` loop in
 `src/bin/spin-wait.rs`.

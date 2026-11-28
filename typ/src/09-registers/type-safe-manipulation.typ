@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Type safe manipulation
+#h1([Type safe manipulation],
+  offset: whole
+)
 
 One of the registers of `P0`, the `IN` register, is documented as a
 read-only register.

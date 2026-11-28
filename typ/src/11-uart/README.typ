@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= UART
+#h1([UART])
 <uart>
 
 Our microcontroller (like most) has UART ("Universal Asynchronous

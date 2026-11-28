@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Magnitude
+#h1([Magnitude],
+  offset: whole
+)
 
 How strong is the Earth's magnetic field? According to the documentation
 about the

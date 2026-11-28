@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Snake game
+#h1([Snake game])
 <snake-game>
 
 We're now going to implement a basic
@@ -10,7 +10,7 @@ and its two buttons as controls. In doing so, we will build on some of
 the concepts covered in the earlier chapters of this book, and also
 learn about some new peripherals and concepts.
 
-== Modularity
+= Modularity
 
 The source code here is more modular than it probably should be. This
 fine-grained modularity allows us to look at the source code a little at

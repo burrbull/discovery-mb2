@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Read a single register
+#h1([Read a single register],
+  offset: whole
+)
 <i2c-read-a-single-register>
 
 Let's put all that theory into practice!
@@ -59,7 +61,7 @@ with the chip to the constructor; and then the frequency we wish the bus
 to operate on, in this case 100 kHz (`K100`, since identifiers can't
 start with a digit).
 
-== Testing it
+= Testing it
 
 As usual
 

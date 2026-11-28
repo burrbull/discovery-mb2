@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Toggle it
+#h1([Toggle it],
+  offset: whole
+)
 
 Let's turn the LED on and off repeatedly. That's how you make it blink,
 right?

@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Nordic nRF52833 (the "nRF52", micro:bit v2)
+#h1([Nordic nRF52833 (the "nRF52", micro:bit v2)],
+  offset: whole
+)
 
 Our MCU has 73 tiny metal *pins* sitting right underneath it
 (it's a so called
@@ -49,7 +51,7 @@ The
 does of course contain a lot more useful information about the chip: for
 example, that the chip is an Arm® Cortex™-M4 32-bit processor.
 
-== Arm? Cortex-M4?
+= Arm? Cortex-M4?
 
 If our chip is manufactured by Nordic, then who is Arm? And if our chip
 is the nRF52833, what is the Cortex-M4?

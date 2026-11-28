@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Spin wait
+#h1([Spin wait],
+  offset: whole
+)
 
 To blink the LED, we need to wait about a half-second between each
 change. How do we do that?

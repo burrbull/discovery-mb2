@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Windows tooling
+#h1([Windows tooling],
+  offset: whole
+)
 <windows-tooling>
 
 Start by unplugging your MB2.

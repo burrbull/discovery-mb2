@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Serial Port
+#h1([Serial Port])
 <serial-port>
 
 The closest thing to a universal I/O standard for modern day embedded

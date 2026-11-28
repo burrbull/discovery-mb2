@@ -1,18 +1,20 @@
 #import "../../config.typ": *
 
-= Rust Embedded terminology
+#h1([Rust Embedded terminology],
+  offset: whole
+)
 
 Before we dive into programming the micro:bit let's have a quick look at
 the libraries and terminology that will be important for all the future
 chapters.
 
-== Abstraction layers
+= Abstraction layers
 
 For any fully supported microcontroller/board with a microcontroller,
 you will usually hear the following terms being used for their levels of
 abstraction:
 
-=== Peripheral Access Crate (PAC)
+== Peripheral Access Crate (PAC)
 
 The job of the PAC is to provide a safe (ish) direct interface to the
 peripherals of the chip, allowing you to configure every last bit
@@ -22,7 +24,7 @@ fulfill your needs or when you are developing higher-level code for
 them. Unsurprisingly, the PAC we are (mostly implicitly) going to use is
 for the #link("https://crates.io/crates/nrf52833-pac")[nRF52].
 
-=== Hardware Abstraction Layer (HAL)
+== Hardware Abstraction Layer (HAL)
 
 The job of the HAL is to build up on top of the chip's PAC and provide
 an abstraction that is actually usable for someone who does not know
@@ -31,7 +33,7 @@ whole peripherals away into single structs that can, for example, be
 used to send data around via the peripheral. We are going to use the
 #link("https://crates.io/crates/nrf52833-hal")[nRF52-hal].
 
-=== Board Support Crate (BSP)
+== Board Support Crate (BSP)
 
 \(In non-Rust situations this is usually called the Board Support
 Package, hence the acronym.)
@@ -46,7 +48,7 @@ search for them on `crates.io`. Luckily for us though, the micro:bit
 does have a #link("https://crates.io/crates/microbit-v2")[BSP], so we
 are going to use that on top of our HAL as well.
 
-== Unifying the layers
+= Unifying the layers
 
 Next we are going to have a look at a very central piece of software in
 the Rust Embedded world:
@@ -71,7 +73,7 @@ Drivers that are written in such a way are called
 _platform-agnostic_. Luckily for us, the drivers we will be getting
 from `crates.io` are almost all platform agnostic.
 
-== Further reading
+= Further reading
 
 If you want to learn more about these levels of abstraction, Franz
 Skarman (a.k.a. #link("https://github.com/TheZoq2/")[TheZoq2]) held a

@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Gravity is up?
+#h1([Gravity is up?],
+  offset: whole
+)
 
 What's the first thing we'll do?
 

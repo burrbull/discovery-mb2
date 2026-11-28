@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Light it up
+#h1([Light it up],
+  offset: whole
+)
 
 We will finish this chapter by making one of the many LEDs on the MB2
 light up. In order to get this task done we will use one of the traits
@@ -8,7 +10,7 @@ provided by `embedded-hal`, specifically the
 #link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/digital/v2/trait.OutputPin.html")[`OutputPin`]
 trait which allows us to turn a pin on or off.
 
-== The micro:bit LEDs
+= The micro:bit LEDs
 
 On the back of the micro:bit you can see a 5x5 square of LEDs, usually
 called an LED matrix. This matrix alignment is used so that instead of
@@ -20,7 +22,7 @@ Right now we will use the `microbit-v2` crate to manipulate the LEDs. In
 the #link(<hello-world>)[next chapter] we will go in
 detail through all of the options available.
 
-== Actually lighting it up!
+= Actually lighting it up!
 
 The code required to light up an LED in the matrix is actually quite
 simple but it requires a bit of setup. First take a look at
@@ -67,7 +69,7 @@ hardware can possibly return an error, even just toggling a pin on or
 off. Since that is highly unlikely in our case, we can just `unwrap()`
 the result.
 
-== Testing it
+= Testing it
 
 Testing our little program is quite simple. We run `cargo embed` and let
 it flash just like before. Then open our GDB and connect to the GDB

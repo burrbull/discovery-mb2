@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= The challenge
+#h1([The challenge],
+  offset: whole
+)
 
 To keep the software simple, we will assume that you punch with the
 board parallel to the ground. To measure the magnitude of your punch,

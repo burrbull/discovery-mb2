@@ -1,11 +1,13 @@
 #import "../../config.typ": *
 
-= Linux
+#h1([Linux],
+  offset: whole
+)
 <install-linux>
 
 Here are the installation commands for a few Linux distributions.
 
-== Ubuntu 20.04 or newer / Debian 10 or newer
+= Ubuntu 20.04 or newer / Debian 10 or newer
 
 #quote(block: true)[
 *NOTE* `gdb-multiarch` is the GDB command you'll use to debug
@@ -16,7 +18,7 @@ your Arm Cortex-M programs.
 $ sudo apt install gdb-multiarch minicom libunwind-dev
 ```
 
-== Fedora 32 or newer
+= Fedora 32 or newer
 
 #quote(block: true)[
 *NOTE* `gdb` is the GDB command you'll use to debug your Arm
@@ -27,7 +29,7 @@ Cortex-M programs.
 $ sudo dnf install gdb minicom libunwind-devel
 ```
 
-== Arch Linux
+= Arch Linux
 
 #quote(block: true)[
 *NOTE* `gdb` is the GDB command you'll use to debug your Arm
@@ -38,7 +40,7 @@ Cortex-M programs.
 $ sudo pacman -S arm-none-eabi-gdb minicom libunwind
 ```
 
-== Other distros
+= Other distros
 
 #quote(block: true)[
 *NOTE* `arm-none-eabi-gdb` is the GDB command you'll use to debug
@@ -63,7 +65,7 @@ appropriate shell init file (e.g.~`~/.zshrc` or `~/.bashrc`):
 PATH=$PATH:$HOME/local/XXX/bin
 ```
 
-== udev rules
+= udev rules
 <linux-udev-rules>
 
 These rules let you use USB devices like the micro:bit without root
@@ -95,7 +97,7 @@ them in again, or run the following command.
 $ sudo udevadm trigger
 ```
 
-== Verify permissions
+= Verify permissions
 
 Connect the micro:bit to your computer using a USB cable.
 
