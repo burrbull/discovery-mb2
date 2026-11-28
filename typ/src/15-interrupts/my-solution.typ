@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [My Solution]),
-  offset: whole
-)
+#h1((
+  en: [My Solution],
+), offset: whole)
 
 #tr(
 en: [

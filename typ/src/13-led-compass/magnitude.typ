@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Magnitude]),
-  offset: whole
-)
+#h1((
+  en: [Magnitude],
+), offset: whole)
 
 #let ln_magnetic_field = link("https://docs.rs/lsm303agr/1.1.0/lsm303agr/struct.Lsm303agr.html#method.magnetic_field")[`magnetic_field()`]
 #tr(

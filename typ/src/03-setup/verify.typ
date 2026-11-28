@@ -1,23 +1,31 @@
 #import "../../config.typ": *
 
-#h1((en: [Verify the installation]),
-  offset: whole
-)
+#h1((
+  en: [Verify the installation],
+  ru: [Проверка установки],
+), offset: whole)
 <verify-installation>
 
 #tr(
 en: [
   Let's verify that all the tools were installed correctly.
+],
+ru: [
+  Давайте проверим, что все инструменты установлены правильно.
 ])
 
 = #tr(
   en: [Verifying cargo-embed],
+  ru: [Проверка cargo-embed],
 )
 <verifying-cargo-embed>
 
 #tr(
 en: [
   First, connect the micro:bit to your Computer using a USB cable.
+],
+ru: [
+  Для начала подключите micro:bit к компьютеру с помощью USB-кабеля.
 ])
 
 #tr(
@@ -27,12 +35,23 @@ en: [
   on to your micro:bit, the default program the micro:bit ships with
   should start blinking the red LEDs on its back: you can ignore them, or
   you can play with the demo app.
+],
+ru: [
+  Как минимум должен загореться оранжевый светодиод рядом с USB-разъёмом
+  micro:bit. Кроме того, если вы ещё не прошивали micro:bit другой
+  программой, стандартная программа, которая на нём установлена, должна
+  начать мигать красными светодиодами на задней стороне: их можно не
+  замечать или поиграть с демонстрационным приложением.
 ])
 
 #tr(
 en: [
   Now let's see if probe-rs, and by extensions cargo-embed can see your
   micro:bit. You can do this by running the following command:
+],
+ru: [
+  Теперь проверим, видит ли probe-rs, а значит и cargo-embed, ваш
+  micro:bit. Для этого выполните команду:
 ])
 
 ```console
@@ -45,6 +64,10 @@ The following debug probes were found:
 en: [
   Or if you want more information about the micro:bits debug capabilities
   then you can run:
+],
+ru: [
+  Если же хотите узнать больше о возможностях отладки micro:bit,
+  выполните:
 ])
 
 ```console
@@ -81,6 +104,10 @@ Debugging Xtensa targets over SWD is not supported. For these targets, JTAG is t
 en: [
   Next, make sure you are in `src/03-setup` of this book's source code.
   Then run these commands:
+],
+ru: [
+  Затем убедитесь, что вы находитесь в каталоге
+  `discovery-mb2/src/03-setup` исходного кода книги, и выполните команды:
 ])
 
 ```
@@ -93,12 +120,21 @@ en: [
   If everything works correctly cargo-embed should first compile the small
   example program in this directory, then flash it and finally open a nice
   text based user interface that prints Hello World.
+],
+ru: [
+  Если всё работает правильно, cargo-embed сначала соберёт небольшую
+  программу-пример из этого каталога, затем прошьёт её и, наконец, откроет
+  текстовый интерфейс, который выводит «Hello World».
 ])
 
 #tr(
 en: [
   (If it does not, check out
   #link(<general-troubleshooting>)[general troubleshooting] instructions.)
+],
+ru: [
+  (Если этого не произошло, обратитесь к
+  #link(<general-troubleshooting>)[общим инструкциям по устранению неполадок].)
 ])
 
 #tr(
@@ -106,4 +142,9 @@ en: [
   This output is coming from the small Rust program you just flashed on to
   your micro:bit. Everything is working properly and you can continue with
   the next chapters!
+],
+ru: [
+  Этот вывод выдаёт небольшая программа на Rust, которую вы только что
+  прошили на micro:bit. Всё работает как надо, и можно переходить к
+  следующим главам!
 ])

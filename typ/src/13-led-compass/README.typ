@@ -1,6 +1,7 @@
 #import "../../config.typ": *
 
-#h1((en: [LED compass]))
+#h1((
+  en: [LED compass]))
 
 #tr(
 en: [

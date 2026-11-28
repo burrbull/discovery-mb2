@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [The Challenge]),
-  offset: whole
-)
+#h1((
+  en: [The Challenge],
+), offset: whole)
 
 #tr(
 en: [

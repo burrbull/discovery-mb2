@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Game logic]),
-  offset: whole
-)
+#h1((
+  en: [Game logic],
+), offset: whole)
 
 #let wiki_snake_game = "https://en.wikipedia.org/wiki/Snake_%28video_game_genre%29"
 #tr(

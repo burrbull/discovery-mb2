@@ -1,13 +1,17 @@
 #import "../../config.typ": *
 
-#h1((en: [Read a single register]),
-  offset: whole
-)
+#h1((
+  en: [Read a single register],
+  ru: [Чтение одного регистра],
+), offset: whole)
 <i2c-read-a-single-register>
 
 #tr(
 en: [
   Let's put all that theory into practice!
+],
+ru: [
+  Пора применить всю эту теорию на практике!
 ])
 
 #tr(
@@ -17,6 +21,13 @@ en: [
   in the LSM303AGR's datasheet on page 39 and are:
   - 0011001 for the accelerometer
   - 0011110 for the magnetometer
+],
+ru: [
+  Прежде всего нужно узнать адреса target-устройств акселерометра и
+  магнитометра внутри чипа. Их можно найти в даташите LSM303AGR на
+  странице 39. Они такие:
+  - 0011001 --- для акселерометра
+  - 0011110 --- для магнитометра
 ])
 
 #quote(block: true)[
@@ -25,6 +36,10 @@ en: [
   *NOTE* Remember that these are only the 7 leading bits of the
   address, the 8th bit is going to be the bit that determines whether we
   are performing a read or write.
+],
+ru: [
+  *ПРИМЕЧАНИЕ* Помните, что это только 7 старших битов адреса:
+  восьмой бит определяет, выполняем мы чтение или запись.
 ])
 ]
 
@@ -43,6 +58,20 @@ en: [
   `WHO_AM_I_M` at address `0x4f` --- which contain some bit patterns that
   are unique to the device. (The "A" is for "Accelerometer" and the "M" is
   for "Magnetometer".)
+],
+ru: [
+  Дальше нужен регистр, из которого будем читать. Многие I2C-чипы
+  предоставляют регистр идентификации устройства, который контроллер может
+  прочитать. Учитывая тысячи (а то и миллионы) I2C-чипов, весьма вероятно,
+  что рано или поздно будут выпущены два чипа с одинаковым адресом (ведь
+  адрес --- «всего лишь» 7 бит). С помощью регистра идентификации драйвер
+  может убедиться, что он действительно общается с LSM303AGR, а не с
+  каким-то другим чипом, который случайно имеет тот же адрес. Как сказано
+  в даташите LSM303AGR (в частности, на страницах 46 и 61), у этого
+  устройства есть два таких регистра: `WHO_AM_I_A` по адресу `0x0f` и
+  `WHO_AM_I_M` по адресу `0x4f`. В них записаны битовые шаблоны,
+  уникальные для этого устройства. («A» --- от «Accelerometer»,
+  акселерометр, а «M» --- от «Magnetometer», магнитометр.)
 ])
 
 #let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
@@ -59,6 +88,18 @@ en: [
   operating in controller mode and will use the newer TWIM, which supports
   "Easy DMA" --- the TWI is provided mostly for backward compatibility
   with older devices.
+],
+ru: [
+  Осталась только программная часть: нужно понять, каким API `microbit`
+  или HAL-крейта воспользоваться. Если прочитать
+  #link(url_nrf52_ps)[спецификацию продукта nRF52833],
+  вы скоро обнаружите, что отдельной периферии именно для I2C там нет.
+  Вместо неё есть более универсальные периферийные блоки, совместимые с
+  I2C, которые называются TWI («Two-Wire Interface», двухпроводный
+  интерфейс), TWIM («Two-Wire Interface Master») и TWIS («Two-Wire
+  Interface Slave»). Обычно мы будем работать в режиме контроллера и
+  воспользуемся более новым TWIM, который поддерживает «Easy DMA»; TWI
+  оставлен в основном для совместимости со старыми устройствами.
 ])
 
 #let url_twim = "https://docs.rs/microbit-v2/0.11.0/microbit/hal/twim/index.html"
@@ -68,6 +109,12 @@ en: [
   from the `microbit` crate together with all the other information we
   have gathered so far we'll end up with this piece of code to read out
   and print the two device IDs (`examples/chip-id.rs`):
+],
+ru: [
+  Теперь, если сопоставить документацию #link(url_twim)[модуля `twi(m)`]
+  из крейта `microbit` со всей остальной собранной информацией, получится
+  вот такой код, который читает и выводит оба идентификатора устройств
+  (`examples/chip-id.rs`):
 ])
 
 #insert-code(read("examples/chip-id.rs"))
@@ -81,15 +128,27 @@ en: [
   with the chip to the constructor; and then the frequency we wish the bus
   to operate on, in this case 100 kHz (`K100`, since identifiers can't
   start with a digit).
+],
+ru: [
+  Если не считать инициализации, этот код должен быть понятен, если вы
+  разобрались в протоколе I2C, описанном выше. Инициализация работает так
+  же, как в главе про UART. В конструктор мы передаём периферию, а также
+  выводы, которые используются для связи с чипом, а затем частоту, на
+  которой должна работать шина, --- в данном случае 100 кГц (`K100`,
+  потому что идентификаторы в Rust не могут начинаться с цифры).
 ])
 
 = #tr(
   en: [Testing it],
+  ru: [Проверка],
 )
 
 #tr(
 en: [
   As usual
+],
+ru: [
+  Как обычно
 ])
 
 ```console
@@ -99,4 +158,7 @@ $ cargo embed --example chip-id
 #tr(
 en: [
   in order to test our little example program.
+],
+ru: [
+  чтобы проверить нашу небольшую программу-пример.
 ])

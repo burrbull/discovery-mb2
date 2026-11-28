@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Addendum: PWM]),
-  offset: whole
-)
+#h1((
+  en: [Addendum: PWM],
+), offset: whole)
 
 #tr(
 en: [

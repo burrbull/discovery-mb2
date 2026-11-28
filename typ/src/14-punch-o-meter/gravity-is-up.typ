@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Gravity is up?]),
-  offset: whole
-)
+#h1((
+  en: [Gravity is up?],
+), offset: whole)
 
 #tr(
 en: [

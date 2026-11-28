@@ -1,6 +1,7 @@
 #import "../../config.typ": *
 
-#h1((en: [Punch-o-meter]))
+#h1((
+  en: [Punch-o-meter]))
 <punch-o-meter>
 
 #tr(

@@ -1,6 +1,7 @@
 #import "../../../config.typ": *
 
-#h1((en: [Magnetometer Calibration]))
+#h1((
+  en: [Magnetometer Calibration]))
 <mag-calibration>
 
 #tr(

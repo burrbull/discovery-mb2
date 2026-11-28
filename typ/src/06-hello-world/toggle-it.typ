@@ -1,13 +1,18 @@
 #import "../../config.typ": *
 
-#h1((en: [Toggle it]),
-  offset: whole
-)
+#h1((
+  en: [Toggle it],
+  ru: [Переключение],
+), offset: whole)
 
 #tr(
 en: [
   Let's turn the LED on and off repeatedly. That's how you make it blink,
   right?
+],
+ru: [
+  Будем включать и выключать светодиод по очереди. Именно так он и начнёт
+  мигать, верно?
 ])
 
 #tr(
@@ -15,6 +20,11 @@ en: [
   In `examples/fast-blink.rs` you'll find the next iteration of our
   blinky. I've decided to make it blink the next LED over, while leaving
   the original LED on. That is an easy change.
+],
+ru: [
+  В `examples/fast-blink.rs` находится следующая версия нашей мигалки. Я
+  решил заставить мигать соседний светодиод, а исходный оставить
+  включённым. Это простое изменение.
 ])
 
 #insert-code(read("examples/fast-blink.rs"))
@@ -25,6 +35,12 @@ en: [
   needed to set and unset the LED. This means that this part of the code
   is portable to any Rust HAL that implements the `embedded-hal` traits as
   ours does.
+],
+ru: [
+  Здесь крейт `embedded-hal` предоставляет трейты Rust, которые нужны,
+  чтобы устанавливать и сбрасывать состояние светодиода. Благодаря этому
+  данная часть кода переносима на любой HAL на Rust, который реализует
+  трейты `embedded-hal`, как и наш.
 ])
 
 #tr(
@@ -38,10 +54,25 @@ en: [
   state. I don't know.) Anyhow, that second LED is actually turning on and
   off hundreds of thousands of times --- perhaps millions of times ---
   every second. Your eye just can't keep up.
+],
+ru: [
+  Но постойте: ни один светодиод не мигает! Второй горит чуть тусклее
+  первого, но оба светятся ровно… или всё-таки нет? По умолчанию MB2
+  выполняет 64 _миллиона_ инструкций в секунду. Допустим, включение
+  или выключение светодиода «под капотом» занимает несколько десятков
+  инструкций. (Возможно, столько в отладочной сборке, а в релизной ---
+  гораздо меньше. К тому же выводам нужно время, чтобы сменить состояние.
+  Точно не знаю.) В любом случае второй светодиод включается и выключается
+  сотни тысяч, а то и миллионы раз в секунду. Глаз просто не успевает за
+  этим.
 ])
 
 #tr(
 en: [
   We'll need to wait a while between toggles. Turns out waiting is the
   hardest part.
+],
+ru: [
+  Между переключениями нужна пауза. Оказывается, ждать --- самая сложная
+  часть.
 ])

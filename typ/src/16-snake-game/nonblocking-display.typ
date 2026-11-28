@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Using the non-blocking display]),
-  offset: whole
-)
+#h1((
+  en: [Using the non-blocking display],
+), offset: whole)
 
 #tr(
 en: [

@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Snake game: final assembly]),
-  offset: whole
-)
+#h1((
+  en: [Snake game: final assembly],
+), offset: whole)
 
 #tr(
 en: [

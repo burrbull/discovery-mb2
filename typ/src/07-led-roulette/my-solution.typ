@@ -1,18 +1,26 @@
 #import "../../config.typ": *
 
-#h1((en: [My solution]),
-  offset: whole
-)
+#h1((
+  en: [My solution],
+  ru: [Моё решение],
+), offset: whole)
 
 #tr(
 en: [
   What solution did you come up with?
+],
+ru: [
+  Какое решение вы придумали?
 ])
 
 #tr(
 en: [
   Here's mine. It's probably one of the simplest (but of course not most
   beautiful) ways to generate the required matrix:
+],
+ru: [
+  Вот моё. Это, вероятно, один из самых простых (хотя, конечно, не самых
+  красивых) способов получить нужную матрицу:
 ])
 
 #insert-code(read("src/main.rs"))
@@ -21,6 +29,10 @@ en: [
 en: [
   One more thing! Check that your solution also works when compiled in
   "release" mode:
+],
+ru: [
+  И ещё кое-что! Проверьте, что ваше решение работает и в сборке
+  «release»:
 ])
 
 ```console
@@ -31,6 +43,10 @@ $ cargo embed --release
 en: [
   If you want to debug your "release" mode binary you'll have to use a
   different GDB command:
+],
+ru: [
+  Если хотите отлаживать бинарник «release», понадобится другая команда
+  GDB:
 ])
 
 ```console
@@ -44,6 +60,12 @@ en: [
   faster or smaller. Unfortunately, GDB has a hard time figuring out what
   is going on after this. As a result, debugging release builds with GDB
   can be difficult.
+],
+ru: [
+  Компилятор Rust изменяет машинные инструкции, которые генерируются в
+  release-сборке (иногда очень сильно), чтобы сделать код быстрее или
+  меньше. К сожалению, после этого GDB с трудом разбирается в
+  происходящем. Поэтому отлаживать release-сборки с GDB бывает непросто.
 ])
 
 #tr(
@@ -51,6 +73,10 @@ en: [
   Binary size is something we should always keep an eye on! How big is
   your solution? You can check that using the `size` command on the
   release binary:
+],
+ru: [
+  За размером бинарника всегда стоит следить! Насколько велико ваше
+  решение? Проверить это можно командой `size` для release-бинарника:
 ])
 
 ```console
@@ -83,6 +109,10 @@ Total              283715
 en: [
   Your numbers may differ somewhat depending on how your code is built:
   this is OK.
+],
+ru: [
+  Ваши числа могут немного отличаться в зависимости от того, как собран
+  код: это нормально.
 ])
 
 #tr(
@@ -97,4 +127,15 @@ en: [
   statistics most of the binary is actually made up of debugging related
   sections. However, those are not flashed to the microcontroller at any
   time --- after all they aren't relevant for the execution.
+],
+ru: [
+  Умеете читать этот вывод? Секция `text` содержит инструкции программы.
+  Секция `rodata` содержит данные только для чтения, которые хранятся
+  вместе с инструкциями программы. Секции `data` и `bss` содержат
+  переменные, выделенные статически в RAM (`static`-переменные). Если вы
+  помните характеристики micro:bit, то заметите, что его флеш-память
+  меньше чем вдвое больше размера этого очень простого бинарника. Может ли
+  это быть правдой? Как видно из статистики размеров, основную часть
+  бинарника составляют отладочные секции. Однако они никогда не
+  прошиваются в микроконтроллер: для выполнения программы они не нужны.
 ])

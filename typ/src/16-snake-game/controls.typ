@@ -1,8 +1,8 @@
 #import "../../config.typ": *
 
-#h1((en: [Controls]),
-  offset: whole
-)
+#h1((
+  en: [Controls],
+), offset: whole)
 
 #tr(
 en: [

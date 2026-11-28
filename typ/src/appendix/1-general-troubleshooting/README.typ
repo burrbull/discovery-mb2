@@ -1,6 +1,7 @@
 #import "../../../config.typ": *
 
-#h1((en: [General troubleshooting]))
+#h1((
+  en: [General troubleshooting]))
 <general-troubleshooting>
 
 = #tr(

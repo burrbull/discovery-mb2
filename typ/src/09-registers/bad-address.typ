@@ -1,13 +1,18 @@
 #import "../../config.typ": *
 
-#h1((en: [`0xBAAAAAAD` address]),
-  offset: whole
-)
+#h1((
+  en: [`0xBAAAAAAD` address],
+  ru: [Адрес `0xBAAAAAAD`],
+), offset: whole)
 
 #tr(
 en: [
   Not all the peripheral memory can be accessed. Look at this program
   (`examples/bad.rs`).
+],
+ru: [
+  Не вся периферийная память доступна для чтения и записи. Посмотрите на
+  эту программу (`examples/bad.rs`).
 ])
 
 #insert-code(read("examples/bad.rs"))
@@ -17,11 +22,19 @@ en: [
   This address is close to the `OUT` address we used before but this
   address is _invalid_, in the sense that there's no register at this
   address.
+],
+ru: [
+  Этот адрес находится рядом с адресом `OUT`, который мы использовали
+  раньше, но он _недействителен_ --- по этому адресу нет никакого
+  регистра.
 ])
 
 #tr(
 en: [
    Now, let's try it.
+],
+ru: [
+  Теперь попробуем.
 ])
 
 ```console
@@ -53,6 +66,11 @@ en: [
   We tried to do an invalid operation, reading memory that doesn't exist,
   so the processor raised an _exception_: a _hardware_
   exception.
+],
+ru: [
+  Мы попытались выполнить недопустимую операцию --- чтение несуществующей
+  памяти, поэтому процессор вызвал _исключение_ --- _аппаратное_
+  исключение.
 ])
 
 #tr(
@@ -61,6 +79,12 @@ en: [
   perform an invalid operation. Exceptions break the normal flow of a
   program and force the processor to execute an _exception handler_,
   which is just a function/subroutine.
+],
+ru: [
+  В большинстве случаев исключения возникают, когда процессор пытается
+  выполнить недопустимую операцию. Исключения прерывают обычный ход
+  программы и заставляют процессор выполнить _обработчик исключения_
+  --- обычную функцию (подпрограмму).
 ])
 
 #tr(
@@ -68,6 +92,10 @@ en: [
   There are different kind of exceptions. Each kind of exception is raised
   by different conditions and each one is handled by a different exception
   handler.
+],
+ru: [
+  Существуют разные виды исключений. Каждый вид возникает при своих
+  условиях и обрабатывается своим обработчиком.
 ])
 
 #tr(
@@ -75,9 +103,17 @@ en: [
   The `registers` crate depends on the `cortex-m-rt` crate which defines a
   default _hard fault_ handler, named `HardFault_`, that handles the
   "invalid memory address" exception. `embed.gdb` placed a breakpoint on
-  `HardFault`\; that's why the debugger halted your program while it was
+  `HardFault`; that's why the debugger halted your program while it was
   executing the exception handler. We can get more information about the
   exception from the debugger. Let's see:
+],
+ru: [
+  Крейт `registers` зависит от крейта `cortex-m-rt`, который определяет
+  обработчик _hard fault_ по умолчанию --- `HardFault_` --- и
+  обрабатывает исключение «недопустимый адрес памяти». `embed.gdb`
+  поставил точку останова на `HardFault`, поэтому отладчик остановил
+  программу во время выполнения обработчика исключения. Подробности об
+  исключении можно получить из отладчика. Смотрим:
 ])
 
 ```
@@ -99,6 +135,10 @@ en: [
 en: [
   `ef` is a snapshot of the program state right before the exception
   occurred. Let's inspect it:
+],
+ru: [
+  `ef` --- это снимок состояния программы непосредственно перед
+  возникновением исключения. Посмотрим на него:
 ])
 
 ```
@@ -121,6 +161,12 @@ en: [
   Program Counter register. The address in this register points to the
   instruction that generated the exception. Let's disassemble the program
   around the bad instruction.
+],
+ru: [
+  Здесь несколько полей, но самое важное --- `pc`, регистр счётчика команд
+  (Program Counter). Адрес в этом регистре указывает на инструкцию,
+  которая вызвала исключение. Дизассемблируем программу вокруг неверной
+  инструкции.
 ])
 
 ```
@@ -170,6 +216,13 @@ en: [
   indicated by the `r0` _CPU register_. By the way, a CPU (processor)
   register not a memory mapped register; it doesn't have an associated
   address like, say, `OUT`.
+],
+ru: [
+  Исключение вызвала инструкция `ldr r0, [r0, #0]` --- инструкция чтения.
+  Она пыталась прочитать память по адресу, который находился в
+  _регистре процессора_ `r0`. Кстати, регистр процессора --- это не
+  регистр, отображённый в память: у него нет адреса, как, например, у
+  `OUT`.
 ])
 
 #tr(
@@ -179,6 +232,12 @@ en: [
   we already did! The `r0` field in the `ef` value we printed before is
   the value of `r0` register had when the exception was raised. Here it is
   again:
+],
+ru: [
+  Было бы неплохо проверить значение регистра `r0` в тот самый момент,
+  когда возникло исключение. Но мы уже это сделали! Поле `r0` в значении
+  `ef`, которое мы выводили раньше, --- это значение регистра `r0` в
+  момент исключения. Вот оно ещё раз:
 ])
 
 ```
@@ -199,4 +258,8 @@ $1 = cortex_m_rt::ExceptionFrame {
 en: [
   `r0` contains the value `0x5000_A784` which is the invalid address we
   called the `read_volatile` function with.
+],
+ru: [
+  `r0` содержит значение `0x5000_A784` --- тот недопустимый адрес, с
+  которым мы вызвали функцию `read_volatile`.
 ])

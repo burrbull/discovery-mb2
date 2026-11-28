@@ -1,6 +1,7 @@
 #import "../../config.typ": *
 
-#h1((en: [Snake game]))
+#h1((
+  en: [Snake game]))
 <snake-game>
 
 #let wiki_snake_game = "https://en.wikipedia.org/wiki/Snake_(video_game_genre)"

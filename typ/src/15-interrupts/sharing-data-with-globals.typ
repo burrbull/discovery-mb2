@@ -1,6 +1,7 @@
 #import "../../config.typ": *
 
-#h1((en: [Sharing Data With Globals],
+#h1((
+  en: [Sharing Data With Globals],
 ), offset: whole)
 
 #quote(block: true)[

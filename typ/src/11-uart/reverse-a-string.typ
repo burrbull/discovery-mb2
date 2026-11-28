@@ -1,8 +1,9 @@
 #import "../../config.typ": *
 
-#h1((en: [Reverse a string]),
-  offset: whole
-)
+#h1((
+  en: [Reverse a string],
+  ru: [Переворот строки],
+), offset: whole)
 
 #tr(
 en: [
@@ -10,6 +11,12 @@ en: [
   respond to the client with the reverse of the text that they sent. The
   server will respond to the client every time they press the ENTER key.
   Each server response will be in a new line.
+],
+ru: [
+  Ну что ж, сделаем сервер поинтереснее: пусть он отвечает клиенту
+  перевёрнутым текстом, который тот прислал. Сервер будет отвечать каждый
+  раз, когда клиент нажмёт клавишу ENTER. Каждый ответ сервера будет
+  выводиться с новой строки.
 ])
 
 #let ln_vec = link("https://docs.rs/heapless/latest/heapless/struct.Vec.html")[`heapless::Vec`]
@@ -17,10 +24,14 @@ en: [
 en: [
   This time you'll need a buffer; you can use #ln_vec.
   Here's the starter code:
+],
+ru: [
+  На этот раз понадобится буфер; можно использовать #ln_vec.
+  Вот стартовый код:
 ])
 
-```rust
-#![no_main]
+#raw(block: true, lang: "rust",
+"#![no_main]
 #![no_std]
 
 use cortex_m_rt::entry;
@@ -53,17 +64,28 @@ fn main() -> ! {
         UartePort::new(serial)
     };
 
-    // A buffer with 32 bytes of capacity
+    // " + ts(
+        en: "A buffer with 32 bytes of capacity",
+        ru: "Буфер ёмкостью 32 байта",
+    ) + "
     let mut buffer: Vec<u8, 32> = Vec::new();
 
     loop {
         buffer.clear();
 
-        // TODO Receive a user request. Each user request ends with ENTER
+        // " + ts(
+        en: "TODO Receive a user request. Each user request ends with ENTER
         // NOTE `buffer.push` returns a `Result`. Handle the error by responding
         // with an error message.
 
-        // TODO Send back the reversed string
+        // TODO Send back the reversed string",
+        ru: "TODO Принять запрос пользователя. Каждый запрос заканчивается нажатием ENTER
+        // NOTE `buffer.push` возвращает `Result`. Обработайте ошибку, ответив
+        // сообщением об ошибке.
+
+        // TODO Отправить обратно строку в обратном порядке",
+    ) + "
     }
 }
-```
+")
+

@@ -1,6 +1,7 @@
 #import "../../../config.typ": *
 
-#h1((en: [How to use GDB]))
+#h1((
+  en: [How to use GDB]))
 <how-to-use-gdb>
 
 #tr(

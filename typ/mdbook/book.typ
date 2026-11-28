@@ -405,8 +405,11 @@
     } else if part == "appendix" {
       set heading(numbering: "A.1.", offset: offset)
       source
-    } else {
+    } else if part == "intro" {
       set heading(numbering: none, offset: offset+1)
+      source
+    } else {
+      set heading(numbering: none, offset: offset+2)
       source
     }
     prev_part = part

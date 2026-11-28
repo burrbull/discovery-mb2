@@ -1,6 +1,7 @@
 #import "../../../config.typ": *
 
-#h1((en: [Licenses and Attribution]))
+#h1((
+  en: [Licenses and Attribution]))
 
 = #tr(
   en: [Licenses],

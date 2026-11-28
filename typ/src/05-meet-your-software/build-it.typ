@@ -1,8 +1,9 @@
 #import "../../config.typ": *
 
-#h1((en: [Build it]),
-  offset: whole
-)
+#h1((
+  en: [Build it],
+  ru: [Сборка],
+), offset: whole)
 
 #tr(
 en: [
@@ -12,6 +13,14 @@ en: [
   passing an extra `--target` flag to `rustc`or Cargo. The complicated
   part is figuring out the argument of that flag: the _name_ of the
   target.
+],
+ru: [
+  Первый шаг --- собрать наш «бинарный» крейт. Поскольку архитектура
+  микроконтроллера отличается от архитектуры вашего компьютера, придётся
+  выполнять кросс-компиляцию. В мире Rust кросс-компиляция делается
+  просто: нужно передать дополнительный флаг `--target` в `rustc` или
+  Cargo. Сложнее всего понять, какой аргумент передать этому флагу:
+  _название_ цели (target).
 ])
 
 #tr(
@@ -29,6 +38,20 @@ en: [
     processors
   - `thumbv8m.main-none-eabihf`, for the Cortex-M33#[*F*] and
     Cortex-M35P#[*F*] processors
+],
+ru: [
+  Как мы уже знаем, в микроконтроллере micro:bit v2 стоит процессор
+  Cortex-M4F. `rustc` умеет кросс-компилировать под архитектуру Cortex-M и
+  предоставляет несколько целей, которые покрывают разные семейства
+  процессоров в этой архитектуре:
+  - `thumbv6m-none-eabi` --- для процессоров Cortex-M0 и Cortex-M1
+  - `thumbv7m-none-eabi` --- для процессора Cortex-M3
+  - `thumbv7em-none-eabi` --- для процессоров Cortex-M4 и Cortex-M7
+  - `thumbv7em-none-eabihf` --- для процессоров Cortex-M4#[*F*] и
+    Cortex-M7#[*F*]
+  - `thumbv8m.main-none-eabi` --- для процессоров Cortex-M33 и Cortex-M35P
+  - `thumbv8m.main-none-eabihf` --- для процессоров Cortex-M33#[*F*] и
+    Cortex-M35P#[*F*]
 ])
 
 #tr(
@@ -38,11 +61,21 @@ en: [
   `hf`/`F` parts have hardware floating point acceleration. This will make
   numeric computations involving fractional ("floating decimal point")
   computations much faster.
+],
+ru: [
+  «Thumb» здесь означает версию системы команд Arm с более короткими
+  инструкциями, которые уменьшают размер кода (это игра слов). Части
+  `hf`/`F` означают аппаратное ускорение операций с плавающей точкой.
+  Благодаря этому вычисления с дробными числами («числами с плавающей
+  точкой») работают заметно быстрее.
 ])
 
 #tr(
 en: [
   For the micro:bit v2, we'll want the `thumbv7em-none-eabihf` target.
+],
+ru: [
+  Для micro:bit v2 нам понадобится цель `thumbv7em-none-eabihf`.
 ])
 
 #tr(
@@ -50,6 +83,11 @@ en: [
   Before cross-compiling you have to download a pre-compiled version of
   the standard library (a reduced version of it, actually) for your
   target. That's done using `rustup`:
+],
+ru: [
+  Перед кросс-компиляцией нужно скачать предварительно собранную версию
+  стандартной библиотеки (точнее, её урезанную версию) для вашей цели. Это
+  делается с помощью `rustup`:
 ])
 
 ```console
@@ -64,6 +102,14 @@ en: [
   Therefore you can skip this step if you have already added the necessary
   target while
   #link(<verifying-cargo-embed>)[verifying your setup].
+],
+ru: [
+  Этот шаг нужно выполнить только один раз: затем `rustup` будет обновлять
+  эту цель (переустанавливая новый компонент стандартной библиотеки
+  `rust-std`, который содержит используемую нами библиотеку `core`) при
+  каждом обновлении тулчейна. Поэтому этот шаг можно пропустить, если вы
+  уже добавили нужную цель при
+  #link(<verifying-cargo-embed>)[проверке установки].
 ])
 
 #tr(
@@ -72,6 +118,12 @@ en: [
   program using Cargo. Make sure you are in the
   `mdbook/src/05-meet-your-software` directory in the Git repo, then
   build. This initial code is an example, so we compile it as such.
+],
+ru: [
+  Когда компонент `rust-std` установлен, можно кросс-компилировать
+  программу с помощью Cargo. Убедитесь, что вы находитесь в каталоге
+  `discovery-mb2/src/05-meet-your-software` репозитория Git, и выполните
+  сборку. Этот начальный код --- пример, поэтому собираем его как пример.
 ])
 
 ```console
@@ -90,6 +142,12 @@ en: [
   optimizations. The provided `Cargo.toml` file and build command above
   will ensure optimizations are off as long as you _don't_ pass
   `cargo` the `--release` flag.
+],
+ru: [
+  *ПРИМЕЧАНИЕ* Убедитесь, что собираете этот крейт _без_
+  оптимизаций. Предоставленный файл `Cargo.toml` и команда сборки выше
+  гарантируют, что оптимизации выключены, пока вы _не_ передаёте
+  `cargo` флаг `--release`.
 ])
 ]
 
@@ -100,6 +158,12 @@ en: [
   the chapter. As a sanity check, let's verify that the produced
   executable is actually an Arm binary. (The command below is equivalent
   to
+],
+ru: [
+  Итак, мы получили исполняемый файл. Он не будет мигать светодиодами: это
+  упрощённая версия, на основе которой мы позже построим остальное в этой
+  главе. Для проверки убедимся, что полученный файл действительно является
+  бинарником для Arm. (Команда ниже эквивалентна
 ])
 
 ```
@@ -109,6 +173,9 @@ readelf -h ../../../target/thumbv7em-none-eabihf/debug/examples/init
 #tr(
 en: [
   on systems that have `readelf`.)
+],
+ru: [
+  в системах, где есть `readelf`.)
 ])
 
 ```console
@@ -140,9 +207,16 @@ ELF Header:
 en: [
   If your numbers don't exactly match these, don't worry: a lot of this is
   quite dependent on the current build environment.
+],
+ru: [
+  Если ваши числа не совпадают в точности, не волнуйтесь: многое из этого
+  сильно зависит от текущего окружения сборки.
 ])
 
 #tr(
 en: [
   Next, we'll flash the program into our microcontroller.
+],
+ru: [
+  Далее мы прошьём программу в наш микроконтроллер.
 ])
