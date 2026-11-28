@@ -1,8 +1,7 @@
 #import "../../config.typ": *
 
-= #tr(
-  en: [NVIC and Interrupt Priority],
-)
+#h1((en: [NVIC and Interrupt Priority],
+), offset: whole)
 <nvic-and-interrupt-priority>
 
 #tr(

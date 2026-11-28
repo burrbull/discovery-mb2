@@ -1,8 +1,7 @@
 #import "../../config.typ": *
 
-= #tr(
-  en: [Sharing Data With Globals],
-)
+#h1((en: [Sharing Data With Globals],
+), offset: whole)
 
 #quote(block: true)[
 #let url_interrupts = "https://onevariable.com/blog/interrupts-is-threads"

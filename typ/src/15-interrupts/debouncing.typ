@@ -1,8 +1,7 @@
 #import "../../config.typ": *
 
-= #tr(
-  en: [Debouncing],
-)
+#h1((en: [Debouncing],
+), offset: whole)
 
 #tr(
 en: [

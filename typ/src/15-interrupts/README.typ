@@ -1,8 +1,6 @@
 #import "../../config.typ": *
 
-= #tr(
-  en: [Interrupts],
-)
+#h1((en: [Interrupts]))
 
 #tr(
 en: [
