@@ -4,9 +4,9 @@
   offset: whole
 )
 
+#let ln_magnetic_field = link("https://docs.rs/lsm303agr/1.1.0/lsm303agr/struct.Lsm303agr.html#method.magnetic_field")[`magnetic_field()`]
 How strong is the Earth's magnetic field? According to the documentation
-about the
-#link("https://docs.rs/lsm303agr/1.1.0/lsm303agr/struct.Lsm303agr.html#method.magnetic_field")[`magnetic_field()`]
+about the #ln_magnetic_field
 method the `x` `y` `z` values we are getting are in nanoteslas. That
 means the only thing we have to compute in order to get the magnitude of
 the magnetic field in nanoteslas is the magnitude of the 3D vector that
@@ -18,10 +18,10 @@ use libm::sqrtf;
 let magnitude = sqrtf(x * x + y * y + z * z);
 ```
 
+#let ln_libm = link("https://crates.io/crates/libm")[libm]
 Rust does not have floating-point math functions such as `sqrtf()` in
 `core`, so our `no_std` program has to get an implementation from
-somewhere. We use the #link("https://crates.io/crates/libm")[libm] crate
-for this.
+somewhere. We use the #ln_libm crate for this.
 
 Putting all this together in a program (`examples/magnitude.rs`):
 

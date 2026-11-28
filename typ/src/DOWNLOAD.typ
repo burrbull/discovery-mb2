@@ -4,5 +4,6 @@
   offset: whole
 )
 
+#let url_epub = "/discovery-mb2/Rust%20Embedded%20MB2%20Discovery%20Book.epub"
 You can download the EPUB version of this book here:
-#link("/discovery-mb2/Rust%20Embedded%20MB2%20Discovery%20Book.epub")[Download]
+#link(url_epub)[Download]

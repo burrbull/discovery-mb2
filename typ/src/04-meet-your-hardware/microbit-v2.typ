@@ -4,9 +4,9 @@
   offset: whole
 )
 
+#let wiki_qfn = "https://en.wikipedia.org/wiki/Flat_no-leads_package"
 Our MCU has 73 tiny metal *pins* sitting right underneath it
-(it's a so called
-#link("https://en.wikipedia.org/wiki/Flat_no-leads_package")[aQFN73]
+(it's a so called #link(wiki_qfn)[aQFN73]
 chip). These pins are connected to *traces*, the little "roads"
 that act as the wires connecting components together on the board. The
 MCU can dynamically alter the electrical properties of the pins. This
@@ -15,6 +15,9 @@ through a circuit. By enabling or disabling electrical current to flow
 through a specific pin, an LED attached to that pin (via the traces) can
 be turned on and off.
 
+#let ln_nordic = link("https://www.nordicsemi.com/")[Nordic Semiconductor]
+#let url_nrf52 = "https://www.nordicsemi.com/products/nrf52833"
+#let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
 Each manufacturer uses a different part numbering scheme, but many will
 allow you to determine information about a component simply by looking
 at the part number. Looking at our MCU's part number we find
@@ -22,18 +25,17 @@ at the part number. Looking at our MCU's part number we find
 but it is on the chip. (If you have a later revision of MB2, your number
 may vary somewhat. This not an issue. The `N52833` part should be there,
 though.) The `N` at the front hints to us that this is a part
-manufactured by
-#link("https://www.nordicsemi.com/")[Nordic Semiconductor]. Looking up
-the part number on their website we quickly find the
-#link("https://www.nordicsemi.com/products/nrf52833")[product page].
+manufactured by #ln_nordic.
+Looking up the part number on their website we quickly find the
+#link(url_nrf52)[product page].
 There we learn that our chip's main marketing point is that it is a
 "Bluetooth Low Energy and 2.4 GHz SoC" (SoC being short for "System on a
 Chip"), which explains the RF in the product name since RF is short for
 radio frequency. If we search through the documentation of the chip
 linked on the
-#link("https://www.nordicsemi.com/products/nrf52833")[product page] for
+#link(url_nrf52)[product page] for
 a bit we find the
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[product specification]
+#link(url_nrf52_ps)[product specification]
 which contains chapter 10 "Ordering Information" dedicated to explaining
 the weird chip naming. Here we learn that:
 - The `N52` is the MCU's series, indicating that there are other `nRF52`
@@ -46,8 +48,7 @@ the weird chip naming. Here we learn that:
   well as the product configuration (`0`)
 - The `2024AL` is a tracking code, hence it might differ on your chip
 
-The
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[product specification]
+The #link(url_nrf52_ps)[product specification]
 does of course contain a lot more useful information about the chip: for
 example, that the chip is an Arm® Cortex™-M4 32-bit processor.
 
@@ -56,9 +57,10 @@ example, that the chip is an Arm® Cortex™-M4 32-bit processor.
 If our chip is manufactured by Nordic, then who is Arm? And if our chip
 is the nRF52833, what is the Cortex-M4?
 
+#let url_arm = "https://www.arm.com/"
 You might be surprised to hear that while "Arm-based" chips are quite
 popular, the company behind the "Arm" trademark
-(#link("https://www.arm.com/")[Arm Holdings]) doesn't actually
+(#link(url_arm)[Arm Holdings]) doesn't actually
 manufacture chips for purchase. Instead, their primary business model is
 to just _design_ parts of chips. They will then license those
 designs to manufacturers, who will in turn implement the designs

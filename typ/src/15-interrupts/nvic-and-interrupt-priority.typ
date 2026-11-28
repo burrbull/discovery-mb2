@@ -60,22 +60,25 @@ Note that if interrupts are disabled entirely, all incoming interrupts
 will be pended. Pending interrupts will be handled once interrupts are
 enabled again.w
 
-In embedded Rust, we can program the NVIC using the
-#link("https://docs.rs/cortex-m/latest/cortex_m/peripheral/struct.NVIC.html")[`cortex-m`]
+#let ln_cortex_m_nvic = link("https://docs.rs/cortex-m/latest/cortex_m/peripheral/struct.NVIC.html")[`cortex-m`]
+#let ln_rtic = link("https://rtic.rs/")[RTIC]
+In embedded Rust, we can program the NVIC using the #ln_cortex_m_nvic
 crate, which provides methods to enable and disable (called `unmask` and
 `mask`) interrupts, set interrupt priorities, and trigger interrupts
-from software. Frameworks such as #link("https://rtic.rs/")[RTIC] can
+from software. Frameworks such as #ln_rtic can
 handle NVIC configuration for you, taking advantage of the NVIC's
 flexibility to provide convenient resource sharing and task management.
 
+#let url_arm_nvic = "https://developer.arm.com/documentation/ddi0337/e/Nested-Vectored-Interrupt-Controller/About-the-NVIC"
 You can read more information about the NVIC in
-#link("https://developer.arm.com/documentation/ddi0337/e/Nested-Vectored-Interrupt-Controller/About-the-NVIC")[Arm's documentation].
+#link(url_arm_nvic)[Arm's documentation].
 
 == The vector table
 
 When describing the NVIC, I said it could "cause the processor to run
 the relevant interrupt handler code". But how does that actually work?
 
+#let url_ddi0403 = "https://developer.arm.com/documentation/ddi0403/latest"
 First, we need some way for the processor to know which code to run for
 each interrupt. On Cortex-M processors, this involves a part of memory
 called the vector table. It is typically located at the very start of
@@ -83,7 +86,7 @@ the flash memory that contains our code, which is reprogrammed every
 time we upload new code to our processor, and contains a list of
 addresses -- the locations in memory of every interrupt function. The
 specific layout of the start of memory is defined by Arm in the
-#link("https://developer.arm.com/documentation/ddi0403/latest")[Architecture Reference Manual]\;
+#link(url_ddi0403)[Architecture Reference Manual];
 for our purposes the important part is that bytes 64 through to 256
 contain the addresses of all 48 interrupt handlers for the nRF processor
 we use, four bytes per address. Each interrupt has a number, from 0 to
@@ -92,8 +95,8 @@ contain the four-byte address of its interrupt handler. When the NVIC
 tells the processor to handle interrupt number 8, the CPU reads the
 address stored in those bytes and jumps execution to it.
 
-How is this vector table generated in our code? We use the
-#link("https://docs.rs/cortex-m-rt")[`cortex-m-rt`] crate which handles
+#let ln_rt = link("https://docs.rs/cortex-m-rt")[`cortex-m-rt`]
+How is this vector table generated in our code? We use the #ln_rt crate which handles
 this for us. It provides a default interrupt for every unused position
 (since every position must be filled) and allows our code to override
 this default whenever we want to specify our own interrupt handler. We
@@ -102,6 +105,7 @@ be given a specific name related to the interrupt it handles. Then the
 `cortex-m-rt` crate uses its linker script to arrange for the address of
 that function to be placed in the right part of memory.
 
+#let url_book = "https://docs.rust-embedded.org/book/"
 For more details on how these interrupt handlers are managed in Rust,
 see the Exceptions and Interrupts chapters in the
-#link("https://docs.rust-embedded.org/book/")[Embedded Rust Book].
+#link(url_book)[Embedded Rust Book].

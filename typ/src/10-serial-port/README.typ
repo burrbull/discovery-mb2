@@ -14,9 +14,9 @@ then show you how to set up your computer with a "virtual serial port"
 using USB and use that virtual port with "terminal software" to talk to
 a serial port on the MB2.
 
-So what's this
-#link("https://en.wikipedia.org/wiki/Serial_port")[serial port]? It's a
-place where two devices exchange data one bit at a time
+#let wiki_serial = "https://en.wikipedia.org/wiki/Serial_port"
+So what's this #link(wiki_serial)[serial port]?
+It's a place where two devices exchange data one bit at a time
 (_serially_) using one data line in each direction
 (_full-duplex_) plus a common ground. The serial port originated as
 "RS-232": see the history later in this chapter for details. However,

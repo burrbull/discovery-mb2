@@ -52,8 +52,8 @@ First thing you notice: There are no magic addresses involved. Instead
 we use a more human friendly way, `p0.out`, to refer to the `OUT`
 register in the `P0` port register block.
 
-The register block has a
-#link("https://docs.rs/svd2rust/latest/svd2rust/#modify")[`modify`]
+#let ln_modify = link("https://docs.rs/svd2rust/latest/svd2rust/#modify")[`modify`]
+The register block has a #ln_modify
 method that takes a closure. Before this closure is called, the `OUT`
 register's value is read and passed to the closure as the `r` parameter.
 Given the value of `r`, you can manipulate `w` to the desired new value
@@ -62,14 +62,13 @@ once the closure returns. In our case, the current value of the register
 is also passed in the `w` parameter, allowing us to just manipulate `w`
 when we want to keep the rest of the register bits as is.
 
+#let ln_read = link("https://docs.rs/svd2rust/latest/svd2rust/#read")[`read`]
+#let ln_write = link("https://docs.rs/svd2rust/latest/svd2rust/#write")[`write`]
 The `modify` method is defined for registers that allow both write and
 read access. If you'd like to just read a register's value, but not
-update it, you can use the
-#link("https://docs.rs/svd2rust/latest/svd2rust/#read")[`read`] method.
+update it, you can use the #ln_read method.
 Or, if you simply want to write a register value without reading,
-there's the
-#link("https://docs.rs/svd2rust/latest/svd2rust/#write")[`write`]
-method.
+there's the #ln_write method.
 
 Read-only registers only expose `read`, and write-only registers only
 expose `write`. This prevents users from accessing a register in a way
@@ -349,10 +348,10 @@ $1 = nrf52833_pac::p0::RegisterBlock {
 
 ```
 
+#let url_lto = "https://en.wikipedia.org/wiki/Interprocedural_optimization"
 All these newtypes and closures sound like they'd generate large,
-bloated programs. If you actually compile the program in release mode
-with
-#link("https://en.wikipedia.org/wiki/Interprocedural_optimization")[LTO]
+bloated programs.
+If you actually compile the program in release mode with #link(url_lto)[LTO]
 enabled, though, you'll see exactly the same instructions that the
 "unsafe" version that used `write_volatile` and hexadecimal addresses
 had!
@@ -396,12 +395,12 @@ Then search for `main` in `release.type-safe.dump`
 You can validate that this yields the exact same binary as the one with
 the calls to `ptr::read_volatile` and `ptr::write_volatile`.
 
+#let ln_svd2rust = link("https://crates.io/crates/svd2rust")[svd2rust]
 The best part of all this is that nobody had to write a single line of
 code to implement the GPIO API. All the code was automatically generated
-from a System View Description (SVD) file using the
-#link("https://crates.io/crates/svd2rust")[svd2rust] tool. This SVD file
-is actually an XML file that microcontroller vendors provide and that
-contains the register maps of their microcontrollers. The file contains
-the layout of register blocks, the base addresses, the read/write
-permissions of each register, the layout of the registers, whether a
-register has reserved bits and lots of other useful information.
+from a System View Description (SVD) file using the #ln_svd2rust tool.
+This SVD file is actually an XML file that microcontroller vendors provide
+and that contains the register maps of their microcontrollers.
+The file contains the layout of register blocks, the base addresses,
+the read/write permissions of each register, the layout of the registers,
+whether a register has reserved bits and lots of other useful information.

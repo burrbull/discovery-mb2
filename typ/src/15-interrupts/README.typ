@@ -75,17 +75,17 @@ The ISR handler function is "special". The name `GPIOTE` is required
 here, indicating that this ISR should be stored at the entry for the
 `GPIOTE` interrupt in the interrupt table.
 
+#let url_macros = "https://doc.rust-lang.org/book/ch20-05-macros.html"
 The `#[interrupt]` decoration is used at compile time to mark a function
 to be treated specially as an ISR. (This is a "proc macro": you can read
-more about it in the
-#link("https://doc.rust-lang.org/book/ch20-05-macros.html")[Rust book]
-if you wish.)
+more about it in the #link(url_macros)[Rust book] if you wish.)
 
+#let url_playground = "https://play.rust-lang.org/?version=stable&mode=debug&edition=2024"
 Essentially, a "proc macro" translates source code into other source
 code. If you are curious as to what any particular macro use translates
 into, you could expand that macro invocation. You can do this by using
 either the Tools in the
-#link("https://play.rust-lang.org/?version=stable&mode=debug&edition=2024")[Rust Playground]
+#link(url_playground)[Rust Playground]
 or the "rust-analyzer: Expand macro" command in your IDE.
 
 Marking a function with `#[interrupt]` implies several special things

@@ -11,11 +11,12 @@ them.
 
 = Reading Button State
 
+#let url_pinmap = "https://tech.microbit.org/hardware/schematic/#v2-pinmap"
 The micro:bit v2 has two physical buttons, Button A and Button B,
 connected to GPIO pins configured as inputs. Specifically, Button A is
 connected to pin P0.14, and Button B to pin P0.23. (You can verify this
 from the official
-#link("https://tech.microbit.org/hardware/schematic/#v2-pinmap")[pinmap table]\.)
+#link(url_pinmap)[pinmap table].)
 
 Reading the state of a GPIO input involves checking whether the voltage
 level at the pin is high (3.3V, logic level 1) or low (0V, logic level

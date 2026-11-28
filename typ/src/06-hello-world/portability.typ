@@ -32,7 +32,7 @@ advertised, and the rest of the code is pretty recognizable. Because of
 the portability provided by Rust's easy cross-compilation and the
 embedded Rust ecosystem, blinky is just blinky.
 
-You can find a complete working
-#link("https://github.com/pdx-cs-rust/nanoblinky")[nanoblinky] example
-on GitHub, if you want to see all the details or even get your own board
+#let ln_nanoblinky = link("https://github.com/pdx-cs-rust/nanoblinky")[nanoblinky]
+You can find a complete working #ln_nanoblinky example on GitHub,
+if you want to see all the details or even get your own board
 and try it yourself.

@@ -3,9 +3,10 @@
 = Sharing Data With Globals
 
 #quote(block: true)[
+#let url_interrupts = "https://onevariable.com/blog/interrupts-is-threads"
 *NOTE* This content is partially taken (with permission) from the
 blog post
-_#link("https://onevariable.com/blog/interrupts-is-threads")[Interrupts Is Threads]_
+_#link(url_interrupts)[Interrupts Is Threads]_
 by James Munns, which contains more discussion about this topic.
 ]
 

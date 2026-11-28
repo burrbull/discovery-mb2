@@ -47,8 +47,9 @@ $ sudo pacman -S arm-none-eabi-gdb minicom libunwind
 your Arm Cortex-M programs.
 ]
 
+#let url_arm_toolchain = "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads"
 For distros that don't have packages for
-#link("https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads")[Arm's pre-built toolchain],
+#link(url_arm_toolchain)[Arm's pre-built toolchain],
 download the "Linux 64-bit" file and put its `bin` directory on your
 path. Here's one way to do it:
 

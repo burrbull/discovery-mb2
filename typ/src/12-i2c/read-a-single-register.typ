@@ -33,10 +33,11 @@ provide two registers --- `WHO_AM_I_A` at address `0x0f` and
 are unique to the device. (The "A" is for "Accelerometer" and the "M" is
 for "Magnetometer".)
 
+#let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
 The only thing missing now is the software part: we need to determine
 which API of the `microbit` or a HAL crate we should use for this. If
 you read through the
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[nRF52833 Product Specification]
+#link(url_nrf52_ps)[nRF52833 Product Specification]
 you will soon find out that it doesn't actually have an I2C-specific
 peripheral. Instead, it has more general-purpose I2C-compatible
 peripherals called TWI ("Two-Wire Interface"), TWIM ("Two-Wire Interface
@@ -45,8 +46,8 @@ operating in controller mode and will use the newer TWIM, which supports
 "Easy DMA" --- the TWI is provided mostly for backward compatibility
 with older devices.
 
-Now if we put the documentation of the
-#link("https://docs.rs/microbit-v2/0.11.0/microbit/hal/twim/index.html")[`twi(m)` module]
+#let url_twim = "https://docs.rs/microbit-v2/0.11.0/microbit/hal/twim/index.html"
+Now if we put the documentation of the #link(url_twim)[`twi(m)` module]
 from the `microbit` crate together with all the other information we
 have gathered so far we'll end up with this piece of code to read out
 and print the two device IDs (`examples/chip-id.rs`):

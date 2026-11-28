@@ -9,8 +9,8 @@ The `OUTSET` register also lets you change the value of the pins, as can
 `OUTCLR`. However, `OUTSET` and `OUTCLR` don't let you retrieve the
 current output status of port `P0`.
 
-`OUTSET` is documented in the
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[Product Specification]:
+#let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
+`OUTSET` is documented in the #link(url_nrf52_ps)[Product Specification]:
 
 #quote(block: true)[
 Subsection 6.8.2.2. OUTSET - Page 145

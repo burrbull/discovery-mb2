@@ -12,8 +12,8 @@ to explore.
 examples or exercises to the Discovery book for any of the items below,
 or any other relevant embedded topics, we'd love to have your help!
 
-Please
-#link("https://github.com/rust-embedded/discovery-mb2/issues/new")[open an issue]
+#let url_new_issue = "https://github.com/rust-embedded/discovery-mb2/issues/new"
+Please #link(url_new_issue)[open an issue]
 if you would like to help, but need assistance or mentoring for how to
 contribute this to the book, or open a Pull Request adding the
 information!
@@ -44,8 +44,9 @@ while the transfer is ongoing.
 The details of low-level DMA can be a bit tricky. We hope to add a
 chapter covering this topic in the near future.
 
+#let url_hal_pwm = "https://docs.rs/embedded-hal/latest/embedded_hal/pwm/index.html"
 There are some abstraction for working with PWM in the `embedded-hal`
-#link("https://docs.rs/embedded-hal/latest/embedded_hal/pwm/index.html")[`pwm` module]
+#link(url_hal_pwm)[`pwm` module]
 and you will find implementations of these traits in `nrf52833-hal`.
 
 = Digital inputs and outputs
@@ -56,8 +57,9 @@ can be configured as digital inputs. As digital inputs, these pins can
 read the binary state of switches (on/off) or buttons (pressed/not
 pressed).
 
+#let url_hal_digital = "https://docs.rs/embedded-hal/latest/embedded_hal/digital/index.html"
 Digital inputs and outputs are abstracted within the `embedded-hal`
-#link("https://docs.rs/embedded-hal/latest/embedded_hal/digital/index.html")[`digital` module]
+#link(url_hal_digital)[`digital` module]
 and \[`nrf52833-hal`\] does have an implementation for them.
 
 (_spoilers_ reading the binary state of switches / buttons is not
@@ -74,9 +76,9 @@ The ADC peripheral can thus be used to measure an "analog" voltage level
 --- for example, `1.25` Volts --- as a "digital" number --- for example,
 `24824` --- that the processor can use in its calculations.
 
+#let url_issue377 = "https://github.com/rust-embedded/embedded-hal/issues/377"
 There were generic ADC traits in `embedded-hal`, but they were removed
-for `embedded-hal` 1.0: see
-#link("https://github.com/rust-embedded/embedded-hal/issues/377")[issue \#377].
+for `embedded-hal` 1.0: see #link(url_issue377)[issue \#377].
 The `nrf52833-hal` crate provides a nice interface to the specific ADC
 built into the nRF52833.
 
@@ -111,26 +113,29 @@ with the micro::bit Go kit).
 
 = Other communication protocols
 
+#let url_hal_spi = "https://docs.rs/embedded-hal/0.2.6/embedded_hal/spi/index.html"
+#let ln_smoltcp = link("https://github.com/smoltcp-rs/smoltcp")[`smoltcp`]
+#let ln_usb_device = link("https://github.com/mvirkkunen/usb-device")[`usb-device`]
+#let ln_embassy = link("https://embassy.dev")[Embassy]
+#let ln_trouble = link("https://crates.io/crates/trouble-host")[`TrouBLE`]
 - SPI: The "Serial Peripheral Interface" is a high-speed communications
   interface similar in some ways to I2C. SPI is abstracted within the
-  #link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/spi/index.html")[`embedded-hal` `spi` module]
-  and implemented by \[`nrf52-hal`\].
+  #link(url_hal_spi)[`embedded-hal` `spi` module]
+  and implemented by [`nrf52-hal`].
 - I2S: The "Inter-IC Sound" protocol is a variant of I2C customized for
   audio transmission. I2S is currently not abstracted within
-  `embedded-hal`, but is implemented by \[`nrf52-hal`\].
+  `embedded-hal`, but is implemented by [`nrf52-hal`].
 - Ethernet: there does exist a small TCP/IP stack named
-  #link("https://github.com/smoltcp-rs/smoltcp")[`smoltcp`] which is
+  #ln_smoltcp which is
   implemented for some chips. The MB2 does not have an Ethernet
   peripheral
 - USB: there is some experimental work on this, for example with the
-  #link("https://github.com/mvirkkunen/usb-device")[`usb-device`] crate.
+  #ln_usb_device crate.
   For the MB2, the USB port is managed by the interface MCU rather than
   the host MCU, making it difficult to do custom USB things.
 - Bluetooth: the `nrf-softdevice` wrapper provided by the
-  #link("https://embassy.dev")[Embassy] MB2 runtime is probably the
-  easiest entry into MB2 Bluetooth. Embassy also sports the Rust-native
-  #link("https://crates.io/crates/trouble-host")[`TrouBLE`] BLE host
-  crate.
+  #ln_embassy MB2 runtime is probably the easiest entry into MB2 Bluetooth.
+  Embassy also sports the Rust-native #ln_trouble BLE host crate.
 - CAN, SMBUS, IrDA, etc: All kinds of specialty interfaces exist in the
   world; Rust sometimes has support for them. Please investigate the
   current situation for the interface you need
@@ -140,11 +145,11 @@ facing applications usually have a USB connector because USB is a
 ubiquitous protocol in PCs and smartphones. Whereas inside cars you'll
 find plenty of CAN buses. Some digital sensors use SPI, I2C or SMBUS.
 
+#let url_matrix = "https://matrix.to/#/#rust-embedded:matrix.org"
 If you happen to be interested in developing abstractions in the
 `embedded-hal` or implementations of peripherals in general, don't be
 shy to open an issue in the HAL repositories. Alternatively you could
-also join the
-#link("https://matrix.to/#/#rust-embedded:matrix.org")[Rust Embedded matrix channel]
+also join the #link(url_matrix)[Rust Embedded matrix channel]
 and get into contact with most of the people who built the stuff from
 above.
 
@@ -224,32 +229,32 @@ as sensor fusion.
 So where to next?
 
 First and foremost, join us on the
-#link("https://matrix.to/#/#rust-embedded:matrix.org")[Rust Embedded matrix channel].
+#link(url_matrix)[Rust Embedded matrix channel].
 Lots of people who contribute or work on embedded software hang out
 there, including, for example, the people who wrote the `microbit` BSP,
 the `nrf52-hal` crate, the `embedded-hal` crates, etc. We are happy to
 help you get started or move on with embedded programming in Rust!
 
+#let ln_microbit = link("https://github.com/nrf-rs/microbit/")[`microbit-v2`]
+#let url_awesome = "https://github.com/rust-embedded/awesome-embedded-rust/"
+#let ln_rtic = link("https://rtic.rs")[RTIC]
+#let ln_hal = link("https://github.com/rust-embedded/embedded-hal")[`embedded-hal`]
 There are many other options:
-- You could check out the examples in the
-  #link("https://github.com/nrf-rs/microbit/")[`microbit-v2`] board
+- You could check out the examples in the #ln_microbit board
   support crate. All those examples work for the micro:bit board you
   have.
 - If you are looking for a general overview of what is available in Rust
   Embedded right now check out the
-  #link("https://github.com/rust-embedded/awesome-embedded-rust/")[Awesome Rust Embedded]
+  #link(url_awesome)[Awesome Rust Embedded]
   list.
-- You could check out #link("https://embassy.dev")[Embassy]. This is a
+- You could check out #ln_embassy. This is a
   modern efficient cooperative multitasking framework that supports
   concurrent execution using Rust `async/await`.
-- You could check out Real-Time Interrupt-driven Concurrency
-  #link("https://rtic.rs")[RTIC]. RTIC is a very efficient preemptive
-  multitasking framework that supports task prioritization and
-  deadlock-free execution.
-- You could check out more abstractions of the
-  #link("https://github.com/rust-embedded/embedded-hal")[`embedded-hal`]
-  project and maybe even try and write your own platform agnostic driver
-  based on it.
+- You could check out Real-Time Interrupt-driven Concurrency #ln_rtic.
+  RTIC is a very efficient preemptive multitasking framework that
+  supports task prioritization and deadlock-free execution.
+- You could check out more abstractions of the #ln_hal project and
+  maybe even try and write your own platform agnostic driver based on it.
 - You could try running Rust on a different development board. Popular
   boards such as the ESP-32, Raspberry Pi, or Arduino have their own
   active Rust developer communities.

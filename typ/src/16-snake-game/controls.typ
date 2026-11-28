@@ -18,15 +18,16 @@ We will need to keep track of two separate pieces of global mutable
 state: A reference to the `GPIOTE` peripheral, and a record of the
 selected direction to turn next.
 
+#let url_refcell = "https://doc.rust-lang.org/std/cell/struct.RefCell.html"
+#let url_interior_mutability = "https://doc.rust-lang.org/book/ch15-05-interior-mutability.html"
+#let url_cs = "https://en.wikipedia.org/wiki/Critical_section"
 Shared data is wrapped in a `RefCell` to permit interior mutability and
 locking. You can learn more about `RefCell` by reading the
-#link("https://doc.rust-lang.org/std/cell/struct.RefCell.html")[RefCell documentation]
-and the
-#link("https://doc.rust-lang.org/book/ch15-05-interior-mutability.html")[interior mutability chapter]
+#link(url_refcell)[RefCell documentation] and the
+#link(url_interior_mutability)[interior mutability chapter]
 of the Rust Book\]. The `RefCell` is, in turn, wrapped in a
 `cortex_m::interrupt::Mutex` to allow safe access. The Mutex provided by
-the `cortex_m` crate uses the concept of a
-#link("https://en.wikipedia.org/wiki/Critical_section")[critical section].
+the `cortex_m` crate uses the concept of a #link(url_cs)[critical section].
 Data in a Mutex can only be accessed from within a function or closure
 passed to `cortex_m::interrupt::free` (renamed here to `interrupt_free`
 for clarity), which ensures that the code in the function or closure
@@ -66,11 +67,11 @@ interrupts being unmasked).
 
 == Interrupt handler
 
+#let url_interrupt = "https://docs.rs/nrf52833-hal/latest/nrf52833_hal/pac/enum.Interrupt.html"
 Next, we write the code that handles the interrupt. We use the
 `interrupt` macro re-exported from the `nrf52833_hal` crate. We define a
 function with the same name as the interrupt we want to handle (you can
-see them all
-#link("https://docs.rs/nrf52833-hal/latest/nrf52833_hal/pac/enum.Interrupt.html")[here])
+see them all #link(url_interrupt)[here])
 and annotate it with `#[interrupt]` (`src/controls/interrupt.rs`).
 
 #insert-code(read("src/controls/interrupt.rs"))

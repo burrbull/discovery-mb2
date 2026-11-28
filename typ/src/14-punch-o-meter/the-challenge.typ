@@ -42,9 +42,9 @@ Here's what the punch-o-meter must do:
 
 Give it a try and let me know how hard you can punch `;-)`.
 
+#let ln_set_accel_scale = link("https://docs.rs/lsm303agr/1.1.0/lsm303agr/struct.Lsm303agr.html#method.set_accel_scale")[`set_accel_scale`]
 #quote(block: true)[
 *NOTE* There is an additional API that should be useful for this
-task that we haven't discussed yet: the
-#link("https://docs.rs/lsm303agr/1.1.0/lsm303agr/struct.Lsm303agr.html#method.set_accel_scale")[`set_accel_scale`]
+task that we haven't discussed yet: the #ln_set_accel_scale
 one which you need to measure high g values.
 ]

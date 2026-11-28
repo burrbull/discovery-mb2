@@ -64,15 +64,16 @@ doesn't seem to be working, you may just want to skip to the
 whatcha gonna do?
 ]
 
+#let ln_noaa = link("https://www.ngdc.noaa.gov/geomag/calculators/mobileDeclination.shtml")
+#let url_bgs = "http://www.geomag.bgs.ac.uk/data_service/models_compass/wmm_calc.html"
 The Earth's magnetic north is a fickle thing: it differs from true north
 in most places on Earth, sometimes substantially. It can point down into
 the ground quite a bit. It changes over time. Without allowing for all
 this, you won't get a very accurate compass even if your MB2
-magnetometer is perfect (it's not). This US NOAA calculator
-#link("https://www.ngdc.noaa.gov/geomag/calculators/mobileDeclination.shtml")
+magnetometer is perfect (it's not). This US NOAA calculator #ln_noaa
 can be visited on your mobile device to get a good estimate of true
 north as well as magnetic north; you can give this UK BGS
-#link("http://www.geomag.bgs.ac.uk/data_service/models_compass/wmm_calc.html")[calculator]
+#link(url_bgs)[calculator]
 your latitude, longitude and altitude to get both declination and
 inclination. At my location the "declination" (difference between true
 and magnetic north) is about 15°; the "inclination" is an astonishing

@@ -131,9 +131,9 @@ systems that interact with peripherals while maintaining a high degree
 of responsiveness (e.g.~interrupt handling, cooperative multitasking,
 event queues, etc.). We'll explore some of these in later chapters.
 
+#let url_concurrency = "https://docs.rust-embedded.org/book/concurrency/index.html"
 There is a good introduction to concurrency in an embedded context
-#link("https://docs.rust-embedded.org/book/concurrency/index.html")[here]
-that you might read through before proceeding.
+#link(url_concurrency)[here] that you might read through before proceeding.
 
 For now, let's take a deeper look into what's happening when we call
 `button_a.is_low()` or `display_pins.row1.set_high()`.

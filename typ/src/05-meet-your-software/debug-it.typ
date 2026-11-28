@@ -40,10 +40,11 @@ a different command to launch it. Check out
 it was.
 ]
 
+#let url_new_workspace = "https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html#creating-a-workspace"
 The `../../..` in this command is needed, since each example project is
 in a "workspace" that contains the entire book. Workspaces have a single
-shared `target` directory. Check out
-#link("https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html#creating-a-workspace")[Workspaces chapter in Rust Book]
+shared `target` directory.
+Check out #link(url_new_workspace)[Workspaces chapter in Rust Book]
 for more.
 
 #quote(block: true)[
@@ -69,13 +70,13 @@ Remote debugging using :1337
 over time. Line numbers and other source details may thus be different
 from what is shown here and below.
 
+#let url_issue3438 = "https://github.com/probe-rs/probe-rs/issues/3438"
+#let url_issue27 = "https://github.com/rust-embedded/discovery-mb2/issues/27"
 If the program fails to halt after starting, and you end up somewhere
 deeper in the program like the following, then try running
 `monitor reset halt` to reset. This is due to
-#link("https://github.com/probe-rs/probe-rs/issues/3438")[a bug] in
-`probe-rs`, see
-#link("https://github.com/rust-embedded/discovery-mb2/issues/27")[issue \#27]
-for more details.
+#link(url_issue3438)[a bug] in `probe-rs`,
+see #link(url_issue27)[issue \#27] for more details.
 
 ```shell
 (gdb) target remote :1337
@@ -317,9 +318,10 @@ Ending remote debugging.
 [Inferior 1 (Remote target) detached]
 ```
 
+#let ln_dashboard = link("https://github.com/cyrus-and/gdb-dashboard#gdb-dashboard")[gdb-dashboard]
 #quote(block: true)[
 *NOTE* If the default GDB CLI is not to your liking check out
-#link("https://github.com/cyrus-and/gdb-dashboard#gdb-dashboard")[gdb-dashboard].
+#ln_dashboard.
 It uses Python to turn the default GDB CLI into a dashboard that shows
 registers, the source view, the assembly view and other things.
 ]

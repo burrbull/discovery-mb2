@@ -110,6 +110,7 @@ We should start by answering some basic questions you might have.
 
   Or why should I prefer C over Rust?
 
+  #let url_rtos = "https://github.com/rust-embedded/awesome-embedded-rust#real-time-operating-system-rtos"
   The C ecosystem is more mature. Off-the-shelf solutions for several
   problems already exist. If you need to control a time sensitive
   process, you can grab one of the existing commercial Real Time
@@ -117,5 +118,4 @@ We should start by answering some basic questions you might have.
   no commercial, production-grade RTOSes in Rust (as of this writing) so
   you would have to either create one yourself or try one of the ones
   that are in development. You can find a list of those in the
-  #link("https://github.com/rust-embedded/awesome-embedded-rust#real-time-operating-system-rtos")[Awesome Embedded Rust]
-  repository.
+  #link(url_rtos)[Awesome Embedded Rust] repository.

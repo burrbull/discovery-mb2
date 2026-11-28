@@ -32,7 +32,7 @@ This particular register controls General Purpose Input/Output (GPIO)
 _pins_ (GPIO _is_ a peripheral) and can be used to
 _drive_ each of those pins _low_ or _high_.
 
-\(On the nRF52833 there are more than 32 GPIOs, yet the CPU is 32-bit.
+(On the nRF52833 there are more than 32 GPIOs, yet the CPU is 32-bit.
 Thus, the GPIO pins are organized in two groups "P0" and "P1", with a
 set of registers for reading, writing and configuring each group. The
 address above is the address of the output register for the P0 pins.)

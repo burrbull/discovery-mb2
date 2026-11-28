@@ -4,15 +4,17 @@
 
 = Licenses
 
+#let ln_cc_by = link("LICENSE-CC-BY")
 The documentation is licensed under
-- Creative Commons Attribution 4.0 License (#link("LICENSE-CC-BY") or
+- Creative Commons Attribution 4.0 License (#ln_cc_by or
   https:/\/creativecommons.org/licenses/by/4.0/legalcode)
 
+#let ln_apache = link("LICENSE-APACHE")
+#let ln_mit = link("LICENSE-MIT")
 And the source code is licensed under either of
-- Apache License, Version 2.0 (#link("LICENSE-APACHE") or
+- Apache License, Version 2.0 (#ln_apache or
   http:/\/www.apache.org/licenses/LICENSE-2.0)
-- MIT License (#link("LICENSE-MIT") or
-  https:/\/opensource.org/licenses/MIT)
+- MIT License (#ln_mit or https:/\/opensource.org/licenses/MIT)
 
 at your option.
 

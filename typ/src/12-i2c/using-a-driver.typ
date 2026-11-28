@@ -4,6 +4,7 @@
   offset: whole
 )
 
+#let ln_lsm303 = link("https://crates.io/crates/lsm303agr")[`lsm303agr`]
 As we already discussed in chapter 5 `embedded-hal` provides
 abstractions which can be used to write platform independent code that
 can interact with hardware. In fact all the methods we have used to
@@ -17,7 +18,7 @@ platform embedded Rust supports (and new ones that might eventually pop
 up). To avoid this a driver can be written that consumes generic types
 that implement `embedded-hal` traits in order to provide a platform
 agnostic version of a driver. Luckily for us this has already been done
-in the #link("https://crates.io/crates/lsm303agr")[`lsm303agr`] crate.
+in the #ln_lsm303 crate.
 Hence reading the actual accelerometer and magnetometer values will now
 be basically a plug and play experience (plus reading a bit of
 documentation). In fact the `crates.io` page already provides us with
@@ -26,9 +27,9 @@ a Raspberry Pi. We'll just have to adapt it to our chip:
 
 Take a look at the linked page for the Raspberry Pi Linux sample code.
 
+#let ln_hal_i2c = link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/blocking/i2c/index.html")[`embedded_hal::blocking::i2c`]
 Because we already know how to create an instance of an object that
-implements the
-#link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/blocking/i2c/index.html")[`embedded_hal::blocking::i2c`]
+implements the #ln_hal_i2c
 traits from the #link(<i2c-read-a-single-register>)[previous page],
 adapting the sample code is straightforward (`examples/show-accel.rs`):
 

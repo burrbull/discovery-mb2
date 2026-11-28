@@ -18,15 +18,17 @@ which assumes an underlying OS; the program will instead use the `core`
 crate, a subset of `std` that can run on bare metal systems (that is,
 systems without OS abstractions like files and sockets).
 
+#let ln_rt = link("https://crates.io/crates/cortex-m-rt")[`cortex-m-rt`]
 The `no_main` attribute says that this program won't use the standard
 `main` interface, which is tailored for command line applications that
-receive arguments. Instead of the standard `main` we'll use the `entry`
-attribute from the
-#link("https://crates.io/crates/cortex-m-rt")[`cortex-m-rt`] crate to
-define a custom entry point. In this program we have named the entry
-point `main`, but any other name could have been used. The entry point
-function must have signature `fn() -> !`\; this type indicates that the
-function can't return. This means that the program never terminates by
+receive arguments.
+Instead of the standard `main` we'll use the `entry` attribute from
+the #ln_rt crate to define a custom entry point.
+In this program we have named the entry
+point `main`, but any other name could have been used.
+The entry point function must have signature `fn() -> !`;
+this type indicates that the function can't return.
+This means that the program never terminates by
 returning from `main`: if the compiler detects that this would be
 possible it will refuse to compile your program.
 

@@ -21,10 +21,11 @@ peripherals _inside_ the microcontroller. The difference is that
 their registers are not mapped into the microcontrollers' memory.
 Instead, their registers have to be accessed via the I2C bus.
 
+#let url_lsm303 = "https://www.st.com/resource/en/datasheet/lsm303agr.pdf"
 The main source of information about the LSM303AGR is its
-#link("https://www.st.com/resource/en/datasheet/lsm303agr.pdf")[Data Sheet].
-Read through it to see how one can read the sensors' registers. That
-part is in:
+#link(url_lsm303)[Data Sheet].
+Read through it to see how one can read the sensors' registers.
+That part is in:
 
 #quote(block: true)[
 Section 6.1.1 I2C Operation - Page 38 - LSM303AGR Data Sheet

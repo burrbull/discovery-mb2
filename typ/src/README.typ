@@ -2,9 +2,9 @@
 
 #h1([`micro::bit v2 Embedded Discovery Book`])
 
+#let ln_rust = link("https://www.rust-lang.org/")[Rust]
 #quote(block: true)[
-Discover the world of microcontrollers through
-#link("https://www.rust-lang.org/")[Rust]!
+Discover the world of microcontrollers through #ln_rust!
 ]
 
 This book is an introductory course on microcontroller-based embedded
@@ -51,17 +51,22 @@ this book will make exclusive use of the micro:bit development board.
 
 = Reporting problems
 
+#let url_repository = "https://github.com/rust-embedded/discovery-mb2"
+#let url_issues = "https://github.com/rust-embedded/discovery-mb2/issues"
 The source of this book is in
-#link("https://github.com/rust-embedded/discovery-mb2")[this repository].
+#link(url_repository)[this repository].
 If you encounter any typo or problem with the code report it on the
-#link("https://github.com/rust-embedded/discovery-mb2/issues")[issue tracker].
+#link(url_issues)[issue tracker].
 
 = Other embedded Rust resources
 
+#let url_wg = "https://github.com/rust-embedded/wg"
+#let url_books = "https://docs.rust-embedded.org"
+#let url_faq = "https://docs.rust-embedded.org/faq.html"
 This Discovery book is just one of several embedded Rust resources
 provided by the
-#link("https://github.com/rust-embedded/wg")[Embedded Working Group].
+#link(url_wg)[Embedded Working Group].
 The full selection can be found at
-#link("https://docs.rust-embedded.org")[The Embedded Rust Bookshelf].
+#link(url_books)[The Embedded Rust Bookshelf].
 This includes the list of
-#link("https://docs.rust-embedded.org/faq.html")[Frequently Asked Questions].
+#link(url_faq)[Frequently Asked Questions].

@@ -5,11 +5,13 @@
 This is for sure an optional section, but you might find it useful to
 know this stuff when talking with folks about serial in the future.
 
+#let url_rs232 = "https://en.wikipedia.org/wiki/RS-232"
+#let url_rs232_spec = "https://store.accuristech.com/standards/tia-rs-232?product_id=2591953"
 The earliest standard serial ports I am aware of were around 1960, when
-a standard called #link("https://en.wikipedia.org/wiki/RS-232")[RS-232]
+a standard called #link(url_rs232)[RS-232]
 (Revised Standard 232; there does not appear to be an "unrevised"
 version of this standard). It would be interesting to look at the
-#link("https://store.accuristech.com/standards/tia-rs-232?product_id=2591953")[RS-232 Standard]:
+#link(url_rs232_spec)[RS-232 Standard]:
 if you have US\$65 lying around you are itching to give to the
 Telecommunications Industry Association, by all means go for it.
 (Industry associations tend to completely miss the concept of "shame".

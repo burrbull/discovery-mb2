@@ -4,9 +4,9 @@
   offset: whole
 )
 
+#let wiki_snake_game = "https://en.wikipedia.org/wiki/Snake_%28video_game_genre%29"
 The first module we will build is the game logic. You are probably
-familiar with
-#link("https://en.wikipedia.org/wiki/Snake_%28video_game_genre%29")[snake]
+familiar with #link(wiki_snake_game)[snake]
 games, but if not, the basic idea is that the player guides a snake
 around a 2D grid. At any given time, there is some "food" at a random
 location on the grid and the goal of the game is to get the snake to
@@ -40,18 +40,19 @@ We define an associated function, `Coords::random`, which will give us a
 random position on the grid. We will use this later to determine where
 to place the snake's food.
 
+#let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
+#let url_pseudo_random = "https://en.wikipedia.org/wiki/Pseudorandom_number_generator"
+#let url_xorshift = "https://en.wikipedia.org/wiki/Xorshift"
 To generate random coordinates, we need a source of random numbers. The
 nRF52833 has a hardware random number generator (HWRNG) peripheral,
-documented at section 6.19 of the
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[nRF52833 spec].
+documented at section 6.19 of the #link(url_nrf52_ps)[nRF52833 spec].
 The HAL gives us a simple interface to the HWRNG via the
 `microbit::hal::rng::Rng` struct. The HWRNG may not be fast enough for a
 game; it is also convenient for testing to be able to replicate the
 sequence of random numbers produced by the generator between runs, which
 is impossible for the HWRNG by design. We thus also define a
-#link("https://en.wikipedia.org/wiki/Pseudorandom_number_generator")[pseudo-random]
-number generator (PRNG). The PRNG uses an
-#link("https://en.wikipedia.org/wiki/Xorshift")[xorshift] algorithm to
+#link(url_pseudo_random)[pseudo-random] number generator (PRNG).
+The PRNG uses an #link(url_xorshift)[xorshift] algorithm to
 generate pseudo-random `u32` values. The algorithm is basic and not
 cryptographically secure, but it is efficient, easy to implement and
 good enough for our humble snake game. Our `Prng` struct requires an

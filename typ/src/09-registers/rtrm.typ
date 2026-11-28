@@ -11,10 +11,11 @@ The pins within each port are named with numbers starting from 0. Port 0
 has 32 pins, named `P0.00` to `P0.31`, and Port 1 has 10 pins, named
 `P1.00` to `P1.09`.
 
+#let url_pinmap = "https://tech.microbit.org/hardware/schematic/#v2-pinmap"
 The first thing we have to remember out is which pin is connected to
 which LED. We previously did this by tracing the schematic. That turns
 out to be hard mode: the required information is in the MB2
-#link("https://tech.microbit.org/hardware/schematic/#v2-pinmap")[pinmap table].
+#link(url_pinmap)[pinmap table].
 
 The table says:
 - `ROW1`, the top LED row, is connected to the pin `P0.21`. `P0.21` is
@@ -25,13 +26,13 @@ Up to this point, we know that we want to change the state of the pins
 `P0.21` and `P0.19` to turn the top and bottom rows on and off. These
 pins are part of Port 0 so we'll use the `P0` peripheral to set them up.
 
+#let url_nrf52_ps = "https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf"
 Each peripheral has a register _block_ associated with it. A
 register block is a collection of registers allocated in contiguous
 memory. The address at which the register block starts is known as its
 base address. We need to figure out what's the base address of the `P0`
 peripheral. That information is in the following section of the
-microcontroller
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[Product Specification]:
+microcontroller #link(url_nrf52_ps)[Product Specification]:
 
 #quote(block: true)[
 Section 4.2.4 Instantiation - Page 22
@@ -52,7 +53,7 @@ Section 6.8.2 Registers - Page 144
 `OUT` is the register which we will be using to set/reset. Its offset
 value is `0x504` from the base address of the `P0`. We can look up `OUT`
 in the
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[Product Specification].
+#link(url_nrf52_ps)[Product Specification].
 
 That register is specified right under the `GPIO` registers table:
 
@@ -114,7 +115,7 @@ Breakpoint 1, registers::__cortex_m_rt_main () at src/07-registers/src/main.rs:1
 
 Ok, we see that the register's value is `0x00000000` or `0` at this
 point. This corresponds with the data in the
-#link("https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf")[Product Specification],
+#link(url_nrf52_ps)[Product Specification],
 which says that `0` is the 'reset value' of this register. That means
 that once the MCU resets, the register will have `0` as its value.
 

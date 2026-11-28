@@ -16,16 +16,16 @@ appears to be broken; the manufacturer has some extra hardware and a
 process to help detect this, but we won't deal with that complexity
 here.)
 
+#let url_2d_calibration = "https://www.st.com/resource/en/design_tip/dt0103-compensating-for-magnetometer-installation-error-and-hardiron-effects-using-accelerometerassisted-2d-calibration-stmicroelectronics.pdf"
 There is a manufacturer-specified procedure for calibrating the
 magnetometer. The calibration involves quite a bit of math (matrices) so
-we won't cover it in detail here: this
-#link("https://www.st.com/resource/en/design_tip/dt0103-compensating-for-magnetometer-installation-error-and-hardiron-effects-using-accelerometerassisted-2d-calibration-stmicroelectronics.pdf")[Design Note]
+we won't cover it in detail here: this #link(url_2d_calibration)[Design Note]
 describes the procedure if you are interested in the details.
 
+#let url_compass_calibrator = "https://github.com/lancaster-university/codal-microbit-v2/blob/006abf5566774fbcf674c0c7df27e8a9d20013de/source/MicroBitCompassCalibrator.cpp"
 Luckily for us, the CODAL group that built the original C++ software for
 the micro:bit already implemented the manufacturer calibration mechanism
-(or something similar) in C++ over
-#link("https://github.com/lancaster-university/codal-microbit-v2/blob/006abf5566774fbcf674c0c7df27e8a9d20013de/source/MicroBitCompassCalibrator.cpp")[here].
+(or something similar) in C++ over #link(url_compass_calibrator)[here].
 
 You can find a translation of this C++ calibration to Rust in
 `src/lib.rs`. Note that this is a translation from Matlab to C++ to

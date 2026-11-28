@@ -19,10 +19,11 @@ In previous chapters, you found out several ways to load a program onto
 your MB2. Now it's just a question of which pin you turn on and off, and
 how you delay between these actions.
 
-Let's start by finding out how to work with the needed pins. There's a
-path you can follow for this if you know how to read electronic circuit
-"schematic" diagrams. You can find the
-#link("https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF")[MB2 schematic],
+#let url_schematic = "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/MicroBit_V2.2.1_nRF52820%20schematic.PDF"
+Let's start by finding out how to work with the needed pins.
+There's a path you can follow for this if you know how to read electronic
+circuit "schematic" diagrams.
+You can find the #link(url_schematic)[MB2 schematic],
 find an LED on that schematic that you want to turn on and off, and find
 what GPIO pins on the nRF52833 are attached to that LED. (The MB2 is a
 bit unusual in this regard: usually an LED is attached to just one pin

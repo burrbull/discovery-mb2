@@ -8,12 +8,13 @@
 Most `cargo-embed` problems are related to not having installed the
 `udev` rules properly on Linux, so make sure you got that right.
 
+#let url_issues = "https://github.com/rust-embedded/discovery-mb2/issues"
+#let url_matrix = "https://matrix.to/#/#rust-embedded:matrix.org"
+#let url_matrix_probe_rs = "https://matrix.to/#/#probe-rs:matrix.org"
 If you are stuck, you can open an issue in the
-#link("https://github.com/rust-embedded/discovery-mb2/issues")[`discovery` issue tracker]
-or visit the
-#link("https://matrix.to/#/#rust-embedded:matrix.org")[Rust Embedded matrix channel]
-or the
-#link("https://matrix.to/#/#probe-rs:matrix.org")[probe-rs matrix channel]
+#link(url_issues)[`discovery` issue tracker] or visit the
+#link(url_matrix)[Rust Embedded matrix channel] or the
+#link(url_matrix_probe_rs)[probe-rs matrix channel]
 and ask for help there.
 
 = Cargo problems

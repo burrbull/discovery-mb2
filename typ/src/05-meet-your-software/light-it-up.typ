@@ -4,11 +4,11 @@
   offset: whole
 )
 
+#let ln_outputpin = link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/digital/v2/trait.OutputPin.html")[`OutputPin`]
 We will finish this chapter by making one of the many LEDs on the MB2
 light up. In order to get this task done we will use one of the traits
 provided by `embedded-hal`, specifically the
-#link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/digital/v2/trait.OutputPin.html")[`OutputPin`]
-trait which allows us to turn a pin on or off.
+#ln_outputpin trait which allows us to turn a pin on or off.
 
 = The micro:bit LEDs
 
