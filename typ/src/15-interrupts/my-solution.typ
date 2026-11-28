@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= My Solution
+#h1([My Solution],
+  offset: whole
+)
 
 I found it a bit tricky to figure out how the interrupt handler should
 calculate the next interrupt time to keep the siren going. I ended up

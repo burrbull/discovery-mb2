@@ -1,12 +1,14 @@
 #import "../../config.typ": *
 
-= Debug it
+#h1([Debug it],
+  offset: whole
+)
 
 Let's figure out how to debug our little program. It doesn't really have
 any interesting bugs yet, but that's the best kind of program to learn
 debugging on.
 
-== How does this even work?
+= How does this even work?
 
 Before we debug our program let's take a moment to quickly understand
 what is actually happening here. In the previous chapter we already
@@ -21,7 +23,7 @@ handle this command. In the case of the `cargo embed` GDB stub it will
 forward the command via USB to the "debugging probe" on the second chip.
 This chip does the job of talking to the MCU for us.
 
-== Let's debug!
+= Let's debug!
 
 `cargo-embed` is running in our current shell. We can open a new shell
 and go back into our project directory. Once we are there we first have

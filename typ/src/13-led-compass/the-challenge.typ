@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= The Challenge
+#h1([The Challenge],
+  offset: whole
+)
 
 We'll use some fancy math to get the precise angle that the magnetic
 field forms with the X and Y axes of the magnetometer. This will allow

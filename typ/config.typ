@@ -85,7 +85,6 @@
   src,
   ..params,
 ) = {
-  import html
   html.elem(
     "p",
     attrs: (align: "center"),
@@ -100,7 +99,6 @@
   src,
   ..params,
 ) = {
-  import html
   html.elem(
     "p",
     attrs: (align: "center"),

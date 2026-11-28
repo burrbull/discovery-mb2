@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Getting the most out of your IDE
+#h1([Getting the most out of your IDE],
+  offset: whole
+)
 
 All code in this book assumes that you use a simple terminal to build
 your code, run it, and interact with it. It also makes no assumption
@@ -11,14 +13,16 @@ type annotation, your preferred shortcuts and much more. This section
 explains how to get the most out of your IDE using the code obtained
 from this book's repo.
 
-= IDE configuration
+#h1([IDE configuration],
+  offset: whole
+)
 
 Below, we explain how to configure your IDE to get the most out of this
 book. If your IDE is not listed below, please improve this book by
 adding a section, so that the next reader can get the best experience
 out of it.
 
-== How to build with IntelliJ
+= How to build with IntelliJ
 
 When editing the IntelliJ build configuration, here are a few
 non-default values: \* You should edit the command. When this book tells

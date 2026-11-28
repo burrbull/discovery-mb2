@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Background
+#h1([Background])
 
 You are about to write "bare-metal" Rust for a microcontroller. Maybe
 you have never done anything like this before. That's _fantastic_

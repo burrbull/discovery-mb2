@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Polling
+#h1([Polling],
+  offset: whole
+)
 
 Now that we've learned how to read GPIO inputs, let's consider how we
 might use these reads practically. Suppose we want our program to turn

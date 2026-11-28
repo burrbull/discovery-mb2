@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= macOS
+#h1([macOS],
+  offset: whole
+)
 <install-macos>
 
 All the tools can be installed using #link("http://brew.sh/")[Homebrew]:

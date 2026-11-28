@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= My Solution
+#h1([My Solution],
+  offset: whole
+)
 
 Here's my solution (in `src/main.rs`):
 

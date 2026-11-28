@@ -1,8 +1,8 @@
 #import "../../../config.typ": *
 
-= Licenses and Attribution
+#h1([Licenses and Attribution])
 
-== Licenses
+= Licenses
 
 The documentation is licensed under
 - Creative Commons Attribution 4.0 License (#link("LICENSE-CC-BY") or
@@ -16,7 +16,7 @@ And the source code is licensed under either of
 
 at your option.
 
-== Wikimedia Commons Images
+= Wikimedia Commons Images
 
 The following images from Wikimedia Commons are included in this book:
 

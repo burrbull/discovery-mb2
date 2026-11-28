@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= LED compass
+#h1([LED compass])
 
 In this section, we'll implement a compass using the LEDs on the MB2.
 Like proper compasses, our LED compass must point north somehow. It will

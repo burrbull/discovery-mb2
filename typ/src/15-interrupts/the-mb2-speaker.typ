@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= The MB2 Speaker
+#h1([The MB2 Speaker],
+  offset: whole
+)
 
 Your MB2 has a built-in speaker --- the large black square device
 labeled "SPEAKER" in the middle of the back of the board.

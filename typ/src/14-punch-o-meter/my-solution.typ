@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= My solution
+#h1([My solution],
+  offset: whole
+)
 
 Here's my solution (`src/main.rs`). Note that you can get quite high G
 values by rapping the edge of your MB2 on a table. Note also that this

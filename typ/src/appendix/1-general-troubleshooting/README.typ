@@ -1,9 +1,9 @@
 #import "../../../config.typ": *
 
-= General troubleshooting
+#h1([General troubleshooting])
 <general-troubleshooting>
 
-== `cargo-embed` problems
+= `cargo-embed` problems
 
 Most `cargo-embed` problems are related to not having installed the
 `udev` rules properly on Linux, so make sure you got that right.
@@ -16,9 +16,9 @@ or the
 #link("https://matrix.to/#/#probe-rs:matrix.org")[probe-rs matrix channel]
 and ask for help there.
 
-== Cargo problems
+= Cargo problems
 
-=== "can't find crate for `core`"
+== "can't find crate for `core`"
 
 _Symptoms_:
 
@@ -58,7 +58,7 @@ Install the proper target.
 $ rustup target add thumbv7em-none-eabihf
 ```
 
-=== Unable to flash the device: `No loadable segments were found in the ELF file`
+== Unable to flash the device: `No loadable segments were found in the ELF file`
 
 _Symptoms_:
 

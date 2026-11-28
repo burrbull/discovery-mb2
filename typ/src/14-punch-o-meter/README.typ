@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-= Punch-o-meter
+#h1([Punch-o-meter])
 <punch-o-meter>
 
 In this section we'll be playing with the accelerometer that's in the

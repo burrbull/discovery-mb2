@@ -1,6 +1,8 @@
 #import "../../config.typ": *
 
-= Spooky action at a distance
+#h1([Spooky action at a distance],
+  offset: whole
+)
 
 `OUT` is not the only register that can control the pins of port `P0`.
 The `OUTSET` register also lets you change the value of the pins, as can
