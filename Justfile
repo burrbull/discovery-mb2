@@ -5,7 +5,11 @@ build-en:
     typst compile typ/book.typ --input lang=en --input target=html book --features bundle,html -f bundle
     typst compile typ/book.typ --input lang=en --input target=pdf book/book_en.pdf
 
-build: build-en
+build-ru:
+    typst compile typ/book.typ --input lang=ru --input target=html book --features bundle,html -f bundle
+    typst compile typ/book.typ --input lang=ru --input target=pdf book/book_ru.pdf
+
+build: build-en build-ru
 
 check-links:
     linkchecker book

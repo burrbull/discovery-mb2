@@ -1,11 +1,11 @@
 #import "../config.typ": *
 
-#h1((en: [📥 download ePUB version of the book]),
+#h1((en: [📥 download PDF version of the book]),
   offset: whole
 )
 
-#let url_epub = "/discovery-mb2/Rust%20Embedded%20MB2%20Discovery%20Book.epub"
+#let url_pdf = (if lang == "en" { "" } else { "../" }) + "book_"+lang+".pdf"
 #tr(
 en: [
-  You can download the EPUB version of this book here: #link(url_epub)[Download]
+  You can download the PDF version of this book here: #link(url_pdf)[Download]
 ])
