@@ -43,7 +43,7 @@ en: [
 #let (src, alt) = ("../assets/putty-settings.png", "PuTTY settings")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     width: 500,
   )
@@ -84,7 +84,7 @@ en: [
 #let (src, alt) = ("../assets/putty-console.png", "PuTTY console")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     width: 500,
   )

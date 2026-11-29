@@ -90,7 +90,7 @@ en: [
 #let (src, alt) = ("../assets/minicom.png", "minicom")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
   )
 } else {

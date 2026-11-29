@@ -14,7 +14,7 @@ en: [
 #let (src, alt) = ("../assets/microbit-v2.jpg", "micro:bit")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
   )
 } else {

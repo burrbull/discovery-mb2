@@ -49,7 +49,7 @@ en: [
 #let (src, alt) = ("../assets/DB-25_male.jpg", "Standard serial port connector DB-25")
 #link("https://commons.wikimedia.org/wiki/File:DB-25_male.jpg", if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 240,
   )
@@ -79,7 +79,7 @@ en: [
 #let (src, alt) = ("../assets/Serial_port.jpg", "Standard serial port connector DE-9")
 #link("https://commons.wikimedia.org/wiki/File:Serial_port.jpg", if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 240,
   )

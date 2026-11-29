@@ -33,7 +33,7 @@ en: [
 #let (src, alt) = ("../assets/mb2-axes.svg", "MB2 Axes")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     width: 500,
   )

@@ -11,7 +11,7 @@ en: [
 
 #if tgt == "html" {
   video(
-    "../assets/roulette_fast.mp4",
+    root_prefix + "../assets/roulette_fast.mp4",
     width: 500,
     loop: true,
     autoplay: true,

@@ -56,7 +56,7 @@ en: [
 #let (src, alt) = ("../assets/serial-proto.svg", "Serial Protocol")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 100,
     class: "white_bg",
@@ -118,7 +118,7 @@ en: [
 #let (src, alt) = ("../assets/serial.svg", "Serial")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 500,
     class: "white_bg",
@@ -145,7 +145,7 @@ en: [
 #let (src, alt) = ("../assets/UART_to_USB_adapter.jpg", "UART To USB Adapter")
 #link("https://en.wikipedia.org/wiki/File:UART_to_USB_adapter.jpg", if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 240,
   )

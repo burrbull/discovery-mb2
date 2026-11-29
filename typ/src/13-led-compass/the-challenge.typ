@@ -14,7 +14,7 @@ en: [
 #let (src, alt) = ("../assets/Atan2_60.svg", "atan2")
 #link("https://commons.wikimedia.org/wiki/File:Atan2_60.svg", if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 360,
     class: "white_bg",

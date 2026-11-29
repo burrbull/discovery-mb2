@@ -179,7 +179,7 @@ en: [
 #let (src, alt) = ("../assets/gdb-layout-src.png", "GDB session")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
   )
 } else {
@@ -296,7 +296,7 @@ en: [
 #let (src, alt) = ("../assets/gdb-layout-asm.png", "GDB session")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
   )
 } else {

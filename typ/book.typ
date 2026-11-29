@@ -688,9 +688,9 @@
   asset("assets/speaker.svg", read("src/assets/speaker.svg"))
   asset("assets/UART_to_USB_adapter.jpg", read("src/assets/UART_to_USB_adapter.jpg"))
   asset("assets/usb-cable.jpg", read("src/assets/usb-cable.jpg"))
-  asset("appendix/4-licenses-and-attribution/LICENSE-APACHE", read("src/appendix/4-licenses-and-attribution/LICENSE-APACHE"))
-  asset("appendix/4-licenses-and-attribution/LICENSE-CC-BY", read("src/appendix/4-licenses-and-attribution/LICENSE-CC-BY"))
-  asset("appendix/4-licenses-and-attribution/LICENSE-MIT", read("src/appendix/4-licenses-and-attribution/LICENSE-MIT"))
+  asset("assets/LICENSE-APACHE", read("src/appendix/4-licenses-and-attribution/LICENSE-APACHE"))
+  asset("assets/LICENSE-CC-BY", read("src/appendix/4-licenses-and-attribution/LICENSE-CC-BY"))
+  asset("assets/LICENSE-MIT", read("src/appendix/4-licenses-and-attribution/LICENSE-MIT"))
 
 }
 

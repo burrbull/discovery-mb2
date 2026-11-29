@@ -4,7 +4,7 @@
   offset: whole
 )
 
-#let url_pdf = (if lang == "en" { "" } else { "../" }) + "book_"+lang+".pdf"
+#let url_pdf = root_prefix + "book_"+lang+".pdf"
 #tr(
 en: [
   You can download the PDF version of this book here: #link(url_pdf)[Download]

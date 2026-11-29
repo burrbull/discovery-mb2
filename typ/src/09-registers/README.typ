@@ -79,7 +79,7 @@ en: [
 #let (src, alt) = ("../assets/LED_circuit.svg", "LED circuit")
 #link("https://commons.wikimedia.org/wiki/File:LED_circuit.svg", if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 180,
     class: "white_bg",

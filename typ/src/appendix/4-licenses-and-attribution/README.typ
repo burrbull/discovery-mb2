@@ -6,22 +6,23 @@
   en: [Licenses],
 )
 
-#let ln_cc_by = link("LICENSE-CC-BY")
+#let ln_cc_by = link(root_prefix + "../../assets/LICENSE-CC-BY")[LICENSE-CC-BY]
+#let ln_cc_by2 = link("https://creativecommons.org/licenses/by/4.0/legalcode")
 #tr(
 en: [
   The documentation is licensed under
-  - Creative Commons Attribution 4.0 License (#ln_cc_by or
-    https:/\/creativecommons.org/licenses/by/4.0/legalcode)
+  - Creative Commons Attribution 4.0 License (#ln_cc_by or #ln_cc_by2)
 ])
 
-#let ln_apache = link("LICENSE-APACHE")
-#let ln_mit = link("LICENSE-MIT")
+#let ln_apache = link(root_prefix + "../../assets/LICENSE-APACHE")[LICENSE-APACHE]
+#let ln_apache2 = link("http://www.apache.org/licenses/LICENSE-2.0")
+#let ln_mit = link(root_prefix + "../../assets/LICENSE-MIT")[LICENSE-MIT]
+#let ln_mit2 = link("https://opensource.org/licenses/MIT")
 #tr(
 en: [
   And the source code is licensed under either of
-  - Apache License, Version 2.0 (#ln_apache or
-    http:/\/www.apache.org/licenses/LICENSE-2.0)
-  - MIT License (#ln_mit or https:/\/opensource.org/licenses/MIT)
+  - Apache License, Version 2.0 (#ln_apache or #ln_apache2)
+  - MIT License (#ln_mit or #ln_mit2)
   at your option.
 ])
 

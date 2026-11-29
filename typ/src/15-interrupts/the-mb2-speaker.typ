@@ -24,7 +24,7 @@ en: [
 #let (src, alt) = ("../assets/speaker.svg", "Speaker")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     height: 350,
     class: "white_bg",

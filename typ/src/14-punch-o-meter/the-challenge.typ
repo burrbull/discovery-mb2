@@ -18,7 +18,7 @@ en: [
 #let (src, alt) = ("../assets/mb2-punch-axis.svg", "Punch Direction")
 #if tgt == "html" {
   img(
-    src,
+    root_prefix + src,
     alt: alt,
     width: 500,
     class: "white_bg",

@@ -82,6 +82,13 @@
 
 #let insert-code = insert-code.with(tgt: tgt)
 
+#let is_root = lang == default_lang
+#let root_prefix = if is_root {
+  ""
+} else {
+  "../"
+}
+
 #let img(
   src,
   ..params,
