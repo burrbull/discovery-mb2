@@ -95,7 +95,13 @@ ru: [
   игнорируют такой обмен.
 ])
 
-#let (src, alt) = ("../assets/I2C_controller-target.svg", "I2C Controller and Targets")
+#let (src, alt) = (
+  "../assets/I2C_controller-target.svg",
+  ts(
+    en: "I2C Controller and Targets",
+    ru: "Контроллер и target-устройства I2C",
+  )
+)
 #link("https://commons.wikimedia.org/wiki/File:I2C_controller-target.svg", if tgt == "html" {
   img(
     root_prefix + src,

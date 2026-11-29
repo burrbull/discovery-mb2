@@ -96,7 +96,13 @@ ru: [
   скоростью на выходной провод и отслеживает начало битов на входном.
 ])
 
-#let (src, alt) = ("../assets/serial-proto.svg", "Serial Protocol")
+#let (src, alt) = (
+  "../assets/serial-proto.svg",
+  ts(
+    en: "Serial Protocol",
+    ru: "Последовательный протокол",
+  )
+)
 #if tgt == "html" {
   img(
     root_prefix + src,
@@ -196,7 +202,13 @@ ru: [
   последовательной передачи.
 ])
 
-#let (src, alt) = ("../assets/serial.svg", "Serial")
+#let (src, alt) = (
+  "../assets/serial.svg",
+  ts(
+    en: "Serial",
+    ru: "Последовательный порт",
+  )
+)
 #if tgt == "html" {
   img(
     root_prefix + src,
@@ -230,7 +242,13 @@ ru: [
   _Напрямую подключить компьютер к микроконтроллеру нельзя_.
 ])
 
-#let (src, alt) = ("../assets/UART_to_USB_adapter.jpg", "UART To USB Adapter")
+#let (src, alt) = (
+  "../assets/UART_to_USB_adapter.jpg",
+  ts(
+    en: "UART To USB Adapter",
+    ru: "Адаптер UART–USB",
+  )
+)
 #link("https://en.wikipedia.org/wiki/File:UART_to_USB_adapter.jpg", if tgt == "html" {
   img(
     root_prefix + src,

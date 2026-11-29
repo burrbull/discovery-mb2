@@ -1,7 +1,9 @@
 #import "../../../config.typ": *
 
 #h1((
-  en: [How to use GDB]))
+  en: [How to use GDB],
+  ru: [Как пользоваться GDB],
+))
 <how-to-use-gdb>
 
 #tr(
@@ -10,10 +12,17 @@ en: [
   This assumes you have
   #link(<meet-software-flash>)[flashed a program] onto
   your microcontroller and attached GDB to a `cargo-embed` session.
+],
+ru: [
+  Ниже приведены некоторые полезные команды GDB, которые помогут
+  отлаживать программы. Предполагается, что вы
+  #link(<meet-software-flash>)[прошили программу] в
+  микроконтроллер и подключили GDB к сеансу `cargo-embed`.
 ])
 
 = #tr(
   en: [General Debugging],
+  ru: [Общая отладка],
 )
 
 #quote(block: true)[
@@ -24,11 +33,19 @@ en: [
   `break $location` can be used as `b $location`. Once you have experience
   with the commands below, try to see how short you can get the commands
   to go before GDB doesn't recognize them!
+],
+ru: [
+  *ПРИМЕЧАНИЕ*: Многие команды ниже можно записывать в сокращённом
+  виде. Например, `continue` можно записать как `c`, а `break $location`
+  --- как `b $location`. Когда освоитесь с командами ниже, попробуйте
+  выяснить, насколько их можно укоротить, прежде чем GDB перестанет их
+  распознавать!
 ])
 ]
 
 == #tr(
   en: [Dealing with Breakpoints],
+  ru: [Работа с точками останова],
 )
 
 #tr(
@@ -52,10 +69,32 @@ en: [
     - `enable $n`: Enable breakpoint `$n`
   - `disable`: Disable all set breakpoints
     - `disable $n`: Disable breakpoint `$n`
+],
+ru: [
+  - `break $location`: установить точку останова в месте вашего кода.
+    Значение `$location` может быть таким:
+    - `break *main` --- остановка по точному адресу функции `main`
+    - `break *0x080012f2` --- остановка по точному адресу памяти
+      `0x080012f2`
+    - `break 123` --- остановка на строке 123 текущего файла
+    - `break main.rs:123` --- остановка на строке 123 файла `main.rs`
+  - `info break`: показать текущие точки останова
+  - `delete`: удалить все точки останова
+    - `delete $n`: удалить точку останова `$n` (`n` --- число, например:
+      `delete $2`)
+  - `clear`: удалить точку останова на следующей инструкции
+    - `clear main.rs:$function`: удалить точку останова на входе в
+      `$function` в `main.rs`
+    - `clear main.rs:123`: удалить точку останова на строке 123 `main.rs`
+  - `enable`: включить все установленные точки останова
+    - `enable $n`: включить точку останова `$n`
+  - `disable`: отключить все установленные точки останова
+    - `disable $n`: отключить точку останова `$n`
 ])
 
 == #tr(
   en: [Controlling Execution],
+  ru: [Управление выполнением],
 )
 
 #tr(
@@ -71,10 +110,24 @@ en: [
   - `jump $location`: Resume execution at specified location:
     - `jump 123`: Resume execution at line 123
     - `jump 0x080012f2`: Resume execution at address 0x080012f2
+],
+ru: [
+  - `continue`: начать или продолжить выполнение программы
+  - `next`: выполнить следующую строку программы
+    - `next $n`: повторить `next` `$n` раз
+  - `nexti`: то же, что `next`, но для машинных инструкций
+  - `step`: выполнить следующую строку; если в ней есть вызов другой
+    функции, войти в её код
+    - `step $n`: повторить `step` `$n` раз
+  - `stepi`: то же, что `step`, но для машинных инструкций
+  - `jump $location`: продолжить выполнение с указанного места:
+    - `jump 123`: продолжить выполнение со строки 123
+    - `jump 0x080012f2`: продолжить выполнение с адреса 0x080012f2
 ])
 
 == #tr(
   en: [Printing Information],
+  ru: [Вывод информации],
 )
 
 #tr(
@@ -94,10 +147,29 @@ en: [
   - `disassemble $location`
     - `disassemble /r main`: Disassemble the function `main`, using `/r`
       to show the bytes that make up each instruction
+],
+ru: [
+  - `print /$f $data` --- вывести значение переменной `$data`. Вывод можно
+    форматировать с помощью `$f`, который может быть таким:
+    `txt   x: шестнадцатеричный   d: десятичный со знаком   u: десятичный без знака   o: восьмеричный   t: двоичный   a: адрес   c: символ   f: с плавающей точкой`
+    - `print /t 0xA`: выводит шестнадцатеричное значение `0xA` в двоичном
+      виде (0b1010)
+  - `x /$n$u$f $address`: посмотреть память по адресу `$address`.
+    Необязательно: `$n` --- количество единиц для вывода, `$u` --- размер
+    единицы (байты, полуслова, слова и т. д.), `$f` --- любой из форматов
+    `print`, описанных выше
+    - `x /5i 0x080012c4`: вывести 5 машинных инструкций, начиная с адреса
+      `0x080012c4`
+    - `x/4xb $pc`: вывести 4 байта памяти, начиная с адреса, на который
+      сейчас указывает `$pc`
+  - `disassemble $location`
+    - `disassemble /r main`: дизассемблировать функцию `main`; `/r`
+      показывает байты, из которых состоит каждая инструкция
 ])
 
 == #tr(
   en: [Looking at the Symbol Table],
+  ru: [Просмотр таблицы символов],
 )
 
 #tr(
@@ -113,10 +185,24 @@ en: [
     matched by `$regex`, omit `$regex` to print all global variables
   - `ptype $data`: Print more detailed information about `$data`
     - `ptype cp`: Print detailed type information about the variable `cp`
+],
+ru: [
+  - `info functions $regex`: вывести имена и типы данных функций,
+    подходящих под `$regex`; без `$regex` выводятся все функции
+    - `info functions main`: вывести имена и типы определённых функций, в
+      названии которых есть слово `main`
+  - `info address $symbol`: показать, где в памяти хранится `$symbol`
+    - `info address GPIOC`: показать адрес в памяти переменной `GPIOC`
+  - `info variables $regex`: вывести имена и типы глобальных переменных,
+    подходящих под `$regex`; без `$regex` выводятся все глобальные
+    переменные
+  - `ptype $data`: вывести более подробную информацию о `$data`
+    - `ptype cp`: вывести подробную информацию о типе переменной `cp`
 ])
 
 == #tr(
   en: [Poking around the Program Stack],
+  ru: [Изучение стека программы],
 )
 
 #tr(
@@ -135,13 +221,33 @@ en: [
     frame, omit `$r` for all registers
     - `info registers $sp`: Print the value of the stack pointer register
       `$sp` in the current frame
+],
+ru: [
+  - `backtrace $n`: вывести трассировку из `$n` кадров; без `$n` выводятся
+    все кадры
+    - `backtrace 2`: вывести трассировку первых 2 кадров
+  - `frame $n`: выбрать кадр с номером или адресом `$n`; без `$n`
+    показывается текущий кадр
+  - `up $n`: выбрать кадр на `$n` уровней выше
+  - `down $n`: выбрать кадр на `$n` уровней ниже
+  - `info frame $address`: описать кадр по адресу `$address`; без
+    `$address` --- текущий выбранный кадр
+  - `info args`: вывести аргументы выбранного кадра
+  - `info registers $r`: вывести значение регистра `$r` в выбранном кадре;
+    без `$r` --- все регистры
+    - `info registers $sp`: вывести значение регистра указателя стека
+      `$sp` в текущем кадре
 ])
 
 == #tr(
   en: [Controlling `cargo-embed` Remotely],
+  ru: [Удалённое управление `cargo-embed`],
 )
 
 #tr(
 en: [
   - `monitor reset`: Reset the CPU, starting execution over again
+],
+ru: [
+  - `monitor reset`: сбросить процессор и начать выполнение заново
 ])

@@ -1,7 +1,9 @@
 #import "../../config.typ": *
 
 #h1((
-  en: [Snake game]))
+  en: [Snake game],
+  ru: [Игра «Змейка»],
+))
 <snake-game>
 
 #let wiki_snake_game = "https://en.wikipedia.org/wiki/Snake_(video_game_genre)"
@@ -12,10 +14,18 @@ en: [
   and its two buttons as controls. In doing so, we will build on some of
   the concepts covered in the earlier chapters of this book, and also
   learn about some new peripherals and concepts.
+],
+ru: [
+  Теперь мы реализуем простую игру #link(wiki_snake_game)[«Змейка»],
+  в которую можно играть на MB2: светодиодная матрица 5×5 служит экраном,
+  а две кнопки --- органами управления. Попутно мы будем опираться на
+  понятия из предыдущих глав этой книги, а также познакомимся с новой
+  периферией и новыми концепциями.
 ])
 
 = #tr(
   en: [Modularity],
+  ru: [Модульность],
 )
 
 #let url_modules = "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
@@ -32,4 +42,16 @@ en: [
   the various components of the module. _The Rust Programming
   Language_ has a good #link(url_modules)[description]
   of Rust's module system.
+],
+ru: [
+  Исходный код здесь модульнее, чем, вероятно, следовало бы. Такая мелкая
+  модульность позволяет разбирать код понемногу. Мы будем строить код
+  снизу вверх: сначала создадим три модуля --- `game`, `controls` и
+  `display`, а затем соберём из них итоговую программу. У каждого модуля
+  будет главный файл и один или несколько подключаемых файлов: например,
+  модуль `game` состоит из `src/game.rs`, `src/game/coords.rs`,
+  `src/game/movement.rs` и т. д. Для объединения частей модуля
+  используется оператор Rust `mod`.
+  В книге _The Rust Programming Language_ есть хорошее
+  #link(url_modules)[описание] системы модулей Rust.
 ])

@@ -130,7 +130,13 @@ ru: [
   обратном» --- ничего не произойдёт.
 ])
 
-#let (src, alt) = ("../assets/LED_circuit.svg", "LED circuit")
+#let (src, alt) = (
+  "../assets/LED_circuit.svg",
+  ts(
+    en: "LED circuit",
+    ru: "Схема светодиода",
+  )
+)
 #link("https://commons.wikimedia.org/wiki/File:LED_circuit.svg", if tgt == "html" {
   img(
     root_prefix + src,

@@ -79,7 +79,13 @@ ru: [
   телефонных компаний.
 ])
 
-#let (src, alt) = ("../assets/DB-25_male.jpg", "Standard serial port connector DB-25")
+#let (src, alt) = (
+  "../assets/DB-25_male.jpg",
+  ts(
+    en: "Standard serial port connector DB-25",
+    ru: "Стандартный разъём последовательного порта DB-25",
+  )
+)
 #link("https://commons.wikimedia.org/wiki/File:DB-25_male.jpg", if tgt == "html" {
   img(
     root_prefix + src,
@@ -118,7 +124,13 @@ ru: [
   9-контактным разъёмом (DE-9, часто называемым DB-9).
 ])
 
-#let (src, alt) = ("../assets/Serial_port.jpg", "Standard serial port connector DE-9")
+#let (src, alt) = (
+  "../assets/Serial_port.jpg",
+  ts(
+    en: "Standard serial port connector DE-9",
+    ru: "Стандартный разъём последовательного порта DE-9",
+  )
+)
 #link("https://commons.wikimedia.org/wiki/File:Serial_port.jpg", if tgt == "html" {
   img(
     root_prefix + src,

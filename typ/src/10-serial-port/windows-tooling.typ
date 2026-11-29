@@ -62,7 +62,13 @@ ru: [
   Теперь запустите `putty`. Откроется графическое окно.
 ])
 
-#let (src, alt) = ("../assets/putty-settings.png", "PuTTY settings")
+#let (src, alt) = (
+  "../assets/putty-settings.png",
+  ts(
+    en: "PuTTY settings",
+    ru: "Настройки PuTTY",
+  )
+)
 #if tgt == "html" {
   img(
     root_prefix + src,
@@ -120,7 +126,13 @@ ru: [
   Наконец, нажмите кнопку Open. Появится консоль:
 ])
 
-#let (src, alt) = ("../assets/putty-console.png", "PuTTY console")
+#let (src, alt) = (
+  "../assets/putty-console.png",
+  ts(
+    en: "PuTTY console",
+    ru: "Консоль PuTTY",
+  )
+)
 #if tgt == "html" {
   img(
     root_prefix + src,
