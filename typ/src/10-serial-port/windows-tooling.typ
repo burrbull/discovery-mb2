@@ -3,7 +3,7 @@
 #h1((
   en: [Windows tooling],
   ru: [Инструменты для Windows],
-), offset: whole)
+))
 <windows-tooling>
 
 #tr(

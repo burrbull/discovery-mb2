@@ -3,7 +3,7 @@
 #h1((
   en: [(mis)Optimization],
   ru: [Ошибочная оптимизация],
-), offset: whole)
+))
 
 #tr(
 en: [

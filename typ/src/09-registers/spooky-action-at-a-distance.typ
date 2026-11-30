@@ -3,7 +3,7 @@
 #h1((
   en: [Spooky action at a distance],
   ru: [Жуткое действие на расстоянии],
-), offset: whole)
+))
 
 #tr(
 en: [

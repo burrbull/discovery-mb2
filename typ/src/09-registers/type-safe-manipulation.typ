@@ -3,7 +3,7 @@
 #h1((
   en: [Type safe manipulation],
   ru: [Типобезопасная работа с регистрами],
-), offset: whole)
+))
 
 #tr(
 en: [

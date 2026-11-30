@@ -3,7 +3,7 @@
 #h1((
   en: [Build it],
   ru: [Сборка],
-), offset: whole)
+))
 
 #tr(
 en: [

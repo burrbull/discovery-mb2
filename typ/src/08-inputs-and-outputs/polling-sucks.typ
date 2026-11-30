@@ -3,7 +3,7 @@
 #h1((
   en: [Polling sucks, actually],
   ru: [Опрос, честно говоря, никуда не годится],
-), offset: whole)
+))
 
 #tr(
 en: [

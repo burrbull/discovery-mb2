@@ -395,23 +395,19 @@
     if part != prev_part {
         counter(heading).update(0)
     }
-    let offset = path.split("/").len() - 1
+    let offset = path.split("/").len()
     if path.ends-with("/index") {
       offset = offset - 1
     }
-    if part == "main" {
-      set heading(numbering: "1.", offset: offset+1)
-      source
+    let numbering = if part == "main" {
+      "1."
     } else if part == "appendix" {
-      set heading(numbering: "A.1.", offset: offset)
-      source
-    } else if part == "intro" {
-      set heading(numbering: none, offset: offset+1)
-      source
+      "A.1."
     } else {
-      set heading(numbering: none, offset: offset+2)
-      source
+      none
     }
+    set heading(numbering: numbering, offset: offset)
+    source
     prev_part = part
   }
 }
@@ -456,5 +452,15 @@
       sources,
       data,
     )
+  }
+}
+
+#let h1(it, tgt: "html") = {
+  if tgt == "pdf" {
+    context {
+      heading(it, level: heading.offset)
+    }
+  } else {
+    title(it)
   }
 }

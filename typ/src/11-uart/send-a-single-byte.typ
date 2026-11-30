@@ -3,7 +3,7 @@
 #h1((
   en: [Send a single byte],
   ru: [Отправка одного байта],
-), offset: whole)
+))
 
 #tr(
 en: [

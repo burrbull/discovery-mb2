@@ -3,7 +3,7 @@
 #h1((
   en: [Portability],
   ru: [Переносимость],
-), offset: whole)
+))
 
 #tr(
 en: [

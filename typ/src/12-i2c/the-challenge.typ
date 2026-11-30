@@ -3,7 +3,7 @@
 #h1((
   en: [The challenge],
   ru: [Задание],
-), offset: whole)
+))
 
 #tr(
 en: [

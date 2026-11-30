@@ -3,7 +3,7 @@
 #h1((
   en: [Nordic nRF52833 (the "nRF52", micro:bit v2)],
   ru: [Nordic nRF52833 («nRF52», micro:bit v2)],
-), offset: whole)
+))
 
 #let wiki_qfn = "https://en.wikipedia.org/wiki/Flat_no-leads_package"
 #tr(

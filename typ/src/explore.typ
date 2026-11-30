@@ -3,7 +3,7 @@
 #h1((
   en: [What's left for you to explore],
   ru: [Что вам осталось исследовать],
-), offset: whole)
+))
 
 #tr(
 en: [

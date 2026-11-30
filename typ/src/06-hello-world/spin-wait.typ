@@ -3,7 +3,7 @@
 #h1((
   en: [Spin wait],
   ru: [Активное ожидание],
-), offset: whole)
+))
 
 #tr(
 en: [

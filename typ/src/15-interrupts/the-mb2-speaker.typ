@@ -3,7 +3,7 @@
 #h1((
   en: [The MB2 Speaker],
   ru: [Динамик MB2],
-), offset: whole)
+))
 
 #tr(
 en: [

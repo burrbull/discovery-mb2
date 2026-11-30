@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([macOS], offset: whole)
+#h1([macOS])
 <install-macos>
 
 #let ln_brew = link("http://brew.sh/")[Homebrew]

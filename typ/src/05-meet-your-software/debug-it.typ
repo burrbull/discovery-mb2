@@ -3,7 +3,7 @@
 #h1((
   en: [Debug it],
   ru: [Отладка],
-), offset: whole)
+))
 
 #tr(
 en: [

@@ -3,7 +3,7 @@
 #h1((
   en: [Using the non-blocking display],
   ru: [Неблокирующий вывод на дисплей],
-), offset: whole)
+))
 
 #tr(
 en: [

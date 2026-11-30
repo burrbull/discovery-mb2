@@ -3,7 +3,7 @@
 #h1((
   en: [Naive approach and `write!`],
   ru: [Наивный подход и `write!`],
-), offset: whole)
+))
 
 = #tr(
   en: [Naive approach],

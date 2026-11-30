@@ -3,7 +3,7 @@
 #h1((
   en: [Addendum: PWM],
   ru: [Дополнение: ШИМ],
-), offset: whole)
+))
 
 #tr(
 en: [

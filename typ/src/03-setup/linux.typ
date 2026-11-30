@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Linux], offset: whole)
+#h1([Linux])
 <install-linux>
 
 #tr(

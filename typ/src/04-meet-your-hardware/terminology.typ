@@ -3,7 +3,7 @@
 #h1((
   en: [Rust Embedded terminology],
   ru: [Терминология Rust Embedded],
-), offset: whole)
+))
 
 #tr(
 en: [

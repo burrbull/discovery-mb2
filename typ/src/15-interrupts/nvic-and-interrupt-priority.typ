@@ -3,7 +3,7 @@
 #h1((
   en: [NVIC and Interrupt Priority],
   ru: [NVIC и приоритеты прерываний],
-), offset: whole)
+))
 <nvic-and-interrupt-priority>
 
 #tr(

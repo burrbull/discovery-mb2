@@ -3,7 +3,7 @@
 #h1((
   en: [Linux USB←→serial tooling],
   ru: [Инструменты USB←→serial в Linux],
-), offset: whole)
+))
 <nix-tooling>
 
 #tr(

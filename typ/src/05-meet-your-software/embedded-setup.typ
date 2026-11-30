@@ -3,7 +3,7 @@
 #h1((
   en: [Embedded Setup],
   ru: [Настройка для встраиваемой разработки],
-), offset: whole)
+))
 <meet-software-embedded-setup>
 
 #tr(

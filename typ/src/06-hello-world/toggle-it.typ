@@ -3,7 +3,7 @@
 #h1((
   en: [Toggle it],
   ru: [Переключение],
-), offset: whole)
+))
 
 #tr(
 en: [

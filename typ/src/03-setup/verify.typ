@@ -3,7 +3,7 @@
 #h1((
   en: [Verify the installation],
   ru: [Проверка установки],
-), offset: whole)
+))
 <verify-installation>
 
 #tr(

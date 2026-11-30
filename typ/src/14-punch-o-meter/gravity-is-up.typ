@@ -3,7 +3,7 @@
 #h1((
   en: [Gravity is up?],
   ru: [Где верх?],
-), offset: whole)
+))
 
 #tr(
 en: [

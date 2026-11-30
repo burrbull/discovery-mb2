@@ -3,7 +3,7 @@
 #h1((
   en: [Send a string],
   ru: [Отправка строки],
-), offset: whole)
+))
 
 #tr(
 en: [

@@ -3,7 +3,7 @@
 #h1((
   en: [Snake game: final assembly],
   ru: [Игра «Змейка»: финальная сборка],
-), offset: whole)
+))
 
 #tr(
 en: [

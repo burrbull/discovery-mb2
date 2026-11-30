@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([Windows], offset: whole)
+#h1([Windows])
 <install-windows>
 
 = `arm-none-eabi-gdb`

@@ -3,7 +3,7 @@
 #h1((
   en: [Flash it],
   ru: [Прошивка],
-), offset: whole)
+))
 <meet-software-flash>
 
 #tr(

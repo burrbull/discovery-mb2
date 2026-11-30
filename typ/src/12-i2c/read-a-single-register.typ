@@ -3,7 +3,7 @@
 #h1((
   en: [Read a single register],
   ru: [Чтение одного регистра],
-), offset: whole)
+))
 <i2c-read-a-single-register>
 
 #tr(

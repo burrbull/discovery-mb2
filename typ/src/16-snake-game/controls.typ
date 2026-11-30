@@ -3,7 +3,7 @@
 #h1((
   en: [Controls],
   ru: [Управление],
-), offset: whole)
+))
 
 #tr(
 en: [

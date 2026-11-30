@@ -3,7 +3,7 @@
 #h1((
   en: [Sharing Data With Globals],
   ru: [Совместное использование данных через глобальные переменные],
-), offset: whole)
+))
 
 #quote(block: true)[
 #let url_interrupts = "https://onevariable.com/blog/interrupts-is-threads"

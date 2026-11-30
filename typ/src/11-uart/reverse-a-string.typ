@@ -3,7 +3,7 @@
 #h1((
   en: [Reverse a string],
   ru: [Переворот строки],
-), offset: whole)
+))
 
 #tr(
 en: [

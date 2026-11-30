@@ -3,7 +3,7 @@
 #h1((
   en: [`0xBAAAAAAD` address],
   ru: [Адрес `0xBAAAAAAD`],
-), offset: whole)
+))
 
 #tr(
 en: [

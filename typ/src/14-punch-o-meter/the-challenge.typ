@@ -3,7 +3,7 @@
 #h1((
   en: [The challenge],
   ru: [Задание],
-), offset: whole)
+))
 
 #tr(
 en: [
@@ -24,7 +24,13 @@ ru: [
   себя, и бьют от себя. Значит, вы бьёте в положительном направлении оси X.
 ])
 
-#let (src, alt) = ("../assets/mb2-punch-axis.svg", "Punch Direction")
+#let (src, alt) = (
+  "../assets/mb2-punch-axis.svg",
+  ts(
+    en: "Punch Direction",
+    ru: "Направление удара",
+  )
+)
 #if tgt == "html" {
   img(
     root_prefix + src,

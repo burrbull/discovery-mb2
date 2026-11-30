@@ -3,7 +3,7 @@
 #h1((
   en: [Getting the most out of your IDE],
   ru: [Как получить максимум от IDE],
-), offset: whole)
+))
 
 #tr(
 en: [
@@ -34,7 +34,7 @@ ru: [
 #h1((
   en: [IDE configuration],
   ru: [Настройка IDE],
-), offset: whole)
+))
 
 #tr(
 en: [

@@ -1,6 +1,6 @@
 #import "../../config.typ": *
 
-#h1([LSM303AGR]), offset: whole)
+#h1([LSM303AGR]))
 
 #tr(
 en: [

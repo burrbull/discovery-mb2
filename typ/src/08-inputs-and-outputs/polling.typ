@@ -3,7 +3,7 @@
 #h1((
   en: [Polling],
   ru: [Опрос],
-), offset: whole)
+))
 
 #tr(
 en: [

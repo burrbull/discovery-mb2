@@ -3,7 +3,7 @@
 #h1((
   en: [Board support crate],
   ru: [Крейт поддержки платы],
-), offset: whole)
+))
 <board-support-crate>
 
 #tr(

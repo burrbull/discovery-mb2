@@ -63,24 +63,16 @@
 // str: use in code blocks
 #let ts = tr.with(default: todos)
 
-#let h1(it, offset: 0) = {
+#import "mdbook/lib.typ" as typbook
+
+#let h1(it) = {
   if type(it) == dictionary {
     it = tr(..it)
   }
-  if tgt == "pdf" {
-    heading(it, depth: 1, offset: offset)
-  } else {
-    title(it)
-  }
-  /*show title: it => {
-    heading(it.body, depth: 1, offset: offset)
-  }
-  title(it)*/
+  typbook.h1(it, tgt: tgt)
 }
 
-#import "mdbook/lib.typ": insert-code
-
-#let insert-code = insert-code.with(tgt: tgt)
+#let insert-code = typbook.insert-code.with(tgt: tgt)
 
 #let is_root = lang == default_lang
 #let root_prefix = if is_root {

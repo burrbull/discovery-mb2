@@ -3,7 +3,7 @@
 #h1((
   en: [Debouncing],
   ru: [Устранение дребезга],
-), offset: whole)
+))
 
 #tr(
 en: [

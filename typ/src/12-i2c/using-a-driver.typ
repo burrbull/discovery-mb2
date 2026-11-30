@@ -3,7 +3,7 @@
 #h1((
   en: [Using a driver],
   ru: [Использование драйвера],
-), offset: whole)
+))
 
 #let ln_lsm303 = link("https://crates.io/crates/lsm303agr")[`lsm303agr`]
 #tr(

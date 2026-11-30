@@ -3,7 +3,7 @@
 #h1((
   en: [My Solution],
   ru: [Моё решение],
-), offset: whole)
+))
 
 #tr(
 en: [

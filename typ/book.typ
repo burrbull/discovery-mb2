@@ -630,7 +630,7 @@
       ru: [Скачать книгу в формате PDF],
     ),
   ),
-  "appendix/1-general-troubleshooting/index": (
+  "1-general-troubleshooting/index": (
     part: "appendix",
     content: include "src/appendix/1-general-troubleshooting/README.typ",
     title: tr(
@@ -638,7 +638,7 @@
       ru: [Устранение неполадок],
     ),
   ),
-  "appendix/2-how-to-use-gdb/index": (
+  "2-how-to-use-gdb/index": (
     part: "appendix",
     content: include "src/appendix/2-how-to-use-gdb/README.typ",
     title: tr(
@@ -646,7 +646,7 @@
       ru: [Как пользоваться GDB],
     ),
   ),
-  "appendix/3-mag-calibration/index": (
+  "3-mag-calibration/index": (
     part: "appendix",
     content: include "src/appendix/3-mag-calibration/README.typ",
     title: tr(
@@ -654,7 +654,7 @@
       ru: [Калибровка магнитометра],
     ),
   ),
-  "appendix/4-licenses-and-attribution/index": (
+  "4-licenses-and-attribution/index": (
     part: "appendix",
     content: include "src/appendix/4-licenses-and-attribution/README.typ",
     title: tr(

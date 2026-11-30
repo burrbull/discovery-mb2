@@ -3,7 +3,7 @@
 #h1((
   en: [RTRM: Reading The Reference Manual],
   ru: [RTRM: читаем справочное руководство],
-), offset: whole)
+))
 
 #tr(
 en: [

@@ -3,7 +3,7 @@
 #h1((
   en: [Light it up],
   ru: [Зажигаем светодиод],
-), offset: whole)
+))
 
 #let ln_outputpin = link("https://docs.rs/embedded-hal/0.2.6/embedded_hal/digital/v2/trait.OutputPin.html")[`OutputPin`]
 #tr(

@@ -3,7 +3,7 @@
 #h1((
   en: [Echo server],
   ru: [Эхо-сервер],
-), offset: whole)
+))
 
 #tr(
 en: [

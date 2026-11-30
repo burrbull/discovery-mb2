@@ -3,7 +3,7 @@
 #h1((
   en: [Waiting for an interrupt],
   ru: [Ожидание прерывания],
-), offset: whole)
+))
 
 #tr(
 en: [

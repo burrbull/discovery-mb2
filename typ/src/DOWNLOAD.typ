@@ -3,7 +3,7 @@
 #h1((
   en: [📥 download PDF version of the book],
   ru: [📥 Скачать книгу в формате PDF],
-), offset: whole)
+))
 
 #let url_pdf = root_prefix + "book_"+lang+".pdf"
 #tr(

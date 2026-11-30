@@ -3,7 +3,7 @@
 #h1((
   en: [General protocol],
   ru: [Общий протокол],
-), offset: whole)
+))
 
 #tr(
 en: [
