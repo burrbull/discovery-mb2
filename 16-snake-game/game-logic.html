@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en" class="light sidebar-visible" dir="ltr"><head><meta charset="utf-8"><title>Game logic - Rust Embedded MB2 Discovery Book</title><meta name="description" content><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="icon" href="../favicon-de23e50b.svg"><link rel="shortcut icon" href="../favicon-8114d1fc.png"><link rel="stylesheet" href="../css/variables-8adf115d.css"><link rel="stylesheet" href="../css/general-e96d0476.css"><link rel="stylesheet" href="../css/chrome-d279d366.css"><link rel="stylesheet" href="../css/print-9e4910d8.css" media="print"><link rel="stylesheet" href="../fonts/fonts-9644e21d.css"><style>#language-list { left: auto; right: 10px; } #language-list a { color: inherit; }</style><link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css"><link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css"><link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css"><script>
+      const path_to_root = "../";
+      const default_light_theme = "light";
+      const default_dark_theme = "navy";
+      window.path_to_searchindex_js = "../searchindex-8ec871e3.js";
+    </script></head><script src="../toc-7ac66f26_en.js"></script><body><div id="mdbook-help-container"><div id="mdbook-help-popup"><h2 class="mdbook-help-title">Keyboard shortcuts</h2><div><p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p><p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p><p>Press <kbd>?</kbd> to show this help</p><p>Press <kbd>Esc</kbd> to hide this help</p></div></div></div><div id="mdbook-body-container"><script>
+      try {
+          let theme = localStorage.getItem('mdbook-theme');
+          let sidebar = localStorage.getItem('mdbook-sidebar');
+
+          if (theme.startsWith('"') && theme.endsWith('"')) {
+              localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+          }
+
+          if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+              localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+          }
+      } catch (e) { }
+    </script><script>
+      const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+      let theme;
+      try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+      if (theme === null || theme === undefined) { theme = default_theme; }
+      const html = document.documentElement;
+      html.classList.remove('light')
+      html.classList.add(theme);
+      html.classList.add("js");
+    </script><input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden"><script>
+      let sidebar = null;
+      const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+      if (document.body.clientWidth >= 1080) {
+          try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+          sidebar = sidebar || 'visible';
+      } else {
+          sidebar = 'hidden';
+          sidebar_toggle.checked = false;
+      }
+      if (sidebar === 'visible') {
+          sidebar_toggle.checked = true;
+      } else {
+          html.classList.remove('sidebar-visible');
+      }
+    </script><nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents"><mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox><noscript><iframe class="sidebar-iframe-outer" src="../toc.html"></iframe></noscript><div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle"><div class="sidebar-resize-indicator"></div></div></nav><div id="mdbook-page-wrapper" class="page-wrapper"><div class="page"><div id="mdbook-menu-bar-hover-placeholder"></div><div id="mdbook-menu-bar" class="menu-bar sticky"><div class="left-buttons"><label id="mdbook-sidebar-toggle" class="icon-button" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar" for="mdbook-sidebar-toggle-anchor"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"></path></svg></span></label><button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"></path></svg></span></button><ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu"><li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li><li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li><li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li><li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li><li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li><li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li></ul><button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"></path></svg></span></button></div><h1 class="menu-title">Rust Embedded MB2 Discovery Book</h1><div class="right-buttons"><button id="language-toggle" class="icon-button" type="button" title="Change language" aria-label="Change language" aria-haspopup="true" aria-expanded="false" aria-controls="language-list"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"></path></svg></span></button><ul id="language-list" class="theme-popup" aria-label="Languages" role="menu"><li role="none"><a role="menuitem" class="theme" id="lang-en" href="../index.html">English</a></li><li role="none"><a role="menuitem" class="theme" id="lang-ru" href="../ru/index.html">Russian</a></li></ul><script>
+      let langToggle = document.getElementById("language-toggle");
+      let langList = document.getElementById("language-list");
+      langToggle.addEventListener("click", (event) => {
+          langList.style.display = langList.style.display == "block" ? "none" : "block";
+      });
+    </script><a href="../book_en.pdf" title="PDF version of this book" aria-label="PDF"><span class="fa-svg" id="book-pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M208 48L96 48c-8.8 0-16 7.2-16 16l0 384c0 8.8 7.2 16 16 16l80 0 0 48-80 0c-35.3 0-64-28.7-64-64L32 64C32 28.7 60.7 0 96 0L229.5 0c17 0 33.3 6.7 45.3 18.7L397.3 141.3c12 12 18.7 28.3 18.7 45.3l0 149.5-48 0 0-128-88 0c-39.8 0-72-32.2-72-72l0-88zM348.1 160L256 67.9 256 136c0 13.3 10.7 24 24 24l68.1 0zM240 380l32 0c33.1 0 60 26.9 60 60s-26.9 60-60 60l-12 0 0 28c0 11-9 20-20 20s-20-9-20-20l0-128c0-11 9-20 20-20zm32 80c11 0 20-9 20-20s-9-20-20-20l-12 0 0 40 12 0zm96-80l32 0c28.7 0 52 23.3 52 52l0 64c0 28.7-23.3 52-52 52l-32 0c-11 0-20-9-20-20l0-128c0-11 9-20 20-20zm32 128c6.6 0 12-5.4 12-12l0-64c0-6.6-5.4-12-12-12l-12 0 0 88 12 0zm76-108c0-11 9-20 20-20l48 0c11 0 20 9 20 20s-9 20-20 20l-28 0 0 24 28 0c11 0 20 9 20 20s-9 20-20 20l-28 0 0 44c0 11-9 20-20 20s-20-9-20-20l0-128z"></path></svg></span></a><a href="https://github.com/rust-embedded/discovery-mb2/" title="Git repository" aria-label="Git repository"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg></span></a></div></div><div id="mdbook-search-wrapper" class="hidden"><form id="mdbook-searchbar-outer" class="searchbar-outer"><div class="search-wrapper"><input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header"><div class="spinner-wrapper"><span class="fa-svg" id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"></path></svg></span></div></div></form><div id="mdbook-searchresults-outer" class="searchresults-outer hidden"><div id="mdbook-searchresults-header" class="searchresults-header"></div><ul id="mdbook-searchresults"></ul></div></div><script>
+      document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+      document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+      Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+          link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+      });
+    </script><div id="mdbook-content" class="content"><main><h1>Game logic</h1><p>The first module we will build is the game logic. You are probably familiar with <a href="https://en.wikipedia.org/wiki/Snake_%28video_game_genre%29">snake</a> games, but if not, the basic idea is that the player guides a snake around a 2D grid. At any given time, there is some “food” at a random location on the grid and the goal of the game is to get the snake to “eat” as much food as possible. Each time the snake eats food it grows in length. The player loses if the snake crashes into its own tail.</p><p>In some variants of the game, the player also loses if the snake crashes into the edge of the grid, but given the small size of our grid we are going to implement a “wraparound” rule: if the snake goes off one edge of the grid, it will continue from the opposite edge.</p><h2>The <code>game</code> module</h2><p>We will build up the game mechanics in the <code>game</code> module.</p><h3>Coordinates</h3><p>We start by defining a coordinate system for our game (<code>src/game/coords.rs</code>).</p><pre><code data-lang="rust"><span style="color: #d73948">use</span> <span style="color: #d73948">super</span>::Prng;
+
+<span style="color: #d73948">use</span> heapless::index_set::FnvIndexSet;
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> A single point on the grid.</span>
+<span style="color: #301414">#</span><span style="color: #301414">[</span><span style="color: #301414">derive</span><span style="color: #301414">(</span><span style="color: #301414">Debug</span><span style="color: #301414">,</span><span style="color: #301414"> Copy</span><span style="color: #301414">,</span><span style="color: #301414"> Clone</span><span style="color: #301414">,</span><span style="color: #301414"> Eq</span><span style="color: #301414">,</span><span style="color: #301414"> PartialEq</span><span style="color: #301414">,</span><span style="color: #301414"> Hash</span><span style="color: #301414">)</span><span style="color: #301414">]</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">struct</span> <span style="color: #4b69c6">Coords</span> {
+    <span style="color: #74747c">//</span><span style="color: #74747c"> Signed ints to allow negative values (handy when checking if we have gone</span>
+    <span style="color: #74747c">//</span><span style="color: #74747c"> off the top or left of the grid)</span>
+    <span style="color: #d73948">pub</span> row: <span style="color: #d73948">i8</span>,
+    <span style="color: #d73948">pub</span> col: <span style="color: #d73948">i8</span>,
+}
+
+<span style="color: #d73948">impl</span> <span style="color: #4b69c6">Coords</span> {
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Get random coordinates within a grid. `exclude` is an optional set of</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> coordinates which should be excluded from the output.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">random</span>(rng: <span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> Prng, exclude: <span style="color: #4b69c6">Option</span>&lt;<span style="color: #d73948">&amp;</span>FnvIndexSet&lt;Coords, 32>>) -> <span style="color: #d73948">Self</span> {
+        <span style="color: #d73948">let</span> <span style="color: #d73948">mut</span> coords <span style="color: #d73948">=</span> Coords {
+            row: ((rng.<span style="color: #4b69c6">random_u32</span>() <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>) <span style="color: #d73948">%</span> <span style="color: #b60157">5</span>) <span style="color: #d73948">as</span> <span style="color: #d73948">i8</span>,
+            col: ((rng.<span style="color: #4b69c6">random_u32</span>() <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>) <span style="color: #d73948">%</span> <span style="color: #b60157">5</span>) <span style="color: #d73948">as</span> <span style="color: #d73948">i8</span>,
+        };
+        <span style="color: #d73948">while</span> exclude.<span style="color: #4b69c6">is_some_and</span>(|exc| exc.<span style="color: #4b69c6">contains</span>(<span style="color: #d73948">&amp;</span>coords)) {
+            coords <span style="color: #d73948">=</span> Coords {
+                row: ((rng.<span style="color: #4b69c6">random_u32</span>() <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>) <span style="color: #d73948">%</span> <span style="color: #b60157">5</span>) <span style="color: #d73948">as</span> <span style="color: #d73948">i8</span>,
+                col: ((rng.<span style="color: #4b69c6">random_u32</span>() <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>) <span style="color: #d73948">%</span> <span style="color: #b60157">5</span>) <span style="color: #d73948">as</span> <span style="color: #d73948">i8</span>,
+            }
+        }
+        coords
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Whether the point is outside the bounds of the grid.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">is_out_of_bounds</span>(<span style="color: #d73948">&amp;</span>self) -> <span style="color: #d73948">bool</span> {
+        <span style="color: #d73948">self</span>.row <span style="color: #d73948">&lt;</span> <span style="color: #b60157">0</span> <span style="color: #d73948">||</span> <span style="color: #d73948">self</span>.row <span style="color: #d73948">>=</span> <span style="color: #b60157">5</span> <span style="color: #d73948">||</span> <span style="color: #d73948">self</span>.col <span style="color: #d73948">&lt;</span> <span style="color: #b60157">0</span> <span style="color: #d73948">||</span> <span style="color: #d73948">self</span>.col <span style="color: #d73948">>=</span> <span style="color: #b60157">5</span>
+    }
+}
+</code></pre><p>We use a <code>Coords</code> struct to refer to a position on the grid. Because <code>Coords</code> only contains two integers, we tell the compiler to derive an implementation of the <code>Copy</code> trait for it, so we can pass around <code>Coords</code> structs without having to worry about ownership.</p><h3>Random Number Generation</h3><p>We define an associated function, <code>Coords::random</code>, which will give us a random position on the grid. We will use this later to determine where to place the snake’s food.</p><p>To generate random coordinates, we need a source of random numbers. The nRF52833 has a hardware random number generator (HWRNG) peripheral, documented at section 6.19 of the <a href="https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf">nRF52833 spec</a>. The HAL gives us a simple interface to the HWRNG via the <code>microbit::hal::rng::Rng</code> struct. The HWRNG may not be fast enough for a game; it is also convenient for testing to be able to replicate the sequence of random numbers produced by the generator between runs, which is impossible for the HWRNG by design. We thus also define a <a href="https://en.wikipedia.org/wiki/Pseudorandom_number_generator">pseudo-random</a> number generator (PRNG). The PRNG uses an <a href="https://en.wikipedia.org/wiki/Xorshift">xorshift</a> algorithm to generate pseudo-random <code>u32</code> values. The algorithm is basic and not cryptographically secure, but it is efficient, easy to implement and good enough for our humble snake game. Our <code>Prng</code> struct requires an initial seed value, which we do get from the RNG peripheral.</p><p>All of this makes up <code>src/game/rng.rs</code>.</p><pre><code data-lang="rust"><span style="color: #d73948">use</span> <span style="color: #d73948">crate</span>::Rng;
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> A basic pseudo-random number generator.</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">struct</span> <span style="color: #4b69c6">Prng</span> {
+    value: <span style="color: #d73948">u32</span>,
+}
+
+<span style="color: #d73948">impl</span> <span style="color: #4b69c6">Prng</span> {
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">seeded</span>(rng: <span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> Rng) -> <span style="color: #d73948">Self</span> {
+        <span style="color: #d73948">Self</span>::new(rng.<span style="color: #4b69c6">random_u32</span>())
+    }
+
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">new</span>(seed: <span style="color: #d73948">u32</span>) -> <span style="color: #d73948">Self</span> {
+        <span style="color: #d73948">Self</span> { value: seed }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Basic xorshift PRNG function: see &lt;https://en.wikipedia.org/wiki/Xorshift></span>
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">xorshift32</span>(<span style="color: #d73948">mut</span> input: <span style="color: #d73948">u32</span>) -> <span style="color: #d73948">u32</span> {
+        input <span style="color: #d73948">^=</span> input <span style="color: #d73948">&lt;</span><span style="color: #d73948">&lt;</span> <span style="color: #b60157">13</span>;
+        input <span style="color: #d73948">^=</span> input <span style="color: #d73948">></span><span style="color: #d73948">></span> <span style="color: #b60157">17</span>;
+        input <span style="color: #d73948">^=</span> input <span style="color: #d73948">&lt;</span><span style="color: #d73948">&lt;</span> <span style="color: #b60157">5</span>;
+        input
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Return a pseudo-random u32.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">random_u32</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self) -> <span style="color: #d73948">u32</span> {
+        <span style="color: #d73948">self</span>.value <span style="color: #d73948">=</span> <span style="color: #d73948">Self</span>::xorshift32(<span style="color: #d73948">self</span>.value);
+        <span style="color: #d73948">self</span>.value
+    }
+}
+</code></pre><h3>Movement</h3><p>We also need to define a few <code>enum</code>s that help us manage the game’s state: direction of movement, direction to turn, the current game status and the outcome of a particular “step” in the game (ie, a single movement of the snake). <code>src/game/movement.rs</code> contains these.</p><pre><code data-lang="rust"><span style="color: #d73948">use</span> <span style="color: #d73948">super</span>::Coords;
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> Define the directions the snake can move.</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">enum</span> <span style="color: #4b69c6">Direction</span> {
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> What direction the snake should turn.</span>
+<span style="color: #301414">#</span><span style="color: #301414">[</span><span style="color: #301414">derive</span><span style="color: #301414">(</span><span style="color: #301414">Debug</span><span style="color: #301414">,</span><span style="color: #301414"> Copy</span><span style="color: #301414">,</span><span style="color: #301414"> Clone</span><span style="color: #301414">)</span><span style="color: #301414">]</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">enum</span> <span style="color: #4b69c6">Turn</span> {
+    Left,
+    Right,
+    <span style="color: #4b69c6">None</span>,
+}
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> The current status of the game.</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">enum</span> <span style="color: #4b69c6">GameStatus</span> {
+    Won,
+    Lost,
+    Ongoing,
+}
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> The outcome of a single move/step.</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">enum</span> <span style="color: #4b69c6">StepOutcome</span> {
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Grid full (player wins)</span>
+    Full,
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Snake has collided with itself (player loses)</span>
+    Collision,
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Snake has eaten some food</span>
+    Eat(Coords),
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Snake has moved (and nothing else has happened)</span>
+    Move(Coords),
+}
+</code></pre><h3>A Snake (<em>A Snaaake</em>!)</h3><p>Next up we define a <code>Snake</code> struct, which keeps track of the coordinates occupied by the snake and its direction of travel. We use a queue (<code>heapless::spsc::Queue</code>) to keep track of the order of coordinates and a hash set (<code>heapless::FnvIndexSet</code>) to allow for quick collision detection. The <code>Snake</code> has methods to allow it to move. <code>src/game/snake.rs</code> gets this.</p><pre><code data-lang="rust"><span style="color: #d73948">use</span> <span style="color: #d73948">super</span>::{Coords, Direction, FnvIndexSet, Turn};
+
+<span style="color: #d73948">use</span> heapless::spsc::Queue;
+
+<span style="color: #d73948">pub</span> <span style="color: #d73948">struct</span> <span style="color: #4b69c6">Snake</span> {
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Coordinates of the snake's head.</span>
+    <span style="color: #d73948">pub</span> head: Coords,
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Queue of coordinates of the rest of the snake's body. The end of the tail is</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> at the front.</span>
+    <span style="color: #d73948">pub</span> tail: Queue&lt;Coords, 32>,
+    <span style="color: #74747c">///</span><span style="color: #74747c"> A set containing all coordinates currently occupied by the snake (for fast</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> collision checking).</span>
+    <span style="color: #d73948">pub</span> coord_set: FnvIndexSet&lt;Coords, 32>,
+    <span style="color: #74747c">///</span><span style="color: #74747c"> The direction the snake is currently moving in.</span>
+    <span style="color: #d73948">pub</span> direction: Direction,
+}
+
+<span style="color: #d73948">impl</span> <span style="color: #4b69c6">Snake</span> {
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">make_snake</span>() -> <span style="color: #d73948">Self</span> {
+        <span style="color: #d73948">let</span> head <span style="color: #d73948">=</span> Coords { row: <span style="color: #b60157">2</span>, col: <span style="color: #b60157">2</span> };
+        <span style="color: #d73948">let</span> initial_tail <span style="color: #d73948">=</span> Coords { row: <span style="color: #b60157">2</span>, col: <span style="color: #b60157">1</span> };
+        <span style="color: #d73948">let</span> <span style="color: #d73948">mut</span> tail <span style="color: #d73948">=</span> Queue::new();
+        tail.<span style="color: #4b69c6">enqueue</span>(initial_tail).<span style="color: #4b69c6">unwrap</span>();
+        <span style="color: #d73948">let</span> <span style="color: #d73948">mut</span> coord_set: FnvIndexSet&lt;Coords, 32> <span style="color: #d73948">=</span> FnvIndexSet::new();
+        coord_set.<span style="color: #4b69c6">insert</span>(head).<span style="color: #4b69c6">unwrap</span>();
+        coord_set.<span style="color: #4b69c6">insert</span>(initial_tail).<span style="color: #4b69c6">unwrap</span>();
+        <span style="color: #d73948">Self</span> {
+            head,
+            tail,
+            coord_set,
+            direction: Direction::Right,
+        }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Move the snake onto the tile at the given coordinates. If `extend` is false,</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> the snake's tail vacates the rearmost tile.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">move_snake</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self, coords: Coords, extend: <span style="color: #d73948">bool</span>) {
+        <span style="color: #74747c">//</span><span style="color: #74747c"> Location of head becomes front of tail</span>
+        <span style="color: #d73948">self</span>.tail.<span style="color: #4b69c6">enqueue</span>(<span style="color: #d73948">self</span>.head).<span style="color: #4b69c6">unwrap</span>();
+        <span style="color: #74747c">//</span><span style="color: #74747c"> Head moves to new coords</span>
+        <span style="color: #d73948">self</span>.head <span style="color: #d73948">=</span> coords;
+        <span style="color: #d73948">self</span>.coord_set.<span style="color: #4b69c6">insert</span>(coords).<span style="color: #4b69c6">unwrap</span>();
+        <span style="color: #d73948">if</span> <span style="color: #d73948">!</span>extend {
+            <span style="color: #d73948">let</span> back <span style="color: #d73948">=</span> <span style="color: #d73948">self</span>.tail.<span style="color: #4b69c6">dequeue</span>().<span style="color: #4b69c6">unwrap</span>();
+            <span style="color: #d73948">self</span>.coord_set.<span style="color: #4b69c6">remove</span>(<span style="color: #d73948">&amp;</span>back);
+        }
+    }
+
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">turn_right</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self) {
+        <span style="color: #d73948">self</span>.direction <span style="color: #d73948">=</span> <span style="color: #d73948">match</span> <span style="color: #d73948">self</span>.direction {
+            Direction::Up <span style="color: #d73948">=></span> Direction::Right,
+            Direction::Down <span style="color: #d73948">=></span> Direction::Left,
+            Direction::Left <span style="color: #d73948">=></span> Direction::Up,
+            Direction::Right <span style="color: #d73948">=></span> Direction::Down,
+        }
+    }
+
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">turn_left</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self) {
+        <span style="color: #d73948">self</span>.direction <span style="color: #d73948">=</span> <span style="color: #d73948">match</span> <span style="color: #d73948">self</span>.direction {
+            Direction::Up <span style="color: #d73948">=></span> Direction::Left,
+            Direction::Down <span style="color: #d73948">=></span> Direction::Right,
+            Direction::Left <span style="color: #d73948">=></span> Direction::Down,
+            Direction::Right <span style="color: #d73948">=></span> Direction::Up,
+        }
+    }
+
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">turn</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self, direction: Turn) {
+        <span style="color: #d73948">match</span> direction {
+            Turn::Left <span style="color: #d73948">=></span> <span style="color: #d73948">self</span>.<span style="color: #4b69c6">turn_left</span>(),
+            Turn::Right <span style="color: #d73948">=></span> <span style="color: #d73948">self</span>.<span style="color: #4b69c6">turn_right</span>(),
+            Turn::None <span style="color: #d73948">=></span> (),
+        }
+    }
+}
+</code></pre><h3>Game Module Top-Level</h3><p>The <code>Game</code> struct keeps track of the game state. It holds a <code>Snake</code> object, the current coordinates of the food, the speed of the game (which is used to determine the time that elapses between each movement of the snake), the status of the game (whether the game is ongoing or the player has won or lost) and the player’s score.</p><p>This struct contains methods to handle each step of the game, determining the snake’s next move and updating the game state accordingly. It also contains two methods–<code>game_matrix</code> and <code>score_matrix</code>–that output 2D arrays of values which can be used to display the game state or the player score on the LED matrix (as we will see later).</p><p>We put the <code>Game</code> struct at the top of the <code>game</code> module, in <code>src/game.rs</code>.</p><pre><code data-lang="rust"><span style="color: #d73948">mod</span> <span style="color: #4b69c6">coords</span>;
+<span style="color: #d73948">mod</span> <span style="color: #4b69c6">movement</span>;
+<span style="color: #d73948">mod</span> <span style="color: #4b69c6">rng</span>;
+<span style="color: #d73948">mod</span> <span style="color: #4b69c6">snake</span>;
+
+<span style="color: #d73948">use</span> <span style="color: #d73948">crate</span>::Rng;
+
+<span style="color: #d73948">pub</span> <span style="color: #d73948">use</span> coords::Coords;
+<span style="color: #d73948">pub</span> <span style="color: #d73948">use</span> movement::{Direction, GameStatus, StepOutcome, Turn};
+<span style="color: #d73948">pub</span> <span style="color: #d73948">use</span> rng::Prng;
+<span style="color: #d73948">pub</span> <span style="color: #d73948">use</span> snake::Snake;
+
+<span style="color: #d73948">use</span> heapless::index_set::FnvIndexSet;
+
+<span style="color: #74747c">///</span><span style="color: #74747c"> Struct to hold game state and associated behaviour</span>
+<span style="color: #d73948">pub</span> <span style="color: #d73948">struct</span> <span style="color: #4b69c6">Game</span> {
+    <span style="color: #d73948">pub</span> status: GameStatus,
+    rng: Prng,
+    snake: Snake,
+    food_coords: Coords,
+    speed: <span style="color: #d73948">u8</span>,
+    score: <span style="color: #d73948">u8</span>,
+}
+
+<span style="color: #d73948">impl</span> <span style="color: #4b69c6">Game</span> {
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">new</span>(rng: <span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> Rng) -> <span style="color: #d73948">Self</span> {
+        <span style="color: #d73948">let</span> <span style="color: #d73948">mut</span> rng <span style="color: #d73948">=</span> Prng::seeded(rng);
+        <span style="color: #d73948">let</span> snake <span style="color: #d73948">=</span> Snake::make_snake();
+        <span style="color: #d73948">let</span> food_coords <span style="color: #d73948">=</span> Coords::random(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> rng, <span style="color: #4b69c6">Some</span>(<span style="color: #d73948">&amp;</span>snake.coord_set));
+        <span style="color: #d73948">Self</span> {
+            rng,
+            snake,
+            food_coords,
+            speed: <span style="color: #b60157">1</span>,
+            status: GameStatus::Ongoing,
+            score: <span style="color: #b60157">0</span>,
+        }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Reset the game state to start a new game.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">reset</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self) {
+        <span style="color: #d73948">self</span>.snake <span style="color: #d73948">=</span> Snake::make_snake();
+        <span style="color: #d73948">self</span>.<span style="color: #4b69c6">place_food</span>();
+        <span style="color: #d73948">self</span>.speed <span style="color: #d73948">=</span> <span style="color: #b60157">1</span>;
+        <span style="color: #d73948">self</span>.status <span style="color: #d73948">=</span> GameStatus::Ongoing;
+        <span style="color: #d73948">self</span>.score <span style="color: #d73948">=</span> <span style="color: #b60157">0</span>;
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Randomly place food on the grid.</span>
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">place_food</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self) -> Coords {
+        <span style="color: #d73948">let</span> coords <span style="color: #d73948">=</span> Coords::random(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> <span style="color: #d73948">self</span>.rng, <span style="color: #4b69c6">Some</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">self</span>.snake.coord_set));
+        <span style="color: #d73948">self</span>.food_coords <span style="color: #d73948">=</span> coords;
+        coords
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> "Wrap around" out of bounds coordinates (eg, coordinates that are off to the</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> left of the grid will appear in the rightmost column). Assumes that</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> coordinates are out of bounds in one dimension only.</span>
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">wraparound</span>(<span style="color: #d73948">&amp;</span>self, coords: Coords) -> Coords {
+        <span style="color: #d73948">if</span> coords.row <span style="color: #d73948">&lt;</span> <span style="color: #b60157">0</span> {
+            Coords { row: <span style="color: #b60157">4</span>, <span style="color: #d73948">..</span>coords }
+        } <span style="color: #d73948">else</span> <span style="color: #d73948">if</span> coords.row <span style="color: #d73948">>=</span> <span style="color: #b60157">5</span> {
+            Coords { row: <span style="color: #b60157">0</span>, <span style="color: #d73948">..</span>coords }
+        } <span style="color: #d73948">else</span> <span style="color: #d73948">if</span> coords.col <span style="color: #d73948">&lt;</span> <span style="color: #b60157">0</span> {
+            Coords { col: <span style="color: #b60157">4</span>, <span style="color: #d73948">..</span>coords }
+        } <span style="color: #d73948">else</span> {
+            Coords { col: <span style="color: #b60157">0</span>, <span style="color: #d73948">..</span>coords }
+        }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Determine the next tile that the snake will move on to (without actually</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> moving the snake).</span>
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">get_next_move</span>(<span style="color: #d73948">&amp;</span>self) -> Coords {
+        <span style="color: #d73948">let</span> head <span style="color: #d73948">=</span> <span style="color: #d73948">&amp;</span><span style="color: #d73948">self</span>.snake.head;
+        <span style="color: #d73948">let</span> next_move <span style="color: #d73948">=</span> <span style="color: #d73948">match</span> <span style="color: #d73948">self</span>.snake.direction {
+            Direction::Up <span style="color: #d73948">=></span> Coords {
+                row: head.row <span style="color: #d73948">-</span> <span style="color: #b60157">1</span>,
+                col: head.col,
+            },
+            Direction::Down <span style="color: #d73948">=></span> Coords {
+                row: head.row <span style="color: #d73948">+</span> <span style="color: #b60157">1</span>,
+                col: head.col,
+            },
+            Direction::Left <span style="color: #d73948">=></span> Coords {
+                row: head.row,
+                col: head.col <span style="color: #d73948">-</span> <span style="color: #b60157">1</span>,
+            },
+            Direction::Right <span style="color: #d73948">=></span> Coords {
+                row: head.row,
+                col: head.col <span style="color: #d73948">+</span> <span style="color: #b60157">1</span>,
+            },
+        };
+        <span style="color: #d73948">if</span> next_move.<span style="color: #4b69c6">is_out_of_bounds</span>() {
+            <span style="color: #d73948">self</span>.<span style="color: #4b69c6">wraparound</span>(next_move)
+        } <span style="color: #d73948">else</span> {
+            next_move
+        }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Assess the snake's next move and return the outcome. Doesn't actually update</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> the game state.</span>
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">get_step_outcome</span>(<span style="color: #d73948">&amp;</span>self) -> StepOutcome {
+        <span style="color: #d73948">let</span> next_move <span style="color: #d73948">=</span> <span style="color: #d73948">self</span>.<span style="color: #4b69c6">get_next_move</span>();
+        <span style="color: #d73948">if</span> <span style="color: #d73948">self</span>.snake.coord_set.<span style="color: #4b69c6">contains</span>(<span style="color: #d73948">&amp;</span>next_move) {
+            <span style="color: #74747c">//</span><span style="color: #74747c"> We haven't moved the snake yet, so if the next move is at the end of</span>
+            <span style="color: #74747c">//</span><span style="color: #74747c"> the tail, there won't actually be any collision (as the tail will have</span>
+            <span style="color: #74747c">//</span><span style="color: #74747c"> moved by the time the head moves onto the tile)</span>
+            <span style="color: #d73948">if</span> next_move <span style="color: #d73948">!=</span> <span style="color: #d73948">*</span><span style="color: #d73948">self</span>.snake.tail.<span style="color: #4b69c6">peek</span>().<span style="color: #4b69c6">unwrap</span>() {
+                StepOutcome::Collision
+            } <span style="color: #d73948">else</span> {
+                StepOutcome::Move(next_move)
+            }
+        } <span style="color: #d73948">else</span> <span style="color: #d73948">if</span> next_move <span style="color: #d73948">==</span> <span style="color: #d73948">self</span>.food_coords {
+            <span style="color: #d73948">if</span> <span style="color: #d73948">self</span>.snake.tail.<span style="color: #4b69c6">len</span>() <span style="color: #d73948">==</span> <span style="color: #b60157">23</span> {
+                StepOutcome::Full
+            } <span style="color: #d73948">else</span> {
+                StepOutcome::Eat(next_move)
+            }
+        } <span style="color: #d73948">else</span> {
+            StepOutcome::Move(next_move)
+        }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Handle the outcome of a step, updating the game's internal state.</span>
+    <span style="color: #d73948">fn</span> <span style="color: #4b69c6">handle_step_outcome</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self, outcome: StepOutcome) {
+        <span style="color: #d73948">self</span>.status <span style="color: #d73948">=</span> <span style="color: #d73948">match</span> outcome {
+            StepOutcome::Collision <span style="color: #d73948">=></span> GameStatus::Lost,
+            StepOutcome::Full <span style="color: #d73948">=></span> GameStatus::Won,
+            StepOutcome::Eat(c) <span style="color: #d73948">=></span> {
+                <span style="color: #d73948">self</span>.snake.<span style="color: #4b69c6">move_snake</span>(c, <span style="color: #d73948">true</span>);
+                <span style="color: #d73948">self</span>.<span style="color: #4b69c6">place_food</span>();
+                <span style="color: #d73948">self</span>.score <span style="color: #d73948">+=</span> <span style="color: #b60157">1</span>;
+                <span style="color: #d73948">if</span> <span style="color: #d73948">self</span>.score.<span style="color: #4b69c6">is_multiple_of</span>(<span style="color: #b60157">5</span>) {
+                    <span style="color: #d73948">self</span>.speed <span style="color: #d73948">+=</span> <span style="color: #b60157">1</span>
+                }
+                GameStatus::Ongoing
+            }
+            StepOutcome::Move(c) <span style="color: #d73948">=></span> {
+                <span style="color: #d73948">self</span>.snake.<span style="color: #4b69c6">move_snake</span>(c, <span style="color: #d73948">false</span>);
+                GameStatus::Ongoing
+            }
+        }
+    }
+
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">step</span>(<span style="color: #d73948">&amp;</span><span style="color: #d73948">mut</span> self, turn: Turn) {
+        <span style="color: #d73948">self</span>.snake.<span style="color: #4b69c6">turn</span>(turn);
+        <span style="color: #d73948">let</span> outcome <span style="color: #d73948">=</span> <span style="color: #d73948">self</span>.<span style="color: #4b69c6">get_step_outcome</span>();
+        <span style="color: #d73948">self</span>.<span style="color: #4b69c6">handle_step_outcome</span>(outcome);
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Calculate the length of time to wait between game steps, in milliseconds.</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Generally this will get lower as the player's score increases, but need to</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> be careful it cannot result in a value below zero.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">step_len_ms</span>(<span style="color: #d73948">&amp;</span>self) -> <span style="color: #d73948">u32</span> {
+        <span style="color: #d73948">let</span> result <span style="color: #d73948">=</span> <span style="color: #b60157">1000</span> <span style="color: #d73948">-</span> (<span style="color: #b60157">200</span> <span style="color: #d73948">*</span> ((<span style="color: #d73948">self</span>.speed <span style="color: #d73948">as</span> <span style="color: #d73948">i32</span>) <span style="color: #d73948">-</span> <span style="color: #b60157">1</span>));
+        <span style="color: #d73948">if</span> result <span style="color: #d73948">&lt;</span> <span style="color: #b60157">200</span> {
+            <span style="color: #b60157">200</span><span style="color: #d73948">u32</span>
+        } <span style="color: #d73948">else</span> {
+            result <span style="color: #d73948">as</span> <span style="color: #d73948">u32</span>
+        }
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Return an array representing the game state, which can be used to display the</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> state on the microbit's LED matrix. Each `_brightness` parameter should be a</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> value between 0 and 9.</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">game_matrix</span>(
+        <span style="color: #d73948">&amp;</span>self,
+        head_brightness: <span style="color: #d73948">u8</span>,
+        tail_brightness: <span style="color: #d73948">u8</span>,
+        food_brightness: <span style="color: #d73948">u8</span>,
+    ) -> [[<span style="color: #d73948">u8</span>; <span style="color: #b60157">5</span>]; <span style="color: #b60157">5</span>] {
+        <span style="color: #d73948">let</span> <span style="color: #d73948">mut</span> values <span style="color: #d73948">=</span> [[<span style="color: #b60157">0</span><span style="color: #d73948">u8</span>; <span style="color: #b60157">5</span>]; <span style="color: #b60157">5</span>];
+        values[<span style="color: #d73948">self</span>.snake.head.row <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>][<span style="color: #d73948">self</span>.snake.head.col <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>] <span style="color: #d73948">=</span> head_brightness;
+        <span style="color: #d73948">for</span> t <span style="color: #d73948">in</span> <span style="color: #d73948">&amp;</span><span style="color: #d73948">self</span>.snake.tail {
+            values[t.row <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>][t.col <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>] <span style="color: #d73948">=</span> tail_brightness
+        }
+        values[<span style="color: #d73948">self</span>.food_coords.row <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>][<span style="color: #d73948">self</span>.food_coords.col <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>] <span style="color: #d73948">=</span> food_brightness;
+        values
+    }
+
+    <span style="color: #74747c">///</span><span style="color: #74747c"> Return an array representing the game score, which can be used to display the</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> score on the microbit's LED matrix (by illuminating the equivalent number of</span>
+    <span style="color: #74747c">///</span><span style="color: #74747c"> LEDs, going left->right and top->bottom).</span>
+    <span style="color: #d73948">pub</span> <span style="color: #d73948">fn</span> <span style="color: #4b69c6">score_matrix</span>(<span style="color: #d73948">&amp;</span>self) -> [[<span style="color: #d73948">u8</span>; <span style="color: #b60157">5</span>]; <span style="color: #b60157">5</span>] {
+        <span style="color: #d73948">let</span> <span style="color: #d73948">mut</span> values <span style="color: #d73948">=</span> [[<span style="color: #b60157">0</span><span style="color: #d73948">u8</span>; <span style="color: #b60157">5</span>]; <span style="color: #b60157">5</span>];
+        <span style="color: #d73948">let</span> full_rows <span style="color: #d73948">=</span> (<span style="color: #d73948">self</span>.score <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>) <span style="color: #d73948">/</span> <span style="color: #b60157">5</span>;
+        <span style="color: #301414">#</span><span style="color: #301414">[</span><span style="color: #301414">allow</span><span style="color: #301414">(</span><span style="color: #301414">clippy::needless_range_loop</span><span style="color: #301414">)</span><span style="color: #301414">]</span>
+        <span style="color: #d73948">for</span> r <span style="color: #d73948">in</span> <span style="color: #b60157">0</span><span style="color: #d73948">..</span>full_rows {
+            values[r] <span style="color: #d73948">=</span> [<span style="color: #b60157">1</span>; <span style="color: #b60157">5</span>];
+        }
+        <span style="color: #301414">#</span><span style="color: #301414">[</span><span style="color: #301414">allow</span><span style="color: #301414">(</span><span style="color: #301414">clippy::needless_range_loop</span><span style="color: #301414">)</span><span style="color: #301414">]</span>
+        <span style="color: #d73948">for</span> c <span style="color: #d73948">in</span> <span style="color: #b60157">0</span><span style="color: #d73948">..</span>(<span style="color: #d73948">self</span>.score <span style="color: #d73948">as</span> <span style="color: #d73948">usize</span>) <span style="color: #d73948">%</span> <span style="color: #b60157">5</span> {
+            values[full_rows][c] <span style="color: #d73948">=</span> <span style="color: #b60157">1</span>;
+        }
+        values
+    }
+}
+</code></pre><p>Next we will add the ability to control the snake’s movements.</p></main><nav class="nav-wrapper" aria-label="Page navigation"><a rel="prev" href="../16-snake-game/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg></span></a><a rel="next" href="../16-snake-game/controls.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"></path></svg></span></a></nav></div></div><nav class="nav-wide-wrapper" aria-label="Page navigation"><a rel="prev" href="../16-snake-game/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg></span></a><a rel="next" href="../16-snake-game/controls.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"></path></svg></span></a></nav></div><template id="fa-eye"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"></path></svg></span></template><template id="fa-eye-slash"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"></path></svg></span></template><template id="fa-copy"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"></path></svg></span></template><template id="fa-play"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"></path></svg></span></template><template id="fa-clock-rotate-left"><span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"></path></svg></span></template><script>window.playground_copyable = true;</script><script src="../elasticlunr-ef4e11c1.min.js"></script><script src="../mark-09e88c2c.min.js"></script><script src="../searcher-09f2665d.js"></script><script src="../clipboard-1626706a.min.js"></script><script src="../highlight-abc7f01d.js"></script><script src="../book-609e4cb8.js"></script></div></body></html>
