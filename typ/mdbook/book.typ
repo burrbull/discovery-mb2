@@ -111,15 +111,37 @@
 #let source_array(sources) = {
   let items = ()
   for (path, src) in sources.pairs() {
-    items.push((path, src.at("content"), src.at("title"), src.at("part", default: "main")))
+    let part = src.at("part", default: "main")
+    items.push((
+      depth: 0,
+      path: path,
+      content: src.content,
+      title: src.title,
+      pagetitle: src.at("pagetitle", default: none),
+      part: part,
+    ))
     let sub = src.at("sub", default: none)
     if sub != none {
       for (path, src) in sub.pairs() {
-        items.push((path, src.at("content"), src.at("title"), src.at("part", default: "main")))
+        items.push((
+          depth: 1,
+          path: path,
+          content: src.content,
+          title: src.title,
+          pagetitle: src.at("pagetitle", default: none),
+          part: part,
+        ))
         let sub = src.at("sub", default: none)
         if sub != none {
           for (path, src) in sub.pairs() {
-            items.push((path, src.at("content"), src.at("title"), src.at("part", default: "main")))
+            items.push((
+              depth: 2,
+              path: path,
+              content: src.content,
+              title: src.title,
+              pagetitle: src.at("pagetitle", default: none),
+              part: part,
+            ))
           }
         }
       }
@@ -223,7 +245,7 @@
           num = num.slice(0, d+1)
           num.at(d) = num.at(d) + 1
           html.li(class: ("chapter-item", "expanded"), html.span(class: "chapter-link-wrapper",
-            html.a(href: prefix+path+".html", target: "_parent", [#html.strong(aria-hidden: true, num.map(i => [#i.]).join[]) #src.at("title")])
+            html.a(href: prefix+path+".html", target: "_parent", [#if part == "main" { html.strong(aria-hidden: true, num.map(i => [#i.]).join[])} #src.at("title")])
           ))
           if "sub" in src {
             html.ol(class: "section", {
@@ -233,7 +255,7 @@
                 num = num.slice(0, d+1)
                 num.at(d) = num.at(d) + 1
                 html.li(class: ("chapter-item", "expanded"), html.span(class: "chapter-link-wrapper",
-                  html.a(href: prefix+path+".html", target: "_parent", [#html.strong(aria-hidden: true, num.map(i => [#i.]).join[]) #src.at("title")])
+                  html.a(href: prefix+path+".html", target: "_parent", [#if part == "main" { html.strong(aria-hidden: true, num.map(i => [#i.]).join[]) } #src.at("title")])
                 ))
               }
             })
@@ -269,31 +291,37 @@
 })
 
 #let book_page(
-  source,
+  chapter,
   out,
   data,
-  title,
   depth,
-  sidebar,
   prev_path,
   next_path,
 ) = document(out,
   html.html(lang: data.lang, class: ("light", "sidebar-visible"), dir: ltr, {
     let pth = (("../",)*depth).join("")
     let root_pth = data.root_prefix+pth
-    html_head(to-string(title) + " - " + data.book_title, root_pth, lang-list: data.multilingual)
+    html_head(
+      if chapter.pagetitle != none {
+        chapter.pagetitle
+      } else {
+        to-string(chapter.title) + " - " + data.book_title
+      },
+      root_pth,
+      lang-list: data.multilingual
+    )
     // Start loading toc.js asap
     html.script(src: pth+"toc-7ac66f26_"+data.lang+".js")
     html.body({
       help_container()
       html.div(id: "mdbook-body-container", {
         body_header()
-        sidebar
+        sidebar(depth)
         html.div(id: "mdbook-page-wrapper", class: "page-wrapper", {
           html.div(class: "page", {
             page_header(data, pth)
             html.div(id: "mdbook-content", class: "content", {
-              html.main(source)
+              html.main(chapter.content)
               nav_buttons(pth, prev_path, next_path)
             })
           })
@@ -352,17 +380,17 @@
   asset(data.prefix+"toc-7ac66f26_"+data.lang+".js", read("assets/"+"toc-7ac66f26.js_part1")+elem-to-string(toc_tree(sources, prefix: data.prefix))+read("assets/"+"toc-7ac66f26.js_part2"))
 
   toc(toc_tree(sources), data.prefix+"toc.html", data)
-  for (i, (path, source, title, _)) in sa.enumerate() {
-    let (prev_path, _, _, _) = if i > 0 { sa.at(i - 1) } else { (none, none, none, "main") }
-    let (next_path, _, _, _) = sa.at(i + 1, default: (none, none, none, "main"))
-    let out = data.prefix+path + ".html"
-    let depth = path.split("/").len() - 1
+  for (i, chapter) in sa.enumerate() {
+    let prev_path = if i > 0 { sa.at(i - 1).path } else { none }
+    let next_path = if i < sa.len() - 1 { sa.at(i + 1).path } else { none }
+    let out = data.prefix+chapter.path + ".html"
+    let depth = chapter.path.split("/").len() - 1
     [
-      #book_page(source, out, data, title, depth, sidebar(depth), prev_path, next_path) #lbl(path)
+      #book_page(chapter, out, data, depth, prev_path, next_path) #lbl(chapter.path)
     ]
     if i == 0 and not "index" in sources {
       let depth = 0
-      book_page(source, data.prefix+"index.html", data, title, depth, sidebar(depth), prev_path, next_path)
+      book_page(chapter, data.prefix+"index.html", data, depth, prev_path, next_path)
     }
   }
 }
@@ -391,24 +419,21 @@
   
   set page(numbering: "1", number-align: right + top)
 
-  for (path, source, _, part) in sa {
-    if part != prev_part {
+  for chapter in sa {
+    if chapter.part != prev_part {
         counter(heading).update(0)
     }
-    let offset = path.split("/").len()
-    if path.ends-with("/index") {
-      offset = offset - 1
-    }
-    let numbering = if part == "main" {
+    let offset = chapter.depth + 1
+    let numbering = if chapter.part == "main" {
       "1."
-    } else if part == "appendix" {
+    } else if chapter.part == "appendix" {
       "A.1."
     } else {
       none
     }
     set heading(numbering: numbering, offset: offset)
-    source
-    prev_part = part
+    chapter.content
+    prev_part = chapter.part
   }
 }
 
